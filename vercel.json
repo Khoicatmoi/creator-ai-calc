@@ -1,0 +1,8 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/daily-report?window=yesterday",
+      "schedule": "0 1 * * *"
+    }
+  ]
+}

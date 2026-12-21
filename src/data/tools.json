@@ -1,0 +1,624 @@
+{
+  "lastUpdated": "2026-12-21",
+  "currency": "USD",
+  "tools": [
+    {
+      "slug": "elevenlabs",
+      "name": "ElevenLabs",
+      "tagline": "Studio-grade AI voice generation, cloning, and dubbing.",
+      "category": "voice",
+      "categoryLabel": "AI Voice",
+      "pricingUrl": "https://elevenlabs.io/pricing",
+      "affiliateEnvKey": "AFF_URL_ELEVENLABS",
+      "affiliateCommissionSummary": "22% recurring (12 mo) via PartnerStack, 90-day cookie",
+      "affiliateSignupUrl": "https://elevenlabs.io/affiliates",
+      "unitLabel": "audio mins/mo",
+      "normalizationNote": "Estimated at ~1,000 credits (characters) per finished minute of English speech on standard models; Flash/Turbo models yield more minutes, while Multilingual/dubbing can use more.",
+      "bestFor": "Faceless YouTube narration, audiobooks, and multilingual dubbing",
+      "pros": [
+        "Most natural inflection and pacing in English and 29+ languages",
+        "Generous credit pooling across TTS, sound effects, and voice cloning",
+        "Commercial rights and instant voice cloning start at $5/mo (billed annually)"
+      ],
+      "cons": [
+        "1 credit roughly equals 1 character, so long scripts burn minutes fast",
+        "Professional (high-fidelity) voice cloning requires Creator tier ($18.33+/mo annual)"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Free",
+          "monthlyPrice": 0,
+          "annualMonthlyPrice": 0,
+          "includedMinutes": 10,
+          "commercial": false,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["10,000 credits/mo", "Non-commercial license", "Attribution required"]
+        },
+        {
+          "name": "Starter",
+          "monthlyPrice": 6,
+          "annualMonthlyPrice": 5,
+          "includedMinutes": 30,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["30,000 credits/mo", "Commercial license included", "Instant voice cloning"]
+        },
+        {
+          "name": "Creator",
+          "monthlyPrice": 22,
+          "annualMonthlyPrice": 18.33,
+          "includedMinutes": 121,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["121,000 credits/mo", "Professional voice cloning", "Higher audio quality (192 kbps)"]
+        },
+        {
+          "name": "Pro",
+          "monthlyPrice": 99,
+          "annualMonthlyPrice": 82.5,
+          "includedMinutes": 600,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["600,000 credits/mo", "44.1kHz PCM API output", "Higher concurrency"]
+        },
+        {
+          "name": "Scale",
+          "monthlyPrice": 299,
+          "annualMonthlyPrice": 249.17,
+          "includedMinutes": 1800,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["1.8M credits/mo", "3 workspace seats", "Priority rendering"]
+        }
+      ]
+    },
+    {
+      "slug": "murf-ai",
+      "name": "Murf AI",
+      "tagline": "Structured studio voiceovers built for explainer videos and teams.",
+      "category": "voice",
+      "categoryLabel": "AI Voice",
+      "pricingUrl": "https://murf.ai/pricing",
+      "affiliateEnvKey": "AFF_URL_MURF_AI",
+      "affiliateCommissionSummary": "20% recurring commission on paid plans",
+      "affiliateSignupUrl": "https://murf.ai/affiliate",
+      "unitLabel": "audio mins/mo",
+      "normalizationNote": "Annual voice generation hour pools (24 hrs/yr Creator, 96 hrs/yr Business) divided evenly by 12 months. Unused minutes roll over within the annual term.",
+      "bestFor": "Corporate training, slide narrations, and batch explainer voiceovers",
+      "pros": [
+        "Transparent annual minute pools (24 to 96 hrs/yr) with predictable cost/min",
+        "Built-in slide sync, pitch controls, and team collaboration workspace",
+        "Lower cost per finished minute than ElevenLabs at high monthly volumes"
+      ],
+      "cons": [
+        "Free tier is preview-only with no downloads or commercial usage",
+        "Voices sound slightly more studio-scripted than ElevenLabs conversational models"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Free",
+          "monthlyPrice": 0,
+          "annualMonthlyPrice": 0,
+          "includedMinutes": 10,
+          "commercial": false,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["10 mins voice generation", "Preview only (no download)", "No commercial rights"]
+        },
+        {
+          "name": "Creator",
+          "monthlyPrice": 29,
+          "annualMonthlyPrice": 19,
+          "includedMinutes": 120,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["24 hrs/yr (avg 120 mins/mo)", "Commercial license included", "200+ studio voices"]
+        },
+        {
+          "name": "Business",
+          "monthlyPrice": 99,
+          "annualMonthlyPrice": 66,
+          "includedMinutes": 480,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["96 hrs/yr (avg 480 mins/mo)", "Voice cloning & team seats", "Canva & slide integrations"]
+        }
+      ]
+    },
+    {
+      "slug": "heygen",
+      "name": "HeyGen",
+      "tagline": "Hyper-realistic AI avatars, lip-sync UGC ads, and video translation.",
+      "category": "avatar",
+      "categoryLabel": "AI Avatars & Video",
+      "pricingUrl": "https://www.heygen.com/pricing",
+      "affiliateEnvKey": "AFF_URL_HEYGEN",
+      "affiliateCommissionSummary": "20%–30% recurring (6 mo), 30-day cookie",
+      "affiliateSignupUrl": "https://www.heygen.com/affiliate",
+      "unitLabel": "avatar video mins/mo",
+      "normalizationNote": "Normalized using realistic Avatar IV/V credit burn rates (~33–48 credits/min). Standard older avatars yield more minutes; high-realism UGC ads burn faster.",
+      "bestFor": "AI UGC ad variations, talking-head reels, and translated courses",
+      "pros": [
+        "Industry-leading facial expressions and lip-sync realism (Avatar IV/V)",
+        "Fast script-to-video localization across 40+ languages",
+        "4K exports available starting at the Pro tier ($41/mo annual)"
+      ],
+      "cons": [
+        "High-end Avatar V models burn credits faster (~$1.50–$2.32/min effective)",
+        "Credits reset monthly on standard Creator plans"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Free",
+          "monthlyPrice": 0,
+          "annualMonthlyPrice": 0,
+          "includedMinutes": 3,
+          "commercial": false,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": true,
+          "clipping": false,
+          "highlights": ["3 watermarked videos/mo", "Up to 1 min each", "720p export"]
+        },
+        {
+          "name": "Creator",
+          "monthlyPrice": 29,
+          "annualMonthlyPrice": 24,
+          "includedMinutes": 15,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": true,
+          "clipping": false,
+          "highlights": ["600 credits/mo (~15m Avatar IV/V)", "1080p watermark-free", "Custom voice & avatar"]
+        },
+        {
+          "name": "Pro",
+          "monthlyPrice": 49,
+          "annualMonthlyPrice": 41,
+          "includedMinutes": 25,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": true,
+          "avatars": true,
+          "clipping": false,
+          "highlights": ["1,000 credits/mo (~25m effective)", "4K video export", "Priority render queue"]
+        },
+        {
+          "name": "Business",
+          "monthlyPrice": 149,
+          "annualMonthlyPrice": 119,
+          "includedMinutes": 45,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": true,
+          "avatars": true,
+          "clipping": false,
+          "highlights": ["1,500 credits/mo + team seats", "SCORM & workspace controls", "4K brand exports"]
+        }
+      ]
+    },
+    {
+      "slug": "synthesia",
+      "name": "Synthesia",
+      "tagline": "Enterprise-ready AI avatar studio for training, SOPs, and demos.",
+      "category": "avatar",
+      "categoryLabel": "AI Avatars & Video",
+      "pricingUrl": "https://www.synthesia.io/pricing",
+      "affiliateEnvKey": "AFF_URL_SYNTHESIA",
+      "affiliateCommissionSummary": "25% recurring (12 mo), 60-day cookie",
+      "affiliateSignupUrl": "https://www.synthesia.io/affiliates",
+      "unitLabel": "avatar video mins/mo",
+      "normalizationNote": "Estimated from unified Studio credit allocations (~80–100 credits per minute of finished avatar video). Dubbing and interactive video consume additional credits.",
+      "bestFor": "SaaS tutorials, HR onboarding, and repeatable spokesperson videos",
+      "pros": [
+        "Unified credit pool covers studio video, dubbing, and AI interactions",
+        "Lower entry price ($14/mo annual Starter) with watermark-free MP4 downloads",
+        "Clean slide-based editor ideal for corporate and course creators"
+      ],
+      "cons": [
+        "Avatar style leans more presenter/corporate than raw TikTok UGC",
+        "Custom voice cloning requires jumping to the Pro plan ($59/mo annual)"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Free",
+          "monthlyPrice": 0,
+          "annualMonthlyPrice": 0,
+          "includedMinutes": 10,
+          "commercial": false,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": true,
+          "clipping": false,
+          "highlights": ["500 credits/mo", "Watermarked share link only", "No MP4 download"]
+        },
+        {
+          "name": "Starter",
+          "monthlyPrice": 19,
+          "annualMonthlyPrice": 14,
+          "includedMinutes": 15,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": true,
+          "clipping": false,
+          "highlights": ["1,250 paid credits/mo", "Watermark-free downloads", "1 editor + 3 guests"]
+        },
+        {
+          "name": "Pro",
+          "monthlyPrice": 89,
+          "annualMonthlyPrice": 59,
+          "includedMinutes": 60,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": true,
+          "clipping": false,
+          "highlights": ["6,000+ paid credits/mo", "Custom avatars & voice clone", "1 editor + 5 guests"]
+        }
+      ]
+    },
+    {
+      "slug": "opusclip",
+      "name": "OpusClip",
+      "tagline": "Automated long-form to viral vertical shorts clipper with captions.",
+      "category": "clipping",
+      "categoryLabel": "Shorts Clipping",
+      "pricingUrl": "https://www.opus.pro/pricing",
+      "affiliateEnvKey": "AFF_URL_OPUSCLIP",
+      "affiliateCommissionSummary": "25% recurring (12 mo), PayPal payouts ($20 min)",
+      "affiliateSignupUrl": "https://www.opus.pro/affiliate",
+      "unitLabel": "source video mins/mo",
+      "normalizationNote": "Direct 1:1 mapping: 1 OpusClip processing credit equals 1 minute of uploaded long-form source video (not exported clip duration).",
+      "bestFor": "Podcast-to-Shorts repurposing, TikTok clippers, and agencies",
+      "pros": [
+        "1 credit equals 1 source video minute—easy to budget accurately",
+        "Automated virality scoring, face reframing, and animated captions",
+        "Annual Pro drops effective cost down to ~$0.048 per source minute"
+      ],
+      "cons": [
+        "No 4K export or native voice cloning features",
+        "Monthly Pro costs double the annual rate ($29 vs $14.50/mo)"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Free",
+          "monthlyPrice": 0,
+          "annualMonthlyPrice": 0,
+          "includedMinutes": 60,
+          "commercial": false,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["60 processing mins/mo", "Watermarked exports", "3-day storage limit"]
+        },
+        {
+          "name": "Starter",
+          "monthlyPrice": 15,
+          "annualMonthlyPrice": 15,
+          "includedMinutes": 150,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["150 processing mins/mo", "Watermark removed", "Monthly billing only"]
+        },
+        {
+          "name": "Pro",
+          "monthlyPrice": 29,
+          "annualMonthlyPrice": 14.5,
+          "includedMinutes": 300,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["300 mins/mo (3,600/yr)", "AI B-roll & XML export", "2 workspace seats"]
+        }
+      ]
+    },
+    {
+      "slug": "descript",
+      "name": "Descript",
+      "tagline": "Text-based video & podcast editor with Underlord AI and eye contact.",
+      "category": "editing",
+      "categoryLabel": "Podcast & Editing",
+      "pricingUrl": "https://www.descript.com/pricing",
+      "affiliateEnvKey": "AFF_URL_DESCRIPT",
+      "affiliateCommissionSummary": "$25 flat CPA via PartnerStack, 30-day cookie",
+      "affiliateSignupUrl": "https://www.descript.com/affiliates",
+      "unitLabel": "media mins/mo",
+      "normalizationNote": "Mapped directly from monthly media import/transcription hours (10 hrs = 600 mins, 30 hrs = 1,800 mins). Heavy AI Underlord actions draw from a separate AI credit cap.",
+      "bestFor": "YouTubers, podcasters, and solo educators editing by transcript",
+      "pros": [
+        "Huge media hour allowance (10 to 40 hrs/mo) per dollar spent",
+        "All-in-one editing, filler-word removal, clipping, and 4K export",
+        "Includes voice cloning (Overdub) on Creator tier ($24/mo annual)"
+      ],
+      "cons": [
+        "Dual metering (media hours + AI credits) can confuse heavy AI users",
+        "Affiliate payout is a flat $25 CPA rather than recurring revenue share"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Free",
+          "monthlyPrice": 0,
+          "annualMonthlyPrice": 0,
+          "includedMinutes": 60,
+          "commercial": false,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["1 media hour/mo", "720p watermarked export", "Limited AI actions"]
+        },
+        {
+          "name": "Hobbyist",
+          "monthlyPrice": 24,
+          "annualMonthlyPrice": 16,
+          "includedMinutes": 600,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["10 media hours/mo", "400 AI credits/mo", "1080p watermark-free"]
+        },
+        {
+          "name": "Creator",
+          "monthlyPrice": 35,
+          "annualMonthlyPrice": 24,
+          "includedMinutes": 1800,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": true,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["30 media hours/mo", "800 AI credits/mo", "4K export & Overdub voice"]
+        },
+        {
+          "name": "Business",
+          "monthlyPrice": 65,
+          "annualMonthlyPrice": 50,
+          "includedMinutes": 2400,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": true,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["40 media hours/mo", "1,500 AI credits/mo", "Up to 5 seats & dubbing"]
+        }
+      ]
+    },
+    {
+      "slug": "pictory",
+      "name": "Pictory",
+      "tagline": "Turn scripts, blog posts, and webinars into stock-footage videos fast.",
+      "category": "avatar",
+      "categoryLabel": "AI Avatars & Video",
+      "pricingUrl": "https://pictory.ai/pricing",
+      "affiliateEnvKey": "AFF_URL_PICTORY",
+      "affiliateCommissionSummary": "20% recurring commission on subscriptions",
+      "affiliateSignupUrl": "https://pictory.ai/affiliates",
+      "unitLabel": "finished video mins/mo",
+      "normalizationNote": "Annual plans grant upfront yearly video credits (360 / 1,080 / 3,600 mins/yr), shown here as monthly averages (30 / 90 / 300 mins/mo).",
+      "bestFor": "Faceless listicles, blog-to-video SEO pages, and marketing summaries",
+      "pros": [
+        "Massive built-in Getty/Storyblocks stock footage library included",
+        "Professional plan bundles realistic ElevenLabs-tier voiceovers",
+        "Simple annual credit grants make batch production easy"
+      ],
+      "cons": [
+        "No realistic talking-head AI avatars or native 4K export",
+        "Starter plan ($25/mo annual) caps at 30 video mins/mo"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Starter",
+          "monthlyPrice": 29,
+          "annualMonthlyPrice": 25,
+          "includedMinutes": 30,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["2,000 credits/mo", "30 video mins/mo", "1 brand kit + stock library"]
+        },
+        {
+          "name": "Professional",
+          "monthlyPrice": 59,
+          "annualMonthlyPrice": 35,
+          "includedMinutes": 90,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["6,000 credits/mo", "90 video mins/mo", "Premium AI voices included"]
+        },
+        {
+          "name": "Teams",
+          "monthlyPrice": 199,
+          "annualMonthlyPrice": 119,
+          "includedMinutes": 300,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["18,000 credits/mo", "300 video mins/mo", "3+ seats & shared assets"]
+        }
+      ]
+    },
+    {
+      "slug": "riverside",
+      "name": "Riverside",
+      "tagline": "4K remote podcast & interview studio with AI Magic Clips.",
+      "category": "editing",
+      "categoryLabel": "Podcast & Editing",
+      "pricingUrl": "https://riverside.fm/pricing",
+      "affiliateEnvKey": "AFF_URL_RIVERSIDE",
+      "affiliateCommissionSummary": "20% recurring commission on paid plans",
+      "affiliateSignupUrl": "https://riverside.fm/affiliate-program",
+      "unitLabel": "recording mins/mo",
+      "normalizationNote": "Converted directly from multi-track recording hour quotas (15 / 20 / 25 hrs/mo). Note: Free tier is a one-off 2-hour trial, not a recurring monthly allowance.",
+      "bestFor": "Remote video podcasts, founder interviews, and live webinars",
+      "pros": [
+        "Separate local 4K video and uncompressed audio tracks per guest",
+        "Generous 15 to 25 hours/mo recording quota plus unlimited transcripts",
+        "Built-in Magic Clips eliminates needing a separate clipping app for light use"
+      ],
+      "cons": [
+        "Free tier is a one-off 2-hour trial, not recurring monthly",
+        "No AI voice cloning or talking-head avatar generation"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Free",
+          "monthlyPrice": 0,
+          "annualMonthlyPrice": 0,
+          "includedMinutes": 120,
+          "commercial": false,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["2 hrs total (one-off trial)", "720p max video", "Watermarked exports"]
+        },
+        {
+          "name": "Pro",
+          "monthlyPrice": 35,
+          "annualMonthlyPrice": 24,
+          "includedMinutes": 900,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": true,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["15 hrs multi-track/mo", "4K video, no watermark", "Magic Clips & transcripts"]
+        },
+        {
+          "name": "Grow",
+          "monthlyPrice": 45,
+          "annualMonthlyPrice": 34,
+          "includedMinutes": 1200,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": true,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["20 hrs multi-track/mo", "2 studios & live streaming", "Custom studio branding"]
+        },
+        {
+          "name": "Webinar",
+          "monthlyPrice": 99,
+          "annualMonthlyPrice": 79,
+          "includedMinutes": 1500,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": true,
+          "avatars": false,
+          "clipping": true,
+          "highlights": ["25 hrs multi-track/mo", "3 studios & 100 registrants", "HubSpot integration"]
+        }
+      ]
+    },
+    {
+      "slug": "invideo-ai",
+      "name": "InVideo AI",
+      "tagline": "Prompt-to-video generator routing top AI video models in one workspace.",
+      "category": "avatar",
+      "categoryLabel": "AI Avatars & Video",
+      "pricingUrl": "https://invideo.io/pricing",
+      "affiliateEnvKey": "AFF_URL_INVIDEO_AI",
+      "affiliateCommissionSummary": "25%–50% promo/recurring commission",
+      "affiliateSignupUrl": "https://invideo.io/affiliate-program",
+      "unitLabel": "generated video mins/mo",
+      "normalizationNote": "Estimated from seat credit pools using balanced generative + stock workflows. Full frontier video-model renders consume credits faster per finished minute.",
+      "bestFor": "Fast prompt-to-video YouTube explainers and ad concepting",
+      "pros": [
+        "Lowest annual entry price ($4/seat/mo Basic, $12/seat/mo Pro)",
+        "Ultra tier unlocks frontier generative models and 4K exports",
+        "Great cost efficiency per finished minute for solo creators"
+      ],
+      "cons": [
+        "Seat-based billing multiplies costs quickly for larger agencies",
+        "Less granular timeline control than dedicated editors like Descript"
+      ],
+      "lastVerifiedAt": "2026-12-21",
+      "tiers": [
+        {
+          "name": "Basic",
+          "monthlyPrice": 9,
+          "annualMonthlyPrice": 4,
+          "includedMinutes": 15,
+          "commercial": true,
+          "voiceCloning": false,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["190 credits/seat/mo", "100 GB storage", "Light AI video generation"]
+        },
+        {
+          "name": "Pro",
+          "monthlyPrice": 30,
+          "annualMonthlyPrice": 12,
+          "includedMinutes": 60,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": false,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["1,000–2,000 credits/seat/mo", "Timeline editor + voice AI", "300 GB storage"]
+        },
+        {
+          "name": "Ultra",
+          "monthlyPrice": 80,
+          "annualMonthlyPrice": 37,
+          "includedMinutes": 180,
+          "commercial": true,
+          "voiceCloning": true,
+          "supports4K": true,
+          "avatars": false,
+          "clipping": false,
+          "highlights": ["3,000–5,000+ credits/seat/mo", "Frontier models & 4K export", "2,000 GB storage"]
+        }
+      ]
+    }
+  ]
+}

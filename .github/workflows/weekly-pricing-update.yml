@@ -1,0 +1,40 @@
+name: Weekly AI Pricing Update
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-pricing:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run pricing verification script
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: node scripts/auto-update-pricing.mjs
+
+      - name: Commit updated tools.json if changed
+        run: |
+          if git diff --quiet src/data/tools.json; then
+            echo "No pricing changes detected."
+          else
+            git config user.name "CreatorCostAI Bot"
+            git config user.email "bot@creatorcostai.local"
+            git add src/data/tools.json
+            git commit -m "chore: auto-update AI tool pricing"
+            git push
+          fi

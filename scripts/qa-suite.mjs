@@ -1,0 +1,213 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DATA_PATH = path.resolve(__dirname, "..", "src", "data", "tools.json");
+const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+
+let passed = 0;
+let failed = 0;
+
+function check(label, condition, detail = "") {
+  if (condition) {
+    passed += 1;
+    console.log(`  PASS  ${label}`);
+  } else {
+    failed += 1;
+    console.error(`  FAIL  ${label}${detail ? ` — ${detail}` : ""}`);
+  }
+}
+
+function tierMatches(tier, input) {
+  if (input.requireCommercial && !tier.commercial) return false;
+  if (input.requireVoiceCloning && !tier.voiceCloning) return false;
+  if (input.require4K && !tier.supports4K) return false;
+  return true;
+}
+
+function pickOptimal(tool, input) {
+  const minutes = Math.max(1, Math.round(input.monthlyMinutes));
+  const exact = tool.tiers.filter((t) => tierMatches(t, input));
+  const meets = exact.length > 0;
+  const pool = meets
+    ? exact
+    : input.requireCommercial && tool.tiers.some((t) => t.commercial)
+      ? tool.tiers.filter((t) => t.commercial)
+      : tool.tiers.filter((t) => t.monthlyPrice > 0);
+  const hasPaid = pool.some((t) => t.monthlyPrice > 0);
+  const priceOf = (t) => (input.billing === "annual" ? t.annualMonthlyPrice : t.monthlyPrice);
+
+  let bestCost = Infinity;
+  let bestPacks = 1;
+  let bestTier = pool[0];
+  let bestIncluded = 0;
+
+  const singleFits = pool.filter((t) => t.includedMinutes >= minutes);
+  for (const t of singleFits) {
+    const c = priceOf(t);
+    if (c < bestCost || (c === bestCost && t.includedMinutes > bestIncluded)) {
+      bestCost = c;
+      bestTier = t;
+      bestPacks = 1;
+      bestIncluded = t.includedMinutes;
+    }
+  }
+  if ((input.allowMultiPack ?? true) || singleFits.length === 0) {
+    for (const t of pool) {
+      if (t.monthlyPrice === 0 && hasPaid) continue;
+      const packs = Math.ceil(minutes / t.includedMinutes);
+      const c = priceOf(t) * packs;
+      const inc = t.includedMinutes * packs;
+      if (c < bestCost || (c === bestCost && inc > bestIncluded)) {
+        bestCost = c;
+        bestTier = t;
+        bestPacks = packs;
+        bestIncluded = inc;
+      }
+    }
+  }
+  return { cost: Number(bestCost.toFixed(2)), packs: bestPacks, tier: bestTier, meets };
+}
+
+async function runUnitChecks() {
+  console.log("\n[1/2] Unit & Pricing Dataset Integrity Checks");
+  const raw = await readFile(DATA_PATH, "utf8");
+  const data = JSON.parse(raw);
+
+  check("Has 9 tools", Array.isArray(data.tools) && data.tools.length === 9, `found ${data.tools?.length}`);
+  const pairCount = (data.tools.length * (data.tools.length - 1)) / 2;
+  check("Generates 36 unique comparison pairs", pairCount === 36, `found ${pairCount}`);
+
+  const slugs = new Set(data.tools.map((t) => t.slug));
+  check("All tool slugs unique", slugs.size === data.tools.length);
+
+  for (const tool of data.tools) {
+    const okNums = tool.tiers.every(
+      (t) =>
+        Number.isFinite(t.monthlyPrice) &&
+        Number.isFinite(t.annualMonthlyPrice) &&
+        t.annualMonthlyPrice <= t.monthlyPrice &&
+        t.includedMinutes > 0
+    );
+    check(`Valid tier pricing math: ${tool.slug}`, okNums);
+  }
+
+  const heygen = data.tools.find((t) => t.slug === "heygen");
+  const hg30 = pickOptimal(heygen, { monthlyMinutes: 30, billing: "annual", requireCommercial: true });
+  const hg60 = pickOptimal(heygen, { monthlyMinutes: 60, billing: "annual", requireCommercial: true });
+  check(
+    "HeyGen cost is monotonic (30m <= 60m)",
+    hg30.cost <= hg60.cost && hg30.cost === 48,
+    `30m=$${hg30.cost}, 60m=$${hg60.cost}`
+  );
+
+  const opus = data.tools.find((t) => t.slug === "opusclip");
+  const opAnnual = pickOptimal(opus, { monthlyMinutes: 60, billing: "annual", requireCommercial: true });
+  const opMonthly = pickOptimal(opus, { monthlyMinutes: 60, billing: "monthly", requireCommercial: true });
+  check(
+    "OpusClip annual ($14.50) vs monthly ($15) delta is $6/yr",
+    Number(((opMonthly.cost - opAnnual.cost) * 12).toFixed(2)) === 6,
+    `annual=$${opAnnual.cost}, monthly=$${opMonthly.cost}`
+  );
+
+  const eleven = data.tools.find((t) => t.slug === "elevenlabs");
+  const elStarter = eleven.tiers.find((t) => t.name === "Starter");
+  check(
+    "ElevenLabs Starter voiceCloning matches highlights",
+    elStarter.voiceCloning === true
+  );
+
+  const riv = data.tools.find((t) => t.slug === "riverside");
+  const rivFallback = pickOptimal(riv, {
+    monthlyMinutes: 60,
+    billing: "annual",
+    requireCommercial: true,
+    requireVoiceCloning: true,
+  });
+  check(
+    "Fallback never drops Commercial License to $0 Free tier",
+    !rivFallback.meets && rivFallback.cost > 0,
+    `cost=$${rivFallback.cost}, meets=${rivFallback.meets}`
+  );
+}
+
+async function runHttpChecks() {
+  console.log(`\n[2/2] Live HTTP Verification against ${BASE_URL}`);
+  const pages = [
+    "/",
+    "/tools",
+    "/compare",
+    "/methodology",
+    "/admin/status",
+    "/tools/elevenlabs",
+    "/compare/heygen-vs-synthesia",
+    "/alternatives/opusclip",
+    "/robots.txt",
+    "/opengraph-image",
+  ];
+
+  for (const p of pages) {
+    const res = await fetch(`${BASE_URL}${p}`);
+    check(`GET ${p} -> 200`, res.status === 200, `got ${res.status}`);
+    if (p === "/") {
+      const html = await res.text();
+      check("Home contains canonical tag", html.includes('rel="canonical"'));
+      check("Home contains Custom Stack Builder", html.includes("Custom Creator Stack Builder"));
+    }
+    if (p === "/alternatives/opusclip") {
+      const html = await res.text();
+      check(
+        "Alternatives separates adjacent tools clearly",
+        html.includes("Adjacent &amp; Cross-Category") || html.includes("Adjacent & Cross-Category")
+      );
+    }
+  }
+
+  const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
+  const sitemapXml = await sitemapRes.text();
+  const locCount = (sitemapXml.match(/<loc>/g) || []).length;
+  check("GET /sitemap.xml -> 200 & >= 58 URLs", sitemapRes.status === 200 && locCount >= 58, `locs=${locCount}`);
+
+  const robotsRes = await fetch(`${BASE_URL}/robots.txt`);
+  const robotsTxt = await robotsRes.text();
+  check("robots.txt disallows /api/go/ and /admin/", robotsTxt.includes("/api/go/") && robotsTxt.includes("/admin/"));
+
+  const revRes = await fetch(`${BASE_URL}/compare/synthesia-vs-heygen`, { redirect: "manual" });
+  check(
+    "Reversed compare URL permanently redirects to canonical",
+    revRes.status === 308 && (revRes.headers.get("location") || "").includes("/compare/heygen-vs-synthesia"),
+    `status=${revRes.status}, loc=${revRes.headers.get("location")}`
+  );
+
+  const goRes = await fetch(`${BASE_URL}/api/go/elevenlabs?src=qa_suite`, {
+    redirect: "manual",
+    headers: { "User-Agent": "Mozilla/5.0 QA-Human-Check" },
+  });
+  check(
+    "GET /api/go/elevenlabs -> 302 with noindex header",
+    goRes.status === 302 &&
+      (goRes.headers.get("x-robots-tag") || "").includes("noindex") &&
+      (goRes.headers.get("location") || "").startsWith("https://elevenlabs.io/"),
+    `status=${goRes.status}, loc=${goRes.headers.get("location")}`
+  );
+
+  const cronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);
+  const cronJson = await cronRes.json();
+  check("GET /api/cron/daily-report -> 200 ok:true", cronRes.status === 200 && cronJson.ok === true);
+}
+
+async function main() {
+  try {
+    await runUnitChecks();
+    await runHttpChecks();
+  } catch (err) {
+    failed += 1;
+    console.error("QA runner exception:", err);
+  }
+
+  console.log(`\nQA Summary: ${passed} passed, ${failed} failed`);
+  if (failed > 0) process.exit(1);
+}
+
+main();
