@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import CostCalculator from "@/components/CostCalculator";
 import CustomStackBuilder from "@/components/CustomStackBuilder";
+import HomepageStackCalculator from "@/components/HomepageStackCalculator";
 import {
   formatUSD,
   getAllComparisonPairs,
@@ -86,6 +87,23 @@ export default function HomePage() {
         },
       },
       {
+        "@type": "ItemList",
+        name: "AI Creator Tools Tracked on CreatorCostAI",
+        numberOfItems: tools.length,
+        itemListElement: tools.map((tool, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: tool.name,
+            url: `${siteUrl}/tools/${tool.slug}`,
+            description: tool.tagline,
+            applicationCategory: "MultimediaApplication",
+            operatingSystem: "Web",
+          },
+        })),
+      },
+      {
         "@type": "FAQPage",
         mainEntity: HOME_FAQS.map((faq) => ({
           "@type": "Question",
@@ -142,6 +160,7 @@ export default function HomePage() {
       {/* Main Calculator + Custom Stack Builder */}
       <section id="calculator" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-14">
         <CostCalculator sourceTag="home_calc" syncUrl />
+        <HomepageStackCalculator />
         <CustomStackBuilder />
       </section>
 

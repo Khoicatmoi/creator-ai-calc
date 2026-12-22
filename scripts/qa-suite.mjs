@@ -349,6 +349,37 @@ async function runHttpChecks() {
     `status=${hubRes.status}, hubListCount=${hubListCount}, hubListOk=${hubListOk}, hubUiOk=${hubUiOk}`
   );
 
+  const homeCheckRes = await fetch(`${BASE_URL}/`);
+  const homeCheckHtml = await homeCheckRes.text();
+  const homeLdMatch = homeCheckHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  let homeListOk = false;
+  let homeListCount = 0;
+  if (homeLdMatch) {
+    try {
+      const parsed = JSON.parse(homeLdMatch[1]);
+      const listNode = Array.isArray(parsed?.["@graph"])
+        ? parsed["@graph"].find((n) => n?.["@type"] === "ItemList")
+        : null;
+      const elems = Array.isArray(listNode?.itemListElement) ? listNode.itemListElement : [];
+      homeListCount = elems.length;
+      homeListOk = homeListCount === 9;
+    } catch {
+      homeListOk = false;
+    }
+  }
+  const homeStackOk =
+    homeCheckHtml.includes('data-homepage-stack-calc="true"') &&
+    homeCheckHtml.includes("?src=homepage_stack") &&
+    homeCheckHtml.includes('aria-label="Creator stack output minutes"') &&
+    homeCheckHtml.includes("aria-valuemin=") &&
+    homeCheckHtml.includes("aria-valuemax=") &&
+    homeCheckHtml.includes("aria-valuenow=");
+  check(
+    "Home / has stack ROI calculator, ARIA slider, affiliate links & 9-tool ItemList JSON-LD",
+    homeCheckRes.status === 200 && homeListOk && homeStackOk,
+    `status=${homeCheckRes.status}, homeListCount=${homeListCount}, homeListOk=${homeListOk}, homeStackOk=${homeStackOk}`
+  );
+
   const cronSecret = (process.env.CRON_SECRET || "").trim();
   if (cronSecret) {
     const unauthCronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);

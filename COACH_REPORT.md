@@ -31,3 +31,11 @@
   - Updated `src/app/compare/page.tsx` with `@graph` JSON-LD combining `BreadcrumbList` and a 36-item `ItemList` (`position`, `name`, `url`, `description`).
   - Updated `scripts/qa-suite.mjs` to assert `data-compare-hub`, category filters, usage slider, `?src=compare_hub_` CTAs, and 36-item `ItemList` JSON-LD on `/compare`.
 - **Verification:** `npm.cmd run build` -> PASS (64/64 pages, 0 errors); `npm.cmd run qa` -> 57 passed, 0 failed.
+
+## Round 5
+- **Coach recommendation:** Interactive Custom Creator Stack ROI Calculator & `ItemList` Schema for the Homepage (`/`) (`Conversion / SEO`). *(Generated via `gemini-3.5-flash-lite` after transient HTTP 503 on `gemini-3.5-flash`.)*
+- **Changes made:**
+  - Created `src/components/HomepageStackCalculator.tsx` (`data-homepage-stack-calc`, 2–4 tool checkboxes with min 44px mobile touch targets, accessible slider 10–500 mins/mo with `aria-label="Creator stack output minutes"`, annual vs month-to-month totals & savings breakdown, direct `/api/go/[slug]?src=homepage_stack` CTAs, and mobile sticky summary bar).
+  - Updated `src/app/page.tsx` to mount `HomepageStackCalculator` inside `#calculator` and inject a 9-tool `SoftwareApplication` `ItemList` node into the homepage `@graph` JSON-LD.
+  - Updated `scripts/qa-suite.mjs` to assert `data-homepage-stack-calc`, ARIA slider attributes, `?src=homepage_stack` affiliate links, and the 9-tool `ItemList` JSON-LD on `/`.
+- **Verification:** `npm.cmd run build` -> PASS (64/64 pages, 0 errors); `npm.cmd run qa` -> 58 passed, 0 failed.

@@ -1,44 +1,15 @@
-### 1. Title
-Interactive Category-Filtered Comparison Matrix & Hub `ItemList` Structured Data (`/compare`)
-
-### 2. Category
-SEO / Conversion
-
-### 3. Why it matters
-The `/compare` index hub page target high-intent comparison traffic, but currently lacks category-based navigation and structured data indexing. Adding interactive category filters, live usage cost-differential badges on comparison cards, direct affiliate CTAs, and an `ItemList` JSON-LD schema speeds up buyer decisions and maximizes organic indexation for tool comparison search terms.
-
----
-
-### 4. Exact Implementation Spec
-
-#### **Files to Create / Edit:**
-- `src/components/CompareHubClient.tsx` (New client component for category filtering & usage preview)
-- `src/app/compare/page.tsx` (Edit page layout to mount `CompareHubClient` and add JSON-LD `ItemList` schema)
-- `scripts/qa-suite.mjs` (Add test assertions for compare hub structure, filters, CTAs, and schema)
-
-#### **User-Facing Behavior & Layout:**
-- **Interactive Category Filter Tabs:**
-  - `All Pairs` (default), `Voice & Audio` (ElevenLabs, Descript, Murf AI), `Video & Avatars` (HeyGen, Synthesia, Runway ML), `Shorts & Editing` (OpusClip, Captions, Descript, Midjourney).
-  - Smooth client-side state filtering without page reloads.
-- **Interactive Monthly Usage Slider & Live Cost Badging:**
-  - Range slider (10 to 300 mins/mo, default 60 mins/mo) that updates the projected annual cost differential on every visible comparison card.
-  - Card highlight badge: `"Save up to $X/yr with [Cheaper Tool]"` based on selected usage minutes.
-- **Dual Action CTAs per Card:**
-  - Primary CTA: Direct affiliate link to the cheaper tool for selected usage (`/api/go/[cheaper_slug]?src=compare_hub_[pair]`).
-  - Secondary CTA: Deep-dive comparison link (`/compare/[pair]`).
-- **Mobile & Desktop Requirements:**
-  - **Mobile (`<768px`):** Horizontal scrollable filter pills, full-width card layout with stacked CTA buttons.
-  - **Desktop (`>=768px`):** Grid layout (2-column or 3-column), sticky top toolbar for category filter and usage slider.
-- **Structured Data:**
-  - Inject an `ItemList` JSON-LD script into `/compare` listing all head-to-head comparison pairs with `position`, `name`, `url`, and `description`.
-
----
-
-### 5. QA Verification Check
-
-Add a test suite block in `scripts/qa-suite.mjs` verifying:
-1. `GET /compare` status `200` with container attribute `data-compare-hub`.
-2. Presence of category filter buttons (`data-compare-category="all"`, `data-compare-category="voice"`, etc.).
-3. Interactive usage slider presence (`data-compare-usage-slider`).
-4. Direct affiliate CTA links matching `/api/go/*?src=compare_hub_` on pair cards.
-5. Structured `ItemList` JSON-LD containing at least 36 `itemListElement` items with valid `@type: "ListItem"`, `position`, `name`, and absolute/relative `url`.
+1. **Title**: Interactive Custom Creator Stack ROI Calculator & `ItemList` Schema for the Homepage (`/`)
+2. **Category**: `Conversion / SEO`
+3. **Why it matters**: The homepage `/` is our primary top-of-funnel landing page, but currently lacks an interactive conversion widget and structured `ItemList` markup for our 9 AI creator tools. Adding a multi-tool custom stack cost calculator with live bundled annual savings and rich structured data will immediately boost engagement, dwell time, and affiliate click-through rates.
+4. **Exact implementation spec**:
+   - **Files to Edit/Create**:
+     - Create `src/components/HomepageStackCalculator.tsx` with `data-homepage-stack-calc`. Features: multi-checkbox toggle for selecting 2 to 4 tools from our 9 tools, an interactive monthly output minutes slider (10 to 500 mins/mo, ARIA attributes `aria-label="Creator stack output minutes"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`), a live combined annual cost vs. standalone costs breakdown, and direct affiliate CTA buttons (`/api/go/[slug]?src=homepage_stack`) for each selected tool. Mobile: vertical stacked layout with sticky bottom summary bar when 2+ tools are checked. Desktop: 2-column layout with left tool selector checkboxes and right real-time savings card.
+     - Update `src/app/page.tsx` to mount `HomepageStackCalculator` in a prominent section and inject a JSON-LD `ItemList` schema containing all 9 tools (`position`, `name`, `url`, `description`, `applicationCategory`, `operatingSystem`).
+   - **User-Facing Behavior**: Creators land on `/`, check the tools they currently use or want in their pipeline (e.g. ElevenLabs + Descript), adjust their monthly minute volume, see exact bundled savings, and click directly through affiliate tracking URLs.
+   - **Mobile & Desktop Requirements**: Mobile `<768px`: touch-friendly checkboxes (min 44px hit targets), sticky summary banner at viewport bottom. Desktop `>=768px`: clean side-by-side builder with instant calculations and high-contrast CTA buttons.
+5. **QA verification check**:
+   - Update `scripts/qa-suite.mjs` to fetch `http://localhost:3000/` and assert:
+     - Presence of `data-homepage-stack-calc`.
+     - Presence of `@type": "ItemList"` JSON-LD containing 9 items.
+     - Presence of at least one `/api/go/...` link with `?src=homepage_stack`.
+     - Presence of ARIA slider attributes on the usage slider.
