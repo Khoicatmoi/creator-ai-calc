@@ -16,16 +16,33 @@ export const metadata: Metadata = {
 };
 
 export default function CompareIndexPage() {
-  const totalPairs = getAllComparisonPairs().length;
+  const allPairs = getAllComparisonPairs();
+  const totalPairs = allPairs.length;
   const meta = getDatasetMeta();
   const siteUrl = getSiteUrl();
 
-  const breadcrumbLd = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: "Comparisons", item: `${siteUrl}/compare` },
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Comparisons", item: `${siteUrl}/compare` },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: "AI Creator Tool Head-to-Head Pricing Comparisons",
+        numberOfItems: totalPairs,
+        itemListElement: allPairs.map((pair, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          name: `${pair.toolA.name} vs ${pair.toolB.name} Pricing Comparison`,
+          url: `${siteUrl}/compare/${pair.slug}`,
+          description: `Side-by-side pricing calculator comparing ${pair.toolA.name} and ${pair.toolB.name} monthly and annual costs.`,
+        })),
+      },
     ],
   };
 
@@ -33,7 +50,7 @@ export default function CompareIndexPage() {
     <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 space-y-8">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       <div>

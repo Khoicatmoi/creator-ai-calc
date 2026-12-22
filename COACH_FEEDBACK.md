@@ -1,34 +1,44 @@
-### Title
-Interactive Plan Tier Cost Calculator & Enhanced `SoftwareApplication` Rich Schema for Tool Pages (`/tools/[slug]`)
+### 1. Title
+Interactive Category-Filtered Comparison Matrix & Hub `ItemList` Structured Data (`/compare`)
 
-### Category
-Conversion / SEO
+### 2. Category
+SEO / Conversion
 
-### Why it matters
-High-intent searchers landing on tool detail pages (`/tools/[slug]`) look for exact plan tier recommendations based on their monthly output. Adding an interactive usage cost estimator with tier-specific affiliate CTAs maximizes direct conversion while structured `SoftwareApplication` JSON-LD with `offers` array unlocks search rich snippets.
-
----
-
-### Exact Implementation Spec
-
-1. **Interactive Plan Tier Calculator (`src/components/ToolPlanCalculator.tsx` or inside tool client page):**
-   - Create an interactive plan tier usage slider (`data-tool-plan-calculator`) on `/tools/[slug]` allowing users to select estimated monthly usage (e.g., 5 to 600 minutes or credits/month).
-   - Dynamically compute and display:
-     - Recommended plan tier (e.g., Free, Creator, Pro, Business) based on selected usage limit.
-     - Annual vs. Monthly price differential and net annual savings ($/year).
-     - Prominent primary CTA button pointing to `/api/go/[slug]?src=tool_plan_[tier]` with tracking source.
-   - Mobile & Desktop UX: Full-width responsive container on mobile `<768px>`, side-by-side calculation card on desktop `>=768px`.
-   - Accessibility: `aria-label="Monthly usage slider"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, and keyboard support.
-
-2. **Structured `SoftwareApplication` JSON-LD Schema (`src/app/tools/[slug]/page.tsx`):**
-   - Enhance the JSON-LD script on `/tools/[slug]` to include a structured `@type: "SoftwareApplication"` definition with:
-     - `name`, `applicationCategory: "MultimediaApplication"`, `operatingSystem: "Web"`
-     - `offers`: an array of `Offer` schemas detailing each plan tier's price, `priceCurrency: "USD"`, and signup `url`.
-     - `aggregateRating`: structured rating object based on internal tool meta rating.
+### 3. Why it matters
+The `/compare` index hub page target high-intent comparison traffic, but currently lacks category-based navigation and structured data indexing. Adding interactive category filters, live usage cost-differential badges on comparison cards, direct affiliate CTAs, and an `ItemList` JSON-LD schema speeds up buyer decisions and maximizes organic indexation for tool comparison search terms.
 
 ---
 
-### QA Verification Check
-In `scripts/qa-suite.mjs`, add tests that assert:
-1. All 9 `/tools/[slug]` pages contain `data-tool-plan-calculator` with responsive usage sliders and affiliate direct links matching `/api/go/`.
-2. All 9 `/tools/[slug]` pages render valid `SoftwareApplication` JSON-LD containing an `offers` array with price and currency parameters.
+### 4. Exact Implementation Spec
+
+#### **Files to Create / Edit:**
+- `src/components/CompareHubClient.tsx` (New client component for category filtering & usage preview)
+- `src/app/compare/page.tsx` (Edit page layout to mount `CompareHubClient` and add JSON-LD `ItemList` schema)
+- `scripts/qa-suite.mjs` (Add test assertions for compare hub structure, filters, CTAs, and schema)
+
+#### **User-Facing Behavior & Layout:**
+- **Interactive Category Filter Tabs:**
+  - `All Pairs` (default), `Voice & Audio` (ElevenLabs, Descript, Murf AI), `Video & Avatars` (HeyGen, Synthesia, Runway ML), `Shorts & Editing` (OpusClip, Captions, Descript, Midjourney).
+  - Smooth client-side state filtering without page reloads.
+- **Interactive Monthly Usage Slider & Live Cost Badging:**
+  - Range slider (10 to 300 mins/mo, default 60 mins/mo) that updates the projected annual cost differential on every visible comparison card.
+  - Card highlight badge: `"Save up to $X/yr with [Cheaper Tool]"` based on selected usage minutes.
+- **Dual Action CTAs per Card:**
+  - Primary CTA: Direct affiliate link to the cheaper tool for selected usage (`/api/go/[cheaper_slug]?src=compare_hub_[pair]`).
+  - Secondary CTA: Deep-dive comparison link (`/compare/[pair]`).
+- **Mobile & Desktop Requirements:**
+  - **Mobile (`<768px`):** Horizontal scrollable filter pills, full-width card layout with stacked CTA buttons.
+  - **Desktop (`>=768px`):** Grid layout (2-column or 3-column), sticky top toolbar for category filter and usage slider.
+- **Structured Data:**
+  - Inject an `ItemList` JSON-LD script into `/compare` listing all head-to-head comparison pairs with `position`, `name`, `url`, and `description`.
+
+---
+
+### 5. QA Verification Check
+
+Add a test suite block in `scripts/qa-suite.mjs` verifying:
+1. `GET /compare` status `200` with container attribute `data-compare-hub`.
+2. Presence of category filter buttons (`data-compare-category="all"`, `data-compare-category="voice"`, etc.).
+3. Interactive usage slider presence (`data-compare-usage-slider`).
+4. Direct affiliate CTA links matching `/api/go/*?src=compare_hub_` on pair cards.
+5. Structured `ItemList` JSON-LD containing at least 36 `itemListElement` items with valid `@type: "ListItem"`, `position`, `name`, and absolute/relative `url`.

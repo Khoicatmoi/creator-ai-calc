@@ -23,3 +23,11 @@
   - Updated `src/app/tools/[slug]/page.tsx` to mount `ToolPlanCalculator` and upgrade `SoftwareApplication.offers` from a single `AggregateOffer` to a full `Offer[]` array covering every plan tier (`name`, `price`, `priceCurrency: "USD"`, `url`). (Intentionally omitted fabricated `aggregateRating` to stay compliant with Google structured data policies.)
   - Updated `scripts/qa-suite.mjs` to assert `data-tool-plan-calculator`, slider ARIA label, `/api/go/[slug]?src=tool_plan_`, and `SoftwareApplication.offers[]` across all 9 `/tools/[slug]` pages.
 - **Verification:** `npm.cmd run build` -> PASS (64/64 pages, 0 errors); `npm.cmd run qa` -> 56 passed, 0 failed.
+
+## Round 4
+- **Coach recommendation:** Interactive Category-Filtered Comparison Matrix & Hub `ItemList` Structured Data (`/compare`) (`SEO / Conversion`).
+- **Changes made:**
+  - Upgraded `src/components/CompareDirectory.tsx` with `data-compare-hub`, category filter pills (`data-compare-category`: `all`, `voice`, `avatar`, `clipping`, `editing`) horizontally scrollable on mobile, sticky toolbar on desktop, interactive monthly usage slider (`data-compare-usage-slider`, 10–300 mins/mo), live annual savings badges (`Save up to $X/yr with [Cheaper Tool]`), and dual CTAs per card (`/api/go/[cheaper]?src=compare_hub_[pair]` + `/compare/[pair]`).
+  - Updated `src/app/compare/page.tsx` with `@graph` JSON-LD combining `BreadcrumbList` and a 36-item `ItemList` (`position`, `name`, `url`, `description`).
+  - Updated `scripts/qa-suite.mjs` to assert `data-compare-hub`, category filters, usage slider, `?src=compare_hub_` CTAs, and 36-item `ItemList` JSON-LD on `/compare`.
+- **Verification:** `npm.cmd run build` -> PASS (64/64 pages, 0 errors); `npm.cmd run qa` -> 57 passed, 0 failed.

@@ -311,6 +311,44 @@ async function runHttpChecks() {
     );
   }
 
+  const hubRes = await fetch(`${BASE_URL}/compare`);
+  const hubHtml = await hubRes.text();
+  const hubLdMatch = hubHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  let hubListOk = false;
+  let hubListCount = 0;
+  if (hubLdMatch) {
+    try {
+      const parsed = JSON.parse(hubLdMatch[1]);
+      const listNode = Array.isArray(parsed?.["@graph"])
+        ? parsed["@graph"].find((n) => n?.["@type"] === "ItemList")
+        : null;
+      const elems = Array.isArray(listNode?.itemListElement) ? listNode.itemListElement : [];
+      hubListCount = elems.length;
+      hubListOk =
+        hubListCount >= 36 &&
+        elems.every(
+          (el) =>
+            el?.["@type"] === "ListItem" &&
+            typeof el?.position === "number" &&
+            typeof el?.name === "string" &&
+            typeof el?.url === "string"
+        );
+    } catch {
+      hubListOk = false;
+    }
+  }
+  const hubUiOk =
+    hubHtml.includes('data-compare-hub="true"') &&
+    hubHtml.includes('data-compare-category="all"') &&
+    hubHtml.includes('data-compare-category="voice"') &&
+    hubHtml.includes('data-compare-usage-slider="true"') &&
+    hubHtml.includes("?src=compare_hub_");
+  check(
+    "Compare hub /compare has filters, usage slider, affiliate CTAs & 36-item ItemList JSON-LD",
+    hubRes.status === 200 && hubListOk && hubUiOk,
+    `status=${hubRes.status}, hubListCount=${hubListCount}, hubListOk=${hubListOk}, hubUiOk=${hubUiOk}`
+  );
+
   const cronSecret = (process.env.CRON_SECRET || "").trim();
   if (cronSecret) {
     const unauthCronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);
