@@ -72,7 +72,12 @@ export default function CostCalculator({
   const [copiedState, setCopiedState] = useState<"idle" | "link" | "quote">("idle");
   const [hydrated, setHydrated] = useState<boolean>(false);
 
-  const isLocked = Boolean(lockedSlugs && lockedSlugs.length > 0);
+  const lockedKey = lockedSlugs && lockedSlugs.length > 0 ? lockedSlugs.join(",") : "";
+  const stableLockedSlugs = useMemo(
+    () => (lockedKey ? lockedKey.split(",") : undefined),
+    [lockedKey]
+  );
+  const isLocked = Boolean(stableLockedSlugs && stableLockedSlugs.length > 0);
   const maxDiscountPct = useMemo(() => getMaxAnnualDiscountPercent(), []);
 
   // SSG-safe URL hydration without useSearchParams()
@@ -108,7 +113,10 @@ export default function CostCalculator({
     if (require4K) params.set("4k", "1");
     if (!allowMultiPack) params.set("multi", "0");
     const nextUrl = `${window.location.pathname}?${params.toString()}${window.location.hash}`;
-    window.history.replaceState(null, "", nextUrl);
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, "", nextUrl);
+    }
   }, [
     syncUrl,
     hydrated,
@@ -137,7 +145,7 @@ export default function CostCalculator({
           require4K: effectiveRequire4K,
           allowMultiPack,
         },
-        lockedSlugs
+        stableLockedSlugs
       ),
     [
       monthlyMinutes,
@@ -148,7 +156,7 @@ export default function CostCalculator({
       requireVoiceCloning,
       effectiveRequire4K,
       allowMultiPack,
-      lockedSlugs,
+      stableLockedSlugs,
     ]
   );
 
@@ -166,6 +174,8 @@ export default function CostCalculator({
       },
       results
     );
+    // Notify parent only on primitive filter/workload changes to prevent render loops
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     onStateChange,
     monthlyMinutes,
@@ -175,7 +185,6 @@ export default function CostCalculator({
     requireVoiceCloning,
     effectiveRequire4K,
     allowMultiPack,
-    results,
   ]);
 
   const matchingResults = results.filter((r) => r.meetsAllRequirements);

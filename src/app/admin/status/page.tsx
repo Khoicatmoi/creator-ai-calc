@@ -1,13 +1,30 @@
-import Link from "next/link";
-import { CheckCircle2, Lock, XCircle, ExternalLink, Activity } from "lucide-react";
+import { CheckCircle2, Lock, XCircle, Send, Activity } from "lucide-react";
 import { getAllComparisonPairs, getAllTools, getDatasetMeta } from "@/lib/calculator";
 import { hasLiveAffiliateUrl } from "@/lib/affiliates";
 import { getDailyStats } from "@/lib/stats";
+import { escapeTelegramHtml, sendTelegramMessage } from "@/lib/telegram";
 
 export const dynamic = "force-dynamic";
 
 interface StatusPageProps {
-  searchParams: Promise<{ key?: string }>;
+  searchParams: Promise<{ key?: string; sent?: string }>;
+}
+
+async function sendTestReportAction(formData: FormData) {
+  "use server";
+  const providedKey = String(formData.get("key") || "");
+  const adminSecret = process.env.ADMIN_SECRET?.trim();
+  if (adminSecret && providedKey !== adminSecret) return;
+
+  const stats = await getDailyStats();
+  const meta = getDatasetMeta();
+  const text = [
+    `🧪 <b>Báo cáo thử CreatorCostAI (${escapeTelegramHtml(stats.date)})</b>`,
+    `• Tổng lượt bấm Affiliate hôm nay: <b>${stats.totalClicks}</b>`,
+    `• Kho lưu trữ thống kê: <code>${stats.storage}</code>`,
+    `• Dữ liệu giá cập nhật lần cuối: <code>${escapeTelegramHtml(meta.lastUpdated)}</code> (${meta.toolCount} công cụ)`,
+  ].join("\n");
+  await sendTelegramMessage(text);
 }
 
 export default async function AdminStatusPage({ searchParams }: StatusPageProps) {
@@ -73,13 +90,16 @@ export default async function AdminStatusPage({ searchParams }: StatusPageProps)
             Live readiness checklist, affiliate link coverage, and today&apos;s click metrics.
           </p>
         </div>
-        <Link
-          href="/api/cron/daily-report"
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900 px-4 py-2 text-xs font-medium text-slate-200 hover:border-emerald-500/60"
-        >
-          Preview Daily Cron JSON
-          <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-        </Link>
+        <form action={sendTestReportAction}>
+          <input type="hidden" name="key" value={key || ""} />
+          <button
+            type="submit"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-500/50 bg-emerald-500/15 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 transition cursor-pointer"
+          >
+            <Send className="h-3.5 w-3.5" aria-hidden="true" />
+            Send Test Report to Telegram
+          </button>
+        </form>
       </div>
 
       {/* KPI Row */}

@@ -16,6 +16,7 @@ interface CompareClientProps {
 export default function CompareClient({ pairSlug, slugA, slugB }: CompareClientProps) {
   const toolA = useMemo(() => getToolBySlug(slugA)!, [slugA]);
   const toolB = useMemo(() => getToolBySlug(slugB)!, [slugB]);
+  const lockedSlugs = useMemo(() => [toolA.slug, toolB.slug], [toolA.slug, toolB.slug]);
 
   const [state, setState] = useState<CalculatorState>({
     monthlyMinutes: 60,
@@ -27,12 +28,19 @@ export default function CompareClient({ pairSlug, slugA, slugB }: CompareClientP
     allowMultiPack: true,
   });
 
-  const handleStateChange = useCallback(
-    (nextState: CalculatorState) => {
-      setState(nextState);
-    },
-    []
-  );
+  const handleStateChange = useCallback((nextState: CalculatorState) => {
+    setState((prev) =>
+      prev.monthlyMinutes === nextState.monthlyMinutes &&
+      prev.billing === nextState.billing &&
+      prev.category === nextState.category &&
+      prev.requireCommercial === nextState.requireCommercial &&
+      prev.requireVoiceCloning === nextState.requireVoiceCloning &&
+      prev.require4K === nextState.require4K &&
+      prev.allowMultiPack === nextState.allowMultiPack
+        ? prev
+        : nextState
+    );
+  }, []);
 
   const resA = useMemo(
     () =>
@@ -149,7 +157,7 @@ export default function CompareClient({ pairSlug, slugA, slugB }: CompareClientP
 
       {/* Synced Interactive Comparison Calculator */}
       <CostCalculator
-        lockedSlugs={[toolA.slug, toolB.slug]}
+        lockedSlugs={lockedSlugs}
         initialMinutes={60}
         sourceTag={`compare_${pairSlug}`}
         hide4KFilter={hide4K}
