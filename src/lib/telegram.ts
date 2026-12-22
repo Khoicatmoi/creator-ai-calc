@@ -11,7 +11,10 @@ export function escapeTelegramHtml(input: string): string {
     .replace(/"/g, "&quot;");
 }
 
-export async function sendTelegramMessage(text: string): Promise<TelegramResult> {
+export async function sendTelegramMessage(
+  text: string,
+  timeoutMs = 8000
+): Promise<TelegramResult> {
   const token = process.env.TELEGRAM_BOT_TOKEN?.trim();
   const chatId = process.env.TELEGRAM_CHAT_ID?.trim();
 
@@ -20,7 +23,7 @@ export async function sendTelegramMessage(text: string): Promise<TelegramResult>
   }
 
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 8000);
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const response = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
