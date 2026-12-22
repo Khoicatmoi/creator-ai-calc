@@ -212,6 +212,40 @@ async function runHttpChecks() {
     `status=${goRes.status}, loc=${goRes.headers.get("location")}, expectedPrefix=${expectedElevenPrefix}`
   );
 
+  const compareSamples = [
+    ["elevenlabs-vs-descript", "elevenlabs", "descript"],
+    ["heygen-vs-synthesia", "heygen", "synthesia"],
+    ["opusclip-vs-descript", "opusclip", "descript"],
+  ];
+  for (const [pairSlug, slugA, slugB] of compareSamples) {
+    const cmpRes = await fetch(`${BASE_URL}/compare/${pairSlug}`);
+    const cmpHtml = await cmpRes.text();
+    const ldMatch = cmpHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let hasFaqSchema = false;
+    let faqCount = 0;
+    if (ldMatch) {
+      try {
+        const parsed = JSON.parse(ldMatch[1]);
+        const faqNode = Array.isArray(parsed?.["@graph"])
+          ? parsed["@graph"].find((n) => n?.["@type"] === "FAQPage")
+          : null;
+        faqCount = Array.isArray(faqNode?.mainEntity) ? faqNode.mainEntity.length : 0;
+        hasFaqSchema = faqCount >= 4;
+      } catch {
+        hasFaqSchema = false;
+      }
+    }
+    const hasSticky =
+      cmpHtml.includes(`data-sticky-compare-cta="${pairSlug}"`) &&
+      cmpHtml.includes(`href="/api/go/${slugA}?src=sticky_compare_${pairSlug}"`) &&
+      cmpHtml.includes(`href="/api/go/${slugB}?src=sticky_compare_${pairSlug}"`);
+    check(
+      `Compare ${pairSlug} has FAQPage JSON-LD (>=4 Qs) and sticky dual CTA`,
+      cmpRes.status === 200 && hasFaqSchema && hasSticky,
+      `status=${cmpRes.status}, faqCount=${faqCount}, hasSticky=${hasSticky}`
+    );
+  }
+
   const cronSecret = (process.env.CRON_SECRET || "").trim();
   if (cronSecret) {
     const unauthCronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);

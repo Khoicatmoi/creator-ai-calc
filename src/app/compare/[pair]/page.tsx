@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import CompareClient from "@/components/CompareClient";
+import StickyCompareCTA from "@/components/StickyCompareCTA";
 import {
   calculateToolCost,
   formatUSD,
@@ -75,6 +76,45 @@ export default async function ComparePage({ params }: PageProps) {
     )
     .slice(0, 6);
 
+  const heavyMinutes = 600;
+  const heavyA = calculateToolCost(toolA, {
+    monthlyMinutes: heavyMinutes,
+    billing: "annual",
+    requireCommercial: true,
+  });
+  const heavyB = calculateToolCost(toolB, {
+    monthlyMinutes: heavyMinutes,
+    billing: "annual",
+    requireCommercial: true,
+  });
+  const heavyCheaper = heavyA.monthlyCost <= heavyB.monthlyCost ? heavyA : heavyB;
+  const heavyPricier = heavyA.monthlyCost <= heavyB.monthlyCost ? heavyB : heavyA;
+  const heavyDiff = Number((heavyPricier.monthlyCost - heavyCheaper.monthlyCost).toFixed(2));
+
+  const monthlyBillA = calculateToolCost(toolA, {
+    monthlyMinutes: benchmarkMinutes,
+    billing: "monthly",
+    requireCommercial: true,
+  });
+  const monthlyBillB = calculateToolCost(toolB, {
+    monthlyMinutes: benchmarkMinutes,
+    billing: "monthly",
+    requireCommercial: true,
+  });
+  const toolAFreeTier = toolA.tiers.find((t) => t.monthlyPrice === 0);
+  const toolBFreeTier = toolB.tiers.find((t) => t.monthlyPrice === 0);
+  const freeTierAnswer =
+    toolAFreeTier && toolBFreeTier
+      ? `Yes — both ${toolA.name} (${toolAFreeTier.name}: ${toolAFreeTier.includedMinutes} mins) and ${toolB.name} (${toolBFreeTier.name}: ${toolBFreeTier.includedMinutes} mins) offer free tiers for testing before upgrading.`
+      : toolAFreeTier
+        ? `${toolA.name} offers a free tier (${toolAFreeTier.name}, up to ${toolAFreeTier.includedMinutes} mins), while ${toolB.name} starts with paid plans.`
+        : toolBFreeTier
+          ? `${toolB.name} offers a free tier (${toolBFreeTier.name}, up to ${toolBFreeTier.includedMinutes} mins), while ${toolA.name} starts with paid plans.`
+          : `Neither ${toolA.name} nor ${toolB.name} currently lists an ongoing $0 free tier with commercial usage rights.`;
+
+  const annualSaveA = Number(Math.max(0, (monthlyBillA.monthlyCost - resA.monthlyCost) * 12).toFixed(2));
+  const annualSaveB = Number(Math.max(0, (monthlyBillB.monthlyCost - resB.monthlyCost) * 12).toFixed(2));
+
   const faqs = [
     {
       q: `Is ${toolA.name} cheaper than ${toolB.name}?`,
@@ -82,6 +122,21 @@ export default async function ComparePage({ params }: PageProps) {
         monthlyDiff === 0
           ? `At ${benchmarkMinutes} mins/month on annual billing with a commercial license, both cost ${formatUSD(cheaper.monthlyCost)}/month.`
           : `At ${benchmarkMinutes} mins/month on annual billing with a commercial license, ${cheaper.tool.name} is cheaper at ${formatUSD(cheaper.monthlyCost)}/month—saving ${formatUSD(monthlyDiff)}/month (${formatUSD(monthlyDiff * 12)}/year) compared to ${pricier.tool.name}.`,
+    },
+    {
+      q: `Which tool is cheaper for 10 hours (${heavyMinutes} mins/month) of production?`,
+      a:
+        heavyDiff === 0
+          ? `At 10 hours/month on annual billing with commercial rights, both ${toolA.name} and ${toolB.name} come out to ${formatUSD(heavyCheaper.monthlyCost)}/month.`
+          : `At 10 hours/month (${heavyMinutes} mins), ${heavyCheaper.tool.name} costs ${formatUSD(heavyCheaper.monthlyCost)}/month (${heavyCheaper.recommendedTier.name}) versus ${formatUSD(heavyPricier.monthlyCost)}/month for ${heavyPricier.tool.name}—saving ${formatUSD(heavyDiff)}/month.`,
+    },
+    {
+      q: `Do ${toolA.name} or ${toolB.name} offer a free tier?`,
+      a: freeTierAnswer,
+    },
+    {
+      q: `How much can you save with annual billing on ${toolA.name} vs ${toolB.name}?`,
+      a: `For ${benchmarkMinutes} mins/month with commercial licensing, annual billing saves ${formatUSD(annualSaveA)}/year on ${toolA.name} and ${formatUSD(annualSaveB)}/year on ${toolB.name} compared to paying month-to-month.`,
     },
     {
       q: `Who should pick ${toolA.name} instead of ${toolB.name}?`,
@@ -159,7 +214,7 @@ export default async function ComparePage({ params }: PageProps) {
       </section>
 
       {/* FAQs */}
-      <section className="space-y-3">
+      <section className="space-y-3 pb-14">
         <h2 className="text-xl font-bold text-white">Frequently Asked Questions</h2>
         {faqs.map((f) => (
           <details
@@ -179,6 +234,17 @@ export default async function ComparePage({ params }: PageProps) {
           </details>
         ))}
       </section>
+
+      <StickyCompareCTA
+        pairSlug={slug}
+        toolAName={toolA.name}
+        toolASlug={toolA.slug}
+        toolBName={toolB.name}
+        toolBSlug={toolB.slug}
+        cheaperName={cheaper.tool.name}
+        monthlyDiffLabel={formatUSD(monthlyDiff)}
+        hasSavings={monthlyDiff > 0}
+      />
     </div>
   );
 }
