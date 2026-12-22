@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -5,6 +6,24 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.resolve(__dirname, "..", "src", "data", "tools.json");
 const BASE_URL = (process.env.BASE_URL || "http://localhost:3000").replace(/\/+$/, "");
+
+function loadEnvLocal() {
+  const envPath = path.resolve(__dirname, "..", ".env.local");
+  if (!existsSync(envPath)) return;
+  for (const line of readFileSync(envPath, "utf8").split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eqIndex = trimmed.indexOf("=");
+    if (eqIndex === -1) continue;
+    const key = trimmed.slice(0, eqIndex).trim();
+    const val = trimmed.slice(eqIndex + 1).trim().replace(/^["']|["']$/g, "");
+    if (key && !(key in process.env)) {
+      process.env[key] = val;
+    }
+  }
+}
+
+loadEnvLocal();
 
 let passed = 0;
 let failed = 0;
@@ -180,21 +199,41 @@ async function runHttpChecks() {
     `status=${revRes.status}, loc=${revRes.headers.get("location")}`
   );
 
+  const expectedElevenPrefix = (process.env.AFF_URL_ELEVENLABS || "").trim() || "https://elevenlabs.io/";
   const goRes = await fetch(`${BASE_URL}/api/go/elevenlabs?src=qa_suite`, {
     redirect: "manual",
-    headers: { "User-Agent": "Mozilla/5.0 QA-Human-Check" },
+    headers: { "User-Agent": "CreatorCostAI-QA-Bot/1.0" },
   });
   check(
     "GET /api/go/elevenlabs -> 302 with noindex header",
     goRes.status === 302 &&
       (goRes.headers.get("x-robots-tag") || "").includes("noindex") &&
-      (goRes.headers.get("location") || "").startsWith("https://elevenlabs.io/"),
-    `status=${goRes.status}, loc=${goRes.headers.get("location")}`
+      (goRes.headers.get("location") || "").startsWith(expectedElevenPrefix),
+    `status=${goRes.status}, loc=${goRes.headers.get("location")}, expectedPrefix=${expectedElevenPrefix}`
   );
 
-  const cronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);
-  const cronJson = await cronRes.json();
-  check("GET /api/cron/daily-report -> 200 ok:true", cronRes.status === 200 && cronJson.ok === true);
+  const cronSecret = (process.env.CRON_SECRET || "").trim();
+  if (cronSecret) {
+    const unauthCronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);
+    check(
+      "GET /api/cron/daily-report (unauth) -> 401",
+      unauthCronRes.status === 401,
+      `got ${unauthCronRes.status}`
+    );
+    const authCronRes = await fetch(`${BASE_URL}/api/cron/daily-report?dryRun=1`, {
+      headers: { Authorization: `Bearer ${cronSecret}` },
+    });
+    const authCronJson = await authCronRes.json();
+    check(
+      "GET /api/cron/daily-report?dryRun=1 (auth) -> 200 ok:true",
+      authCronRes.status === 200 && authCronJson.ok === true && authCronJson.telegramStatus === "dry_run",
+      `status=${authCronRes.status}, body=${JSON.stringify(authCronJson)}`
+    );
+  } else {
+    const cronRes = await fetch(`${BASE_URL}/api/cron/daily-report?dryRun=1`);
+    const cronJson = await cronRes.json();
+    check("GET /api/cron/daily-report?dryRun=1 -> 200 ok:true", cronRes.status === 200 && cronJson.ok === true);
+  }
 }
 
 async function main() {

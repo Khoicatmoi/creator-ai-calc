@@ -19,6 +19,28 @@ function loadEnvLocal() {
   }
 }
 
+function listRoutes(dir, base = dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      listRoutes(full, base, acc);
+    } else if (/^(page|route|opengraph-image)\.(ts|tsx)$/.test(entry.name)) {
+      const rel = path.relative(base, full).replace(/\\/g, "/");
+      acc.push(rel);
+    }
+  }
+  return acc.sort();
+}
+
+function runGit(cmd) {
+  try {
+    return execSync(cmd, { encoding: "utf8" }).trim();
+  } catch (err) {
+    return `(error running ${cmd}: ${err instanceof Error ? err.message : String(err)})`;
+  }
+}
+
 loadEnvLocal();
 
 const apiKey = process.env.GEMINI_API_KEY;
@@ -27,35 +49,68 @@ if (!apiKey) {
   process.exit(1);
 }
 
-const diff = execSync("git status -s && git diff --stat", { encoding: "utf8" });
+const gitStatus = runGit("git status -s");
+const gitDiffStat = runGit("git diff --stat");
+const gitLog = runGit("git log -n 10 --oneline");
+const routes = listRoutes(path.resolve(process.cwd(), "src", "app"));
 const report = fs.existsSync("COACH_REPORT.md")
   ? fs.readFileSync("COACH_REPORT.md", "utf8")
-  : "(No previous report yet — this is round 1.)";
+  : "(No previous report yet — this is Round 1.)";
 
-const prompt = `Bạn là Growth & Product Coach cho website affiliate CreatorCostAI (Next.js 15, Tailwind, TypeScript).
-Dựa trên thay đổi gần nhất và báo cáo dưới đây, hãy chỉ ra đúng 1 hạng mục ưu tiên cao nhất tiếp theo (SEO, UX, hoặc tỷ lệ chuyển đổi Affiliate) có thể code xong trong 1 vòng và kiểm chứng được bằng npm run build & npm run qa.
+const prompt = `You are a pragmatic Growth, SEO & Product Coach for CreatorCostAI (Next.js 15 App Router, Tailwind CSS v4, TypeScript), an AI creator tool pricing calculator & comparison affiliate website (9 tools, 36 head-to-head comparison pairs, 9 alternatives pages, /tools, /compare, /methodology, /admin/status, /opengraph-image, /api/go/[slug], /api/cron/daily-report).
 
-Git status/diff:
-${diff || "(clean)"}
+Your task: Propose EXACTLY ONE distinct, concrete, high-ROI improvement for the NEXT round (SEO, UX, affiliate conversion rate, or on-site revenue capture).
 
-Báo cáo từ Worker:
+Strict rules:
+- MUST be a new task NOT already completed in the git log or COACH_REPORT.md below.
+- MUST be code-only / on-site, requiring NO external paid services, NO external accounts, NO API keys, NO DNS changes, and NO manual logins.
+- MUST NOT break core pricing math in src/lib/calculator.ts or delete existing sitemap URLs.
+- MUST be small enough to implement cleanly in ONE round and verify with \`npm run build\` and \`npm run qa\`.
+- Output concisely in English or Vietnamese with:
+  1. **Title** (one line)
+  2. **Category** (SEO / UX / Conversion / Revenue)
+  3. **Why it matters** (2 sentences max)
+  4. **Exact implementation spec** (specific files to create/edit, user-facing behavior, mobile & desktop requirements)
+  5. **QA verification check** (what to assert in scripts/qa-suite.mjs)
+
+Current src/app routes:
+${routes.map((r) => `- ${r}`).join("\n")}
+
+Recent git log:
+${gitLog || "(none)"}
+
+Current git status:
+${gitStatus || "(clean)"}
+
+Current git diff --stat:
+${gitDiffStat || "(none)"}
+
+Previous COACH_REPORT.md:
 ${report}`;
 
-const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+const model = process.env.GEMINI_MODEL || "gemini-3.5-flash";
 const res = await fetch(
-  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`,
+  `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
   {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json",
+      "x-goog-api-key": apiKey,
+    },
     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] }),
   }
 );
 
+if (!res.ok) {
+  const errText = await res.text();
+  throw new Error(`Gemini API HTTP ${res.status} (${model}): ${errText.slice(0, 500)}`);
+}
+
 const data = await res.json();
 const feedback = data?.candidates?.[0]?.content?.parts?.[0]?.text;
 if (!feedback) {
-  throw new Error(`Gemini API error: ${JSON.stringify(data)}`);
+  throw new Error(`Gemini API returned empty content: ${JSON.stringify(data).slice(0, 500)}`);
 }
 
 fs.writeFileSync("COACH_FEEDBACK.md", feedback, "utf8");
-console.log("Updated COACH_FEEDBACK.md");
+console.log(`Updated COACH_FEEDBACK.md using ${model} (${feedback.length} chars)`);

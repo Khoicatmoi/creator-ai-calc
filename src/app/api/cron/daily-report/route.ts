@@ -52,7 +52,10 @@ export async function GET(request: NextRequest) {
     lines.push("", "<i>Chưa có click nào được ghi nhận trong kỳ báo cáo.</i>");
   }
 
-  const tgResult = await sendTelegramMessage(lines.join("\n"));
+  const isDryRun = request.nextUrl.searchParams.get("dryRun") === "1";
+  const tgResult = isDryRun
+    ? { sent: false, reason: "dry_run" as const }
+    : await sendTelegramMessage(lines.join("\n"));
 
   return NextResponse.json({
     ok: true,
