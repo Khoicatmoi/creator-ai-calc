@@ -279,6 +279,38 @@ async function runHttpChecks() {
     );
   }
 
+  for (const tool of rawData.tools) {
+    const toolRes = await fetch(`${BASE_URL}/tools/${tool.slug}`);
+    const toolHtml = await toolRes.text();
+    const ldMatch = toolHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let offersOk = false;
+    let offerCount = 0;
+    if (ldMatch) {
+      try {
+        const parsed = JSON.parse(ldMatch[1]);
+        const appNode = Array.isArray(parsed?.["@graph"])
+          ? parsed["@graph"].find((n) => n?.["@type"] === "SoftwareApplication")
+          : null;
+        const offers = Array.isArray(appNode?.offers) ? appNode.offers : [];
+        offerCount = offers.length;
+        offersOk =
+          offerCount >= 1 &&
+          offers.every((o) => o?.["@type"] === "Offer" && o?.price !== undefined && o?.priceCurrency === "USD");
+      } catch {
+        offersOk = false;
+      }
+    }
+    const planCalcOk =
+      toolHtml.includes(`data-tool-plan-calculator="${tool.slug}"`) &&
+      toolHtml.includes('aria-label="Monthly usage slider"') &&
+      toolHtml.includes(`href="/api/go/${tool.slug}?src=tool_plan_`);
+    check(
+      `Tool /tools/${tool.slug} has plan calculator & SoftwareApplication offers[]`,
+      toolRes.status === 200 && offersOk && planCalcOk,
+      `status=${toolRes.status}, offerCount=${offerCount}, offersOk=${offersOk}, planCalcOk=${planCalcOk}`
+    );
+  }
+
   const cronSecret = (process.env.CRON_SECRET || "").trim();
   if (cronSecret) {
     const unauthCronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);

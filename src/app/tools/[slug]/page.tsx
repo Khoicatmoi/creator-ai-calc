@@ -11,6 +11,7 @@ import {
   ThumbsUp,
 } from "lucide-react";
 import CostCalculator from "@/components/CostCalculator";
+import ToolPlanCalculator from "@/components/ToolPlanCalculator";
 import {
   formatUSD,
   getAllComparisonPairs,
@@ -93,13 +94,15 @@ export default async function ToolDetailPage({ params }: PageProps) {
         operatingSystem: "Web",
         dateModified: tool.lastVerifiedAt,
         description: tool.tagline,
-        offers: {
-          "@type": "AggregateOffer",
-          lowPrice: Math.min(...tool.tiers.map((t) => t.annualMonthlyPrice)),
-          highPrice: Math.max(...tool.tiers.map((t) => t.monthlyPrice)),
+        url: `${siteUrl}/tools/${tool.slug}`,
+        offers: tool.tiers.map((tier) => ({
+          "@type": "Offer",
+          name: tier.name,
+          price: tier.annualMonthlyPrice.toFixed(2),
           priceCurrency: "USD",
-          offerCount: tool.tiers.length,
-        },
+          url: tool.pricingUrl,
+          description: `${tier.name} plan (${tier.includedMinutes.toLocaleString()} mins/mo; monthly billing ${formatUSD(tier.monthlyPrice)}/mo)`,
+        })),
       },
       {
         "@type": "FAQPage",
@@ -170,6 +173,9 @@ export default async function ToolDetailPage({ params }: PageProps) {
           </div>
         </div>
       </div>
+
+      {/* Quick interactive plan tier finder with tier-specific affiliate CTA */}
+      <ToolPlanCalculator tool={tool} />
 
       {/* Single-tool interactive calculator (hides 4K toggle for audio-only tools) */}
       <CostCalculator
