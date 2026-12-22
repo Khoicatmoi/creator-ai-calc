@@ -246,6 +246,39 @@ async function runHttpChecks() {
     );
   }
 
+  const rawData = JSON.parse(await readFile(DATA_PATH, "utf8"));
+  for (const tool of rawData.tools) {
+    const altRes = await fetch(`${BASE_URL}/alternatives/${tool.slug}`);
+    const altHtml = await altRes.text();
+    const ldMatch = altHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let listOk = false;
+    let listCount = 0;
+    if (ldMatch) {
+      try {
+        const parsed = JSON.parse(ldMatch[1]);
+        const listNode = Array.isArray(parsed?.["@graph"])
+          ? parsed["@graph"].find((n) => n?.["@type"] === "ItemList")
+          : null;
+        const elems = Array.isArray(listNode?.itemListElement) ? listNode.itemListElement : [];
+        listCount = elems.length;
+        listOk =
+          listCount >= 3 &&
+          elems.every((el) => el?.item?.["@type"] === "SoftwareApplication" && el?.item?.offers?.priceCurrency === "USD");
+      } catch {
+        listOk = false;
+      }
+    }
+    const calcOk =
+      altHtml.includes(`data-alternatives-calculator="${tool.slug}"`) &&
+      altHtml.includes('type="range"') &&
+      altHtml.includes('href="/api/go/');
+    check(
+      `Alternatives /alternatives/${tool.slug} has SoftwareApplication ItemList & calculator`,
+      altRes.status === 200 && listOk && calcOk,
+      `status=${altRes.status}, listCount=${listCount}, listOk=${listOk}, calcOk=${calcOk}`
+    );
+  }
+
   const cronSecret = (process.env.CRON_SECRET || "").trim();
   if (cronSecret) {
     const unauthCronRes = await fetch(`${BASE_URL}/api/cron/daily-report`);

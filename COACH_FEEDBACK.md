@@ -1,41 +1,34 @@
-### 1. Title
-**Sticky Affiliate Conversion Bar & Interactive FAQ Structured Data for Head-to-Head Comparison Pages**
+### Title
+Interactive Usage Savings Calculator & Structured ItemList Schema for Alternatives Pages (`/alternatives/[slug]`)
 
 ---
 
-### 2. Category
-**Conversion / SEO**
+### Category
+Conversion / SEO
 
 ---
 
-### 3. Why it matters
-Head-to-head comparison pages target creators at the bottom of the funnel with high buying intent, but users frequently scroll past the initial pricing table without clicking outbound affiliate links. Adding a sticky conversion bar during long-page scroll alongside structured `FAQPage` JSON-LD schema will capture SERP rich snippets and significantly boost affiliate click-through rates on `/compare/[pair]`.
+### Why it matters
+Searchers visiting tool alternative pages (e.g., `/alternatives/elevenlabs`) are high-intent buyers actively seeking lower-cost options for their specific volume. Adding an interactive usage calculator alongside `ItemList` structured data boosts organic search snippet visibility and converts price-sensitive creators directly via tool affiliate links.
 
 ---
 
-### 4. Exact implementation spec
+### Exact implementation spec
+1. **Interactive Alternatives Savings Calculator Component (`src/components/AlternativesCalculator.tsx`)**:
+   - Create a interactive client component mounted near the top of `/alternatives/[slug]/page.tsx`.
+   - **User Input & Behavior**: Includes a responsive usage slider (e.g., monthly audio/video minutes or voice generation characters depending on category unit) pre-populated from standard tier baselines.
+   - **Real-Time Dynamic Math**: Uses tier rules from `src/lib/calculator.ts` to calculate real-time monthly & annual costs for the target tool vs. all alternative tools as the slider moves.
+   - **Visual Hierarchy & Badges**: Dynamically highlights the lowest-cost alternative with a prominent "Best Value Alternative" badge and direct affiliate CTA (`/api/go/[slug]`). Shows potential yearly savings compared to keeping the target tool.
+   - **Mobile & Desktop**: Stacked single-column on mobile (`<768px`) with touch-friendly slider thumbs and dual-column interactive preview on desktop (`>=768px`). Accessibility attributes (`aria-label`, `aria-valuenow`, `aria-valuemin`, `aria-valuemax`) included.
 
-#### Files to create/edit:
-- `src/components/StickyCompareCTA.tsx` *(new client component)*
-- `src/app/compare/[pair]/page.tsx` *(edit: integrate sticky CTA & inject dynamic FAQ JSON-LD schema)*
-
-#### User-facing behavior:
-1. **Sticky Conversion Bar (`src/components/StickyCompareCTA.tsx`):**
-   - Triggers when the user scrolls 350px+ down any `/compare/[pair]` page.
-   - Displays tool logos/names, key price differential (e.g., "Save $X/mo with Tool A"), and dual primary CTA buttons linking directly to `/api/go/[toolA-slug]` and `/api/go/[toolB-slug]`.
-   - Includes a close ("X") button allowing users to dismiss it for the remainder of their session.
-2. **Dynamic FAQ Structured Data (`src/app/compare/[pair]/page.tsx`):**
-   - Automatically generates a `<script type="application/ld+json">` containing `FAQPage` schema based on the comparison metrics (e.g., "Which tool is cheaper for 10 hours of video editing?", "Does Tool A offer a free tier?").
-
-#### Mobile & Desktop Requirements:
-- **Mobile (<768px):** Compact bottom bar featuring side-by-side CTA buttons for both tools to prevent UI clutter.
-- **Desktop (≥768px):** Full-width sticky bar showing monthly/annual price difference tag + dual high-contrast affiliate CTA buttons.
-- Fully accessible (`aria-label`, keyboard navigable), hardware-accelerated animations (`transform/opacity`), zero layout shift.
+2. **Page & Schema Enhancements (`src/app/alternatives/[slug]/page.tsx`)**:
+   - Integrate `AlternativesCalculator` client component into the alternatives layout.
+   - Add dynamic JSON-LD `@type: "ItemList"` schema markup listing all alternatives as `SoftwareApplication` elements with position, name, URL, and estimated starting price.
 
 ---
 
-### 5. QA verification check
-
-In `scripts/qa-suite.mjs`, add assertions to verify:
-1. Fetching 3 sample comparison pages (e.g., `/compare/descript-vs-elevenlabs`) returns HTTP 200 and contains valid `FAQPage` JSON-LD (`application/ld+json`) in the markup.
-2. The HTML payload includes the sticky CTA element wrapper with valid affiliate redirect endpoints (`href="/api/go/..."`) for both compared tools.
+### QA verification check
+In `scripts/qa-suite.mjs`:
+1. Assert that all 9 alternatives pages (`/alternatives/elevenlabs`, `/alternatives/synthesia`, `/alternatives/descript`, etc.) contain valid `@type: "ItemList"` JSON-LD schema with at least 3 `itemListElement` entries.
+2. Assert that alternatives pages render `data-alternatives-calculator` containing responsive range inputs and outbound affiliate links matching `/api/go/`.
+3. Confirm `npm run build` and `npm run qa` pass with 0 errors.

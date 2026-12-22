@@ -77,8 +77,20 @@ export default async function AlternativesPage({ params }: PageProps) {
         itemListElement: rankedAll.map((entry, idx) => ({
           "@type": "ListItem",
           position: idx + 1,
-          name: `${entry.alt.name} (${formatUSD(entry.cost)}/mo)`,
-          url: `${siteUrl}/tools/${entry.alt.slug}`,
+          item: {
+            "@type": "SoftwareApplication",
+            name: entry.alt.name,
+            url: `${siteUrl}/tools/${entry.alt.slug}`,
+            applicationCategory: "MultimediaApplication",
+            operatingSystem: "Web",
+            description: entry.alt.tagline,
+            offers: {
+              "@type": "Offer",
+              price: entry.cost.toFixed(2),
+              priceCurrency: "USD",
+              description: `Estimated 60 mins/mo annual commercial cost (${formatUSD(entry.cost)}/mo)`,
+            },
+          },
         })),
       },
     ],

@@ -54,6 +54,11 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
     };
   }, [targetSlug, target.slug, minutes, billing, targetCost.monthlyCost]);
 
+  const bestAlt = sameCategory[0] ?? otherCategories[0] ?? null;
+  const bestAltAnnualSavings = bestAlt
+    ? Number((bestAlt.diff * 12).toFixed(2))
+    : 0;
+
   const renderGroup = (
     title: string,
     subtitle: string,
@@ -67,12 +72,23 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
           <p className="text-sm text-slate-400 mt-0.5">{subtitle}</p>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {items.map(({ alt, cost, diff, pairSlug }) => (
+          {items.map(({ alt, cost, diff, pairSlug }) => {
+            const isBestValue = bestAlt?.alt.slug === alt.slug && diff > 0;
+            return (
             <div
               key={alt.slug}
-              className="rounded-2xl border border-slate-800 bg-slate-900/70 p-6 flex flex-col justify-between"
+              className={`rounded-2xl border p-6 flex flex-col justify-between ${
+                isBestValue
+                  ? "border-emerald-500/70 bg-emerald-950/20"
+                  : "border-slate-800 bg-slate-900/70"
+              }`}
             >
               <div>
+                {isBestValue && (
+                  <div className="mb-3 inline-flex items-center gap-1 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+                    Best Value Alternative
+                  </div>
+                )}
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <div>
                     <h3 className="text-xl font-bold text-white">{alt.name}</h3>
@@ -85,9 +101,14 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
                       <span className="text-xs font-normal text-slate-400">/mo</span>
                     </div>
                     {diff > 0 ? (
-                      <div className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 tabular-nums">
-                        <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
-                        Save {formatUSD(diff)}/mo
+                      <div className="inline-flex flex-col items-end text-xs font-semibold text-emerald-400 tabular-nums">
+                        <span className="inline-flex items-center gap-1">
+                          <TrendingDown className="h-3.5 w-3.5" aria-hidden="true" />
+                          Save {formatUSD(diff)}/mo
+                        </span>
+                        <span className="text-[11px] font-medium text-emerald-300/90">
+                          {formatUSD(diff * 12)}/yr vs {target.name}
+                        </span>
                       </div>
                     ) : diff < 0 ? (
                       <div className="text-xs text-slate-400 tabular-nums">
@@ -132,14 +153,15 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
                 )}
               </div>
             </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     );
   };
 
   return (
-    <div className="space-y-10">
+    <div data-alternatives-calculator={target.slug} className="space-y-8">
       {/* Interactive Workload Controls */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-5 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex-1 space-y-2">
@@ -159,6 +181,11 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
             max={360}
             step={10}
             value={minutes}
+            aria-label={`Monthly workload in minutes for ${target.name} alternatives`}
+            aria-valuemin={10}
+            aria-valuemax={360}
+            aria-valuenow={minutes}
+            aria-valuetext={`${minutes} minutes per month`}
             onChange={(e) => setMinutes(Number(e.target.value))}
             className="w-full cc-slider cursor-pointer"
           />
@@ -191,6 +218,56 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
           </button>
         </div>
       </div>
+
+      {/* Best Value Alternative Spotlight */}
+      {bestAlt && (
+        <div
+          data-best-value-spotlight={bestAlt.alt.slug}
+          className="rounded-2xl border border-emerald-500/40 bg-gradient-to-r from-emerald-950/50 via-slate-900/90 to-slate-900/90 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4"
+        >
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
+              {bestAlt.diff > 0 ? "Best Value Alternative" : "Lowest-Cost Alternative"}
+            </div>
+            <h2 className="text-lg sm:text-xl font-bold text-white">
+              {bestAlt.diff > 0 ? (
+                <>
+                  Switch to {bestAlt.alt.name} &amp; save{" "}
+                  <span className="text-emerald-400 tabular-nums">
+                    {formatUSD(bestAltAnnualSavings)}/year
+                  </span>
+                </>
+              ) : (
+                <>
+                  {target.name} stays competitive at {minutes} mins/mo — closest rival is{" "}
+                  {bestAlt.alt.name} ({formatUSD(bestAlt.cost.monthlyCost)}/mo)
+                </>
+              )}
+            </h2>
+            <p className="text-sm text-slate-300">
+              {bestAlt.alt.name} ({bestAlt.cost.recommendedTier.name}):{" "}
+              <strong className="text-white tabular-nums">
+                {formatUSD(bestAlt.cost.monthlyCost)}/mo
+              </strong>{" "}
+              vs {target.name} ({targetCost.recommendedTier.name}):{" "}
+              <strong className="text-white tabular-nums">
+                {formatUSD(targetCost.monthlyCost)}/mo
+              </strong>{" "}
+              on {billing} billing.
+            </p>
+          </div>
+          <a
+            href={getTrackedGoPath(bestAlt.alt.slug, `alt_best_${target.slug}`)}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition"
+          >
+            Try {bestAlt.alt.name}
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            <span className="sr-only"> (opens in new tab)</span>
+          </a>
+        </div>
+      )}
 
       {sameCategory.length > 0
         ? renderGroup(
