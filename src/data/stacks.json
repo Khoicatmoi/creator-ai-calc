@@ -1,0 +1,182 @@
+{
+  "stacks": [
+    {
+      "slug": "faceless-youtube-under-50",
+      "title": "Best AI Stack for Faceless YouTube Under $50/mo",
+      "shortTitle": "Faceless YouTube (<$50)",
+      "tagline": "Script-to-video narration, automated B-roll assembly, and vertical Shorts repurposing — all with commercial licensing under $50/month.",
+      "audience": "Solo YouTubers publishing 4 long-form videos plus daily Shorts per month.",
+      "defaultMinutes": 60,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": false,
+      "budgetCapMonthly": 50,
+      "toolSlugs": ["elevenlabs", "invideo-ai", "opusclip"],
+      "workflowSteps": [
+        "Generate natural narration in ElevenLabs sized for ~60 minutes of monthly voiceover.",
+        "Assemble prompt-driven B-roll, captions, and pacing inside InVideo AI.",
+        "Feed published long-form episodes into OpusClip to extract vertical Shorts automatically.",
+        "Reinvest annual billing savings into thumbnails or niche research instead of unused credits."
+      ],
+      "faqs": [
+        {
+          "q": "Does this faceless YouTube stack stay under $50/month with commercial rights?",
+          "a": "Yes. At 60 minutes/month billed annually with commercial licensing enabled on every tool, the combined bill stays under $50/month based on each vendor's verified published plans."
+        },
+        {
+          "q": "Why not add a dedicated AI avatar tool like HeyGen or Synthesia here?",
+          "a": "Realistic avatar minutes cost substantially more per minute than narration plus B-roll. Most under-$50 faceless channels add avatars later once ad revenue or affiliate sales cover the jump."
+        },
+        {
+          "q": "What happens if I publish 2× more videos next month?",
+          "a": "Use the monthly output slider above to jump to 120 mins/month — the calculator instantly swaps tier recommendations and shows whether multi-seat stacking or upgrading is cheaper."
+        }
+      ]
+    },
+    {
+      "slug": "cheapest-ai-podcast-stack",
+      "title": "Cheapest AI Podcast Production Stack",
+      "shortTitle": "AI Podcast Production",
+      "tagline": "Record studio-quality remote interviews, edit audio like a document, and ship viral clips from every episode without overpaying.",
+      "audience": "Independent podcasters producing weekly 45–60 minute video or audio episodes.",
+      "defaultMinutes": 240,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": false,
+      "budgetCapMonthly": null,
+      "toolSlugs": ["riverside", "descript", "opusclip"],
+      "workflowSteps": [
+        "Capture locally recorded HD/4K guest tracks in Riverside so Wi-Fi glitches never ruin audio.",
+        "Edit full episodes in Descript by cutting filler words and tightening pacing directly in the transcript.",
+        "Auto-repurpose episode highlights into vertical clips with captions using OpusClip.",
+        "Keep monthly capacity matched to ~240 mins (roughly 4–5 full episodes) so you avoid dead credits."
+      ],
+      "faqs": [
+        {
+          "q": "Can I skip OpusClip and clip exclusively inside Riverside or Descript?",
+          "a": "Yes — if your clip volume is low, Riverside and Descript both include built-in clipping tools. Adding OpusClip makes sense when you want dedicated viral-score ranking and high-volume Shorts output."
+        },
+        {
+          "q": "Why does this stack default to 240 minutes per month?",
+          "a": "Weekly 60-minute podcasts consume roughly 240 minutes of recording and editing per month. Slide the bar up to 360+ mins if you run twice-weekly shows or extra guest pre-interviews."
+        }
+      ]
+    },
+    {
+      "slug": "short-form-clipping-stack",
+      "title": "AI Short-Form Clipping Stack for TikTok & Reels",
+      "shortTitle": "Short-Form Clipping",
+      "tagline": "Turn long interviews, streams, and voiceovers into captioned vertical videos for TikTok, Reels, and YouTube Shorts under $50/month.",
+      "audience": "Short-form creators, clippers, and social media managers shipping 30–60 vertical clips monthly.",
+      "defaultMinutes": 120,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": false,
+      "budgetCapMonthly": 50,
+      "toolSlugs": ["opusclip", "elevenlabs", "descript"],
+      "workflowSteps": [
+        "Import 2+ hours of source footage into OpusClip to identify hooks and auto-frame speakers vertically.",
+        "Layer punchy intros, hooks, or CTA voiceovers generated in ElevenLabs.",
+        "Polish final captions, audio levels, and jump cuts in Descript before cross-posting.",
+        "Lock in annual billing on all three tools to save hundreds of dollars every year compared to month-to-month."
+      ],
+      "faqs": [
+        {
+          "q": "Is 120 minutes/month enough for daily TikTok and Reels posting?",
+          "a": "120 source minutes typically yields 30–60 strong short clips after curation — more than enough for daily posting on one channel."
+        },
+        {
+          "q": "Do I still get commercial rights on all three tools at this price?",
+          "a": "Yes. Every calculation in this stack keeps the Commercial License requirement active so you never accidentally fall back to non-commercial free plans."
+        }
+      ]
+    },
+    {
+      "slug": "solo-course-creator-stack",
+      "title": "Solo Course Creator AI Stack",
+      "shortTitle": "Course Creator Stack",
+      "tagline": "Build crisp presenter-led lessons, polished screencasts, and clear studio narration without renting a camera crew.",
+      "audience": "Educators, SaaS onboarding teams, and solo course builders shipping structured modules.",
+      "defaultMinutes": 60,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": false,
+      "budgetCapMonthly": null,
+      "toolSlugs": ["synthesia", "descript", "murf-ai"],
+      "workflowSteps": [
+        "Script and render clean presenter-led intro and summary lessons in Synthesia.",
+        "Record screen walkthroughs and trim mistakes by editing text transcripts in Descript.",
+        "Produce consistent slide-deck voiceovers across every course module with Murf AI.",
+        "Update individual slides or lines later by regenerating text instead of re-recording video."
+      ],
+      "faqs": [
+        {
+          "q": "Why pick Synthesia instead of HeyGen for online courses?",
+          "a": "Synthesia specializes in slide-based training, tutorials, and structured lessons, making module updates simple for educators and internal teams."
+        },
+        {
+          "q": "Do I need both Synthesia and Murf AI if I only use avatar lessons?",
+          "a": "Not always. Add Murf AI when you record heavy slide decks or voice-only companion modules where spending avatar minutes would be wasteful."
+        }
+      ]
+    },
+    {
+      "slug": "agency-avatar-voice-stack",
+      "title": "Agency AI Avatar & Voice Stack",
+      "shortTitle": "Agency Avatar & Voice",
+      "tagline": "Scale multilingual UGC ads, founder updates, and instant voice cloning for multiple client retainers with full commercial rights.",
+      "audience": "Creative agencies and freelancers delivering recurring video ads and localized content for clients.",
+      "defaultMinutes": 60,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": true,
+      "budgetCapMonthly": null,
+      "toolSlugs": ["heygen", "elevenlabs", "descript"],
+      "workflowSteps": [
+        "Clone approved client or actor voices in ElevenLabs with commercial licensing enabled.",
+        "Generate high-converting spokesperson ads and localized variations inside HeyGen.",
+        "Assemble B-roll, client brand captions, and final exports in Descript before delivery.",
+        "Quote exact per-minute production overhead back to clients using the Export CSV button."
+      ],
+      "faqs": [
+        {
+          "q": "Does this agency stack include voice cloning automatically?",
+          "a": "Yes. Voice cloning is toggled on for voice-category tools in this stack so ElevenLabs always resolves to a commercial tier with cloning support."
+        },
+        {
+          "q": "Why does HeyGen drive most of the monthly budget?",
+          "a": "Talking-head avatar rendering consumes significantly more compute than voice synthesis or text-based editing. Passing exact tier math into client retainers protects your margin."
+        }
+      ]
+    },
+    {
+      "slug": "zero-to-launch-under-30",
+      "title": "Zero-to-Launch Creator Stack Under $30/mo",
+      "shortTitle": "Starter Stack (<$30)",
+      "tagline": "The leanest commercial-ready AI toolkit for brand-new creators launching their first 30 short videos a month under $30.",
+      "audience": "Beginners validating a channel or product idea before committing to higher software tiers.",
+      "defaultMinutes": 30,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": false,
+      "budgetCapMonthly": 30,
+      "toolSlugs": ["elevenlabs", "invideo-ai", "opusclip"],
+      "workflowSteps": [
+        "Draft 30 short scripts (1 minute each) and voice them on ElevenLabs Starter.",
+        "Generate quick visual drafts with InVideo AI Basic instead of buying stock footage packs.",
+        "Repurpose and caption clips with OpusClip Pro while keeping plenty of unused monthly buffer.",
+        "Wait until your channel validates traction before upgrading any tier above 30 mins/month."
+      ],
+      "faqs": [
+        {
+          "q": "How is the Zero-to-Launch stack kept strictly under $30/month?",
+          "a": "At 30 mins/month on annual billing, ElevenLabs Starter, InVideo AI Basic (stacked for 30m), and OpusClip Pro combine for under $30/month — while keeping commercial rights active."
+        },
+        {
+          "q": "Can I start on free tiers first before paying anything?",
+          "a": "Yes for testing workflows, but free tiers strip commercial licensing or add watermarks. Switch to this paid stack as soon as you publish monetized content."
+        }
+      ]
+    }
+  ]
+}

@@ -75,20 +75,26 @@ export default function RootLayout({
             >
               <Link
                 href="/#calculator"
-                className="px-2 sm:px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="px-1.5 sm:px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 Calc
                 <span className="hidden sm:inline">ulator</span>
               </Link>
               <Link
+                href="/stacks"
+                className="px-1.5 sm:px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+              >
+                Stacks
+              </Link>
+              <Link
                 href="/tools"
-                className="px-2 sm:px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="px-1.5 sm:px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 Tools
               </Link>
               <Link
                 href="/compare"
-                className="px-2 sm:px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="px-1.5 sm:px-3 py-1.5 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 Compare
               </Link>
@@ -126,6 +132,11 @@ export default function RootLayout({
                   Explore CreatorCostAI
                 </h3>
                 <ul className="space-y-2 text-sm text-slate-400">
+                  <li>
+                    <Link href="/stacks" className="hover:text-emerald-400 transition">
+                      Use-Case &amp; Budget Stacks
+                    </Link>
+                  </li>
                   <li>
                     <Link href="/tools" className="hover:text-emerald-400 transition">
                       All 9 AI Creator Tools

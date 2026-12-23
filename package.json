@@ -9,6 +9,7 @@
     "lint": "eslint",
     "update-pricing": "node scripts/auto-update-pricing.mjs",
     "test-telegram": "node scripts/test-telegram.mjs",
+    "test:unit": "node --experimental-strip-types scripts/wave2-unit-tests.mjs",
     "qa": "node scripts/qa-suite.mjs"
   },
   "dependencies": {

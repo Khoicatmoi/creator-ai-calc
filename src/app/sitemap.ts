@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllComparisonPairs, getAllTools, getDatasetMeta } from "@/lib/calculator";
+import { getAllStacks } from "@/lib/stacks";
 import { getSiteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -31,12 +32,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
+  const stackEntries: MetadataRoute.Sitemap = getAllStacks().map((stack) => ({
+    url: `${siteUrl}/stacks/${stack.slug}`,
+    lastModified: datasetDate,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
   return [
     {
       url: `${siteUrl}/`,
       lastModified: datasetDate,
       changeFrequency: "weekly",
       priority: 1,
+    },
+    {
+      url: `${siteUrl}/stacks`,
+      lastModified: datasetDate,
+      changeFrequency: "weekly",
+      priority: 0.9,
     },
     {
       url: `${siteUrl}/tools`,
@@ -56,6 +70,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...stackEntries,
     ...toolEntries,
     ...alternativeEntries,
     ...compareEntries,
