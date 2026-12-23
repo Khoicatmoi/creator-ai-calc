@@ -186,7 +186,7 @@ async function runHttpChecks() {
   const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
   const sitemapXml = await sitemapRes.text();
   const locCount = (sitemapXml.match(/<loc>/g) || []).length;
-  check("GET /sitemap.xml -> 200 & >= 58 URLs", sitemapRes.status === 200 && locCount >= 58, `locs=${locCount}`);
+  check("GET /sitemap.xml -> 200 & >= 65 URLs", sitemapRes.status === 200 && locCount >= 65, `locs=${locCount}`);
 
   const robotsRes = await fetch(`${BASE_URL}/robots.txt`);
   const robotsTxt = await robotsRes.text();
@@ -373,11 +373,84 @@ async function runHttpChecks() {
     homeCheckHtml.includes('aria-label="Creator stack output minutes"') &&
     homeCheckHtml.includes("aria-valuemin=") &&
     homeCheckHtml.includes("aria-valuemax=") &&
-    homeCheckHtml.includes("aria-valuenow=");
+    homeCheckHtml.includes("aria-valuenow=") &&
+    homeCheckHtml.includes('href="/stacks"') &&
+    homeCheckHtml.includes('data-copy-quote="homepage-stack"') &&
+    homeCheckHtml.includes('data-export-csv="homepage-stack"');
   check(
-    "Home / has stack ROI calculator, ARIA slider, affiliate links & 9-tool ItemList JSON-LD",
+    "Home / has stack ROI calculator, nav /stacks, copy/CSV controls & 9-tool ItemList JSON-LD",
     homeCheckRes.status === 200 && homeListOk && homeStackOk,
     `status=${homeCheckRes.status}, homeListCount=${homeListCount}, homeListOk=${homeListOk}, homeStackOk=${homeStackOk}`
+  );
+
+  // Wave 2: /stacks hub and all 6 /stacks/[slug] pages
+  const stacksData = JSON.parse(
+    await readFile(path.resolve(__dirname, "..", "src", "data", "stacks.json"), "utf8")
+  );
+  const stacksHubRes = await fetch(`${BASE_URL}/stacks`);
+  const stacksHubHtml = await stacksHubRes.text();
+  const stacksHubLdMatch = stacksHubHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  let stacksHubListOk = false;
+  if (stacksHubLdMatch) {
+    try {
+      const parsed = JSON.parse(stacksHubLdMatch[1]);
+      const listNode = Array.isArray(parsed?.["@graph"])
+        ? parsed["@graph"].find((n) => n?.["@type"] === "ItemList")
+        : null;
+      stacksHubListOk =
+        Array.isArray(listNode?.itemListElement) && listNode.itemListElement.length === 6;
+    } catch {
+      stacksHubListOk = false;
+    }
+  }
+  check(
+    "Stacks hub /stacks -> 200 with data-stacks-hub and 6-item ItemList JSON-LD",
+    stacksHubRes.status === 200 &&
+      stacksHubHtml.includes('data-stacks-hub="true"') &&
+      stacksHubListOk,
+    `status=${stacksHubRes.status}, stacksHubListOk=${stacksHubListOk}`
+  );
+
+  for (const stack of stacksData.stacks) {
+    const sRes = await fetch(`${BASE_URL}/stacks/${stack.slug}`);
+    const sHtml = await sRes.text();
+    const sLdMatch = sHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    let schemaOk = false;
+    if (sLdMatch) {
+      try {
+        const parsed = JSON.parse(sLdMatch[1]);
+        const graph = Array.isArray(parsed?.["@graph"]) ? parsed["@graph"] : [];
+        const hasBreadcrumb = graph.some((n) => n?.["@type"] === "BreadcrumbList");
+        const hasFaq = graph.some((n) => n?.["@type"] === "FAQPage" && Array.isArray(n?.mainEntity) && n.mainEntity.length >= 2);
+        const listNode = graph.find((n) => n?.["@type"] === "ItemList");
+        const hasApps =
+          Array.isArray(listNode?.itemListElement) &&
+          listNode.itemListElement.length >= 2 &&
+          listNode.itemListElement.every((el) => el?.item?.["@type"] === "SoftwareApplication");
+        schemaOk = hasBreadcrumb && hasFaq && hasApps;
+      } catch {
+        schemaOk = false;
+      }
+    }
+    const uiOk =
+      sHtml.includes(`data-stack-detail-calc="${stack.slug}"`) &&
+      sHtml.includes(`data-export-csv="stack-${stack.slug}"`) &&
+      sHtml.includes(`href="/api/go/`) &&
+      sitemapXml.includes(`/stacks/${stack.slug}`);
+    check(
+      `Stack /stacks/${stack.slug} -> 200, JSON-LD, affiliate CTAs, CSV export & sitemap`,
+      sRes.status === 200 && schemaOk && uiOk,
+      `status=${sRes.status}, schemaOk=${schemaOk}, uiOk=${uiOk}`
+    );
+  }
+
+  const elevenToolRes = await fetch(`${BASE_URL}/tools/elevenlabs`);
+  const elevenToolHtml = await elevenToolRes.text();
+  check(
+    "Tool /tools/elevenlabs includes copy quote & CSV export controls",
+    elevenToolRes.status === 200 &&
+      elevenToolHtml.includes('data-copy-quote="tool-plan"') &&
+      elevenToolHtml.includes('data-export-csv="tool-plan"')
   );
 
   const cronSecret = (process.env.CRON_SECRET || "").trim();
