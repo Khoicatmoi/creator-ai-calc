@@ -186,7 +186,7 @@ async function runHttpChecks() {
   const sitemapRes = await fetch(`${BASE_URL}/sitemap.xml`);
   const sitemapXml = await sitemapRes.text();
   const locCount = (sitemapXml.match(/<loc>/g) || []).length;
-  check("GET /sitemap.xml -> 200 & >= 65 URLs", sitemapRes.status === 200 && locCount >= 65, `locs=${locCount}`);
+  check("GET /sitemap.xml -> 200 & >= 74 URLs", sitemapRes.status === 200 && locCount >= 74, `locs=${locCount}`);
 
   const robotsRes = await fetch(`${BASE_URL}/robots.txt`);
   const robotsTxt = await robotsRes.text();
@@ -398,13 +398,13 @@ async function runHttpChecks() {
         ? parsed["@graph"].find((n) => n?.["@type"] === "ItemList")
         : null;
       stacksHubListOk =
-        Array.isArray(listNode?.itemListElement) && listNode.itemListElement.length === 6;
+        Array.isArray(listNode?.itemListElement) && listNode.itemListElement.length === 10;
     } catch {
       stacksHubListOk = false;
     }
   }
   check(
-    "Stacks hub /stacks -> 200 with data-stacks-hub and 6-item ItemList JSON-LD",
+    "Stacks hub /stacks -> 200 with data-stacks-hub and 10-item ItemList JSON-LD",
     stacksHubRes.status === 200 &&
       stacksHubHtml.includes('data-stacks-hub="true"') &&
       stacksHubListOk,
@@ -435,10 +435,11 @@ async function runHttpChecks() {
     const uiOk =
       sHtml.includes(`data-stack-detail-calc="${stack.slug}"`) &&
       sHtml.includes(`data-export-csv="stack-${stack.slug}"`) &&
+      sHtml.includes('data-ftc-disclosure="true"') &&
       sHtml.includes(`href="/api/go/`) &&
       sitemapXml.includes(`/stacks/${stack.slug}`);
     check(
-      `Stack /stacks/${stack.slug} -> 200, JSON-LD, affiliate CTAs, CSV export & sitemap`,
+      `Stack /stacks/${stack.slug} -> 200, JSON-LD, FTC, affiliate CTAs, CSV export & sitemap`,
       sRes.status === 200 && schemaOk && uiOk,
       `status=${sRes.status}, schemaOk=${schemaOk}, uiOk=${uiOk}`
     );
@@ -451,6 +452,128 @@ async function runHttpChecks() {
     elevenToolRes.status === 200 &&
       elevenToolHtml.includes('data-copy-quote="tool-plan"') &&
       elevenToolHtml.includes('data-export-csv="tool-plan"')
+  );
+
+  // Release v3: Legal / E-E-A-T pages
+  for (const legalPath of ["/about", "/privacy", "/terms", "/affiliate-disclosure"]) {
+    const lRes = await fetch(`${BASE_URL}${legalPath}`);
+    const lHtml = await lRes.text();
+    const ok =
+      lRes.status === 200 &&
+      lHtml.includes('rel="canonical"') &&
+      lHtml.includes('type="application/ld+json"') &&
+      sitemapXml.includes(legalPath);
+    check(`Legal page ${legalPath} -> 200, canonical, JSON-LD & sitemap`, ok, `status=${lRes.status}`);
+  }
+
+  // Release v3: /roi-calculator
+  const roiRes = await fetch(`${BASE_URL}/roi-calculator`);
+  const roiHtml = await roiRes.text();
+  const roiLdMatch = roiHtml.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  let roiSchemaOk = false;
+  if (roiLdMatch) {
+    try {
+      const parsed = JSON.parse(roiLdMatch[1]);
+      const graph = Array.isArray(parsed?.["@graph"]) ? parsed["@graph"] : [];
+      roiSchemaOk =
+        graph.some((n) => n?.["@type"] === "WebApplication") &&
+        graph.some((n) => n?.["@type"] === "FAQPage");
+    } catch {
+      roiSchemaOk = false;
+    }
+  }
+  check(
+    "ROI Calculator /roi-calculator -> 200, JSON-LD, FTC, copy/CSV & sitemap",
+    roiRes.status === 200 &&
+      roiSchemaOk &&
+      roiHtml.includes('data-roi-calculator="true"') &&
+      roiHtml.includes('data-copy-quote="roi-calculator"') &&
+      roiHtml.includes('data-export-csv="roi-calculator"') &&
+      roiHtml.includes('data-ftc-disclosure="true"') &&
+      sitemapXml.includes("/roi-calculator"),
+    `status=${roiRes.status}, roiSchemaOk=${roiSchemaOk}`
+  );
+
+  // Release v3: Conspicuous FTC disclosure across core monetization routes
+  for (const ftcPath of [
+    "/",
+    "/tools",
+    "/tools/elevenlabs",
+    "/compare",
+    "/compare/heygen-vs-synthesia",
+    "/alternatives/opusclip",
+    "/stacks/faceless-youtube-under-50",
+    "/roi-calculator",
+  ]) {
+    const fRes = await fetch(`${BASE_URL}${ftcPath}`);
+    const fHtml = await fRes.text();
+    check(
+      `FTC disclosure present on ${ftcPath}`,
+      fRes.status === 200 && fHtml.includes('data-ftc-disclosure="true"')
+    );
+  }
+
+  // Release v3: POST /api/track bot & validation checks
+  const trackBotRes = await fetch(`${BASE_URL}/api/track`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "User-Agent": "CreatorCostAI-QA-Bot/1.0",
+    },
+    body: JSON.stringify({ slug: "synthesia", source: "qa_suite" }),
+  });
+  const trackBotJson = await trackBotRes.json();
+  check(
+    "POST /api/track (bot UA) -> 200 ok:true tracked:false",
+    trackBotRes.status === 200 && trackBotJson.ok === true && trackBotJson.tracked === false,
+    `status=${trackBotRes.status}, body=${JSON.stringify(trackBotJson)}`
+  );
+
+  const trackBadRes = await fetch(`${BASE_URL}/api/track`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ slug: "not-a-real-tool", source: "qa_suite" }),
+  });
+  check(
+    "POST /api/track (invalid slug) -> 400",
+    trackBadRes.status === 400,
+    `status=${trackBadRes.status}`
+  );
+
+  // Release v3: /admin/status analytics & noCloak badges
+  const adminRes = await fetch(`${BASE_URL}/admin/status`);
+  const adminHtml = await adminRes.text();
+  check(
+    "Admin /admin/status shows Top Converting Sources and No-Cloak status",
+    adminRes.status === 200 &&
+      adminHtml.includes("Top Converting Sources") &&
+      adminHtml.includes("No-Cloak"),
+    `status=${adminRes.status}`
+  );
+
+  // Release v3: Internal link integrity check on primary hub pages
+  const internalHrefs = new Set();
+  for (const seed of ["/", "/stacks", "/roi-calculator", "/about"]) {
+    const seedRes = await fetch(`${BASE_URL}${seed}`);
+    const seedHtml = await seedRes.text();
+    for (const m of seedHtml.matchAll(/href="(\/[^"#?]*)"/g)) {
+      const href = m[1];
+      if (!href.startsWith("/api/") && !href.startsWith("/_next/") && href !== "/favicon.ico") {
+        internalHrefs.add(href);
+      }
+    }
+  }
+  const brokenLinks = [];
+  for (const href of internalHrefs) {
+    const lRes = await fetch(`${BASE_URL}${href}`, { redirect: "manual" });
+    if (lRes.status !== 200 && lRes.status !== 308) {
+      brokenLinks.push(`${href} (${lRes.status})`);
+    }
+  }
+  check(
+    `Internal links across core hubs resolve (${internalHrefs.size} checked)`,
+    brokenLinks.length === 0,
+    `broken: ${brokenLinks.join(", ")}`
   );
 
   const cronSecret = (process.env.CRON_SECRET || "").trim();
