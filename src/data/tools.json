@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-21",
+  "lastUpdated": "2026-12-23",
   "currency": "USD",
   "tools": [
     {
@@ -24,7 +24,7 @@
         "1 credit roughly equals 1 character, so long scripts burn minutes fast",
         "Professional (high-fidelity) voice cloning requires Creator tier ($18.33+/mo annual)"
       ],
-      "lastVerifiedAt": "2026-12-21",
+      "lastVerifiedAt": "2026-12-23",
       "tiers": [
         {
           "name": "Free",
@@ -36,7 +36,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["10,000 credits/mo", "Non-commercial license", "Attribution required"]
+          "highlights": [
+            "10,000 credits/mo",
+            "Non-commercial license",
+            "Attribution required"
+          ]
         },
         {
           "name": "Starter",
@@ -48,7 +52,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["30,000 credits/mo", "Commercial license included", "Instant voice cloning"]
+          "highlights": [
+            "30,000 credits/mo",
+            "Commercial license included",
+            "Instant voice cloning"
+          ]
         },
         {
           "name": "Creator",
@@ -60,7 +68,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["121,000 credits/mo", "Professional voice cloning", "Higher audio quality (192 kbps)"]
+          "highlights": [
+            "121,000 credits/mo",
+            "Professional voice cloning",
+            "Higher audio quality (192 kbps)"
+          ]
         },
         {
           "name": "Pro",
@@ -72,7 +84,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["600,000 credits/mo", "44.1kHz PCM API output", "Higher concurrency"]
+          "highlights": [
+            "600,000 credits/mo",
+            "44.1kHz PCM API output",
+            "Higher concurrency"
+          ]
         },
         {
           "name": "Scale",
@@ -84,7 +100,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["1.8M credits/mo", "3 workspace seats", "Priority rendering"]
+          "highlights": [
+            "1.8M credits/mo",
+            "3 workspace seats",
+            "Priority rendering"
+          ]
         }
       ]
     },
@@ -110,7 +130,7 @@
         "Free tier is preview-only with no downloads or commercial usage",
         "Voices sound slightly more studio-scripted than ElevenLabs conversational models"
       ],
-      "lastVerifiedAt": "2026-12-21",
+      "lastVerifiedAt": "2026-12-23",
       "tiers": [
         {
           "name": "Free",
@@ -122,7 +142,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["10 mins voice generation", "Preview only (no download)", "No commercial rights"]
+          "highlights": [
+            "10 mins voice generation",
+            "Preview only (no download)",
+            "No commercial rights"
+          ]
         },
         {
           "name": "Creator",
@@ -134,7 +158,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["24 hrs/yr (avg 120 mins/mo)", "Commercial license included", "200+ studio voices"]
+          "highlights": [
+            "24 hrs/yr (avg 120 mins/mo)",
+            "Commercial license included",
+            "200+ studio voices"
+          ]
         },
         {
           "name": "Business",
@@ -146,7 +174,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["96 hrs/yr (avg 480 mins/mo)", "Voice cloning & team seats", "Canva & slide integrations"]
+          "highlights": [
+            "96 hrs/yr (avg 480 mins/mo)",
+            "Voice cloning & team seats",
+            "Canva & slide integrations"
+          ]
         }
       ]
     },
@@ -184,7 +216,11 @@
           "supports4K": false,
           "avatars": true,
           "clipping": false,
-          "highlights": ["3 watermarked videos/mo", "Up to 1 min each", "720p export"]
+          "highlights": [
+            "3 watermarked videos/mo",
+            "Up to 1 min each",
+            "720p export"
+          ]
         },
         {
           "name": "Creator",
@@ -196,7 +232,11 @@
           "supports4K": false,
           "avatars": true,
           "clipping": false,
-          "highlights": ["600 credits/mo (~15m Avatar IV/V)", "1080p watermark-free", "Custom voice & avatar"]
+          "highlights": [
+            "600 credits/mo (~15m Avatar IV/V)",
+            "1080p watermark-free",
+            "Custom voice & avatar"
+          ]
         },
         {
           "name": "Pro",
@@ -208,7 +248,11 @@
           "supports4K": true,
           "avatars": true,
           "clipping": false,
-          "highlights": ["1,000 credits/mo (~25m effective)", "4K video export", "Priority render queue"]
+          "highlights": [
+            "1,000 credits/mo (~25m effective)",
+            "4K video export",
+            "Priority render queue"
+          ]
         },
         {
           "name": "Business",
@@ -220,7 +264,11 @@
           "supports4K": true,
           "avatars": true,
           "clipping": false,
-          "highlights": ["1,500 credits/mo + team seats", "SCORM & workspace controls", "4K brand exports"]
+          "highlights": [
+            "1,500 credits/mo + team seats",
+            "SCORM & workspace controls",
+            "4K brand exports"
+          ]
         }
       ]
     },
@@ -259,7 +307,11 @@
           "supports4K": false,
           "avatars": true,
           "clipping": false,
-          "highlights": ["500 credits/mo", "Watermarked share link only", "No MP4 download"]
+          "highlights": [
+            "500 credits/mo",
+            "Watermarked share link only",
+            "No MP4 download"
+          ]
         },
         {
           "name": "Starter",
@@ -271,7 +323,11 @@
           "supports4K": false,
           "avatars": true,
           "clipping": false,
-          "highlights": ["1,250 paid credits/mo", "Watermark-free downloads", "1 editor + 3 guests"]
+          "highlights": [
+            "1,250 paid credits/mo",
+            "Watermark-free downloads",
+            "1 editor + 3 guests"
+          ]
         },
         {
           "name": "Pro",
@@ -283,7 +339,11 @@
           "supports4K": false,
           "avatars": true,
           "clipping": false,
-          "highlights": ["6,000+ paid credits/mo", "Custom avatars & voice clone", "1 editor + 5 guests"]
+          "highlights": [
+            "6,000+ paid credits/mo",
+            "Custom avatars & voice clone",
+            "1 editor + 5 guests"
+          ]
         }
       ]
     },
@@ -321,7 +381,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": true,
-          "highlights": ["60 processing mins/mo", "Watermarked exports", "3-day storage limit"]
+          "highlights": [
+            "60 processing mins/mo",
+            "Watermarked exports",
+            "3-day storage limit"
+          ]
         },
         {
           "name": "Starter",
@@ -333,7 +397,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": true,
-          "highlights": ["150 processing mins/mo", "Watermark removed", "Monthly billing only"]
+          "highlights": [
+            "150 processing mins/mo",
+            "Watermark removed",
+            "Monthly billing only"
+          ]
         },
         {
           "name": "Pro",
@@ -345,7 +413,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": true,
-          "highlights": ["300 mins/mo (3,600/yr)", "AI B-roll & XML export", "2 workspace seats"]
+          "highlights": [
+            "300 mins/mo (3,600/yr)",
+            "AI B-roll & XML export",
+            "2 workspace seats"
+          ]
         }
       ]
     },
@@ -371,7 +443,7 @@
         "Dual metering (media hours + AI credits) can confuse heavy AI users",
         "Affiliate payout is a flat $25 CPA rather than recurring revenue share"
       ],
-      "lastVerifiedAt": "2026-12-21",
+      "lastVerifiedAt": "2026-12-23",
       "tiers": [
         {
           "name": "Free",
@@ -383,7 +455,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": true,
-          "highlights": ["1 media hour/mo", "720p watermarked export", "Limited AI actions"]
+          "highlights": [
+            "1 media hour/mo",
+            "720p watermarked export",
+            "Limited AI actions"
+          ]
         },
         {
           "name": "Hobbyist",
@@ -395,7 +471,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": true,
-          "highlights": ["10 media hours/mo", "400 AI credits/mo", "1080p watermark-free"]
+          "highlights": [
+            "10 media hours/mo",
+            "400 AI credits/mo",
+            "1080p watermark-free"
+          ]
         },
         {
           "name": "Creator",
@@ -407,7 +487,11 @@
           "supports4K": true,
           "avatars": false,
           "clipping": true,
-          "highlights": ["30 media hours/mo", "800 AI credits/mo", "4K export & Overdub voice"]
+          "highlights": [
+            "30 media hours/mo",
+            "800 AI credits/mo",
+            "4K export & Overdub voice"
+          ]
         },
         {
           "name": "Business",
@@ -419,7 +503,11 @@
           "supports4K": true,
           "avatars": false,
           "clipping": true,
-          "highlights": ["40 media hours/mo", "1,500 AI credits/mo", "Up to 5 seats & dubbing"]
+          "highlights": [
+            "40 media hours/mo",
+            "1,500 AI credits/mo",
+            "Up to 5 seats & dubbing"
+          ]
         }
       ]
     },
@@ -457,7 +545,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["2,000 credits/mo", "30 video mins/mo", "1 brand kit + stock library"]
+          "highlights": [
+            "2,000 credits/mo",
+            "30 video mins/mo",
+            "1 brand kit + stock library"
+          ]
         },
         {
           "name": "Professional",
@@ -469,7 +561,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["6,000 credits/mo", "90 video mins/mo", "Premium AI voices included"]
+          "highlights": [
+            "6,000 credits/mo",
+            "90 video mins/mo",
+            "Premium AI voices included"
+          ]
         },
         {
           "name": "Teams",
@@ -481,7 +577,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["18,000 credits/mo", "300 video mins/mo", "3+ seats & shared assets"]
+          "highlights": [
+            "18,000 credits/mo",
+            "300 video mins/mo",
+            "3+ seats & shared assets"
+          ]
         }
       ]
     },
@@ -519,7 +619,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["2 hrs total (one-off trial)", "720p max video", "Watermarked exports"]
+          "highlights": [
+            "2 hrs total (one-off trial)",
+            "720p max video",
+            "Watermarked exports"
+          ]
         },
         {
           "name": "Pro",
@@ -531,7 +635,11 @@
           "supports4K": true,
           "avatars": false,
           "clipping": true,
-          "highlights": ["15 hrs multi-track/mo", "4K video, no watermark", "Magic Clips & transcripts"]
+          "highlights": [
+            "15 hrs multi-track/mo",
+            "4K video, no watermark",
+            "Magic Clips & transcripts"
+          ]
         },
         {
           "name": "Grow",
@@ -543,7 +651,11 @@
           "supports4K": true,
           "avatars": false,
           "clipping": true,
-          "highlights": ["20 hrs multi-track/mo", "2 studios & live streaming", "Custom studio branding"]
+          "highlights": [
+            "20 hrs multi-track/mo",
+            "2 studios & live streaming",
+            "Custom studio branding"
+          ]
         },
         {
           "name": "Webinar",
@@ -555,7 +667,11 @@
           "supports4K": true,
           "avatars": false,
           "clipping": true,
-          "highlights": ["25 hrs multi-track/mo", "3 studios & 100 registrants", "HubSpot integration"]
+          "highlights": [
+            "25 hrs multi-track/mo",
+            "3 studios & 100 registrants",
+            "HubSpot integration"
+          ]
         }
       ]
     },
@@ -593,7 +709,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["190 credits/seat/mo", "100 GB storage", "Light AI video generation"]
+          "highlights": [
+            "190 credits/seat/mo",
+            "100 GB storage",
+            "Light AI video generation"
+          ]
         },
         {
           "name": "Pro",
@@ -605,7 +725,11 @@
           "supports4K": false,
           "avatars": false,
           "clipping": false,
-          "highlights": ["1,000–2,000 credits/seat/mo", "Timeline editor + voice AI", "300 GB storage"]
+          "highlights": [
+            "1,000–2,000 credits/seat/mo",
+            "Timeline editor + voice AI",
+            "300 GB storage"
+          ]
         },
         {
           "name": "Ultra",
@@ -617,7 +741,11 @@
           "supports4K": true,
           "avatars": false,
           "clipping": false,
-          "highlights": ["3,000–5,000+ credits/seat/mo", "Frontier models & 4K export", "2,000 GB storage"]
+          "highlights": [
+            "3,000–5,000+ credits/seat/mo",
+            "Frontier models & 4K export",
+            "2,000 GB storage"
+          ]
         }
       ]
     }
