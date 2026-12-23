@@ -230,7 +230,7 @@ export default function CostCalculator({
   }
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-7 min-w-0 max-w-full">
       {/* Controls Panel */}
       <div className="rounded-2xl border border-slate-800 bg-slate-900/75 p-4 sm:p-7 shadow-xl shadow-black/25">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-800">
@@ -771,7 +771,7 @@ export default function CostCalculator({
 
       {/* Full Summary Table (shown whenever 2+ tools are displayed) */}
       {results.length >= 2 && (
-        <div className="rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
+        <div className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-900/60 overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-white">
               Full Pricing Breakdown at {monthlyMinutes} mins/month ({billing})
@@ -780,7 +780,7 @@ export default function CostCalculator({
               Matching tools first, sorted lowest to highest cost
             </span>
           </div>
-          <div className="overflow-x-auto">
+          <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
             <table className="w-full text-left text-sm">
               <caption className="sr-only">
                 Pricing breakdown for selected AI creator tools at {monthlyMinutes} minutes per month on {billing} billing

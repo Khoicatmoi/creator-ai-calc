@@ -114,7 +114,7 @@ export default function RootLayout({
           </div>
         </header>
 
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 min-w-0 overflow-x-clip">{children}</main>
 
         <footer className="border-t border-slate-800/80 bg-[#050914] mt-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">

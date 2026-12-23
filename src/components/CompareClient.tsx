@@ -176,7 +176,7 @@ export default function CompareClient({
   const hide4K = toolA.category === "voice" && toolB.category === "voice";
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-10 min-w-0 max-w-full">
       {/* Live Dynamic Verdict Banner */}
       <div className="rounded-2xl border border-emerald-500/40 bg-emerald-500/10 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
@@ -221,11 +221,11 @@ export default function CompareClient({
       />
 
       {/* Dynamic Feature-by-Feature Table */}
-      <section className="rounded-2xl border border-slate-800 bg-slate-900/65 overflow-hidden">
+      <section className="min-w-0 max-w-full rounded-2xl border border-slate-800 bg-slate-900/65 overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-800">
           <h2 className="text-lg font-bold text-white">Feature-by-Feature Comparison</h2>
         </div>
-        <div className="overflow-x-auto">
+        <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">
               Feature and pricing comparison between {toolA.name} and {toolB.name}
