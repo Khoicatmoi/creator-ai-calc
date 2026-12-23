@@ -4,16 +4,22 @@ import { useCallback, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Award, Check, Minus } from "lucide-react";
 import CostCalculator, { type CalculatorState } from "@/components/CostCalculator";
+import AffiliateLink from "@/components/AffiliateLink";
 import { calculateToolCost, formatUSD, getToolBySlug } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
 
 interface CompareClientProps {
   pairSlug: string;
   slugA: string;
   slugB: string;
+  directAffiliateUrls?: Record<string, string>;
 }
 
-export default function CompareClient({ pairSlug, slugA, slugB }: CompareClientProps) {
+export default function CompareClient({
+  pairSlug,
+  slugA,
+  slugB,
+  directAffiliateUrls,
+}: CompareClientProps) {
   const toolA = useMemo(() => getToolBySlug(slugA)!, [slugA]);
   const toolB = useMemo(() => getToolBySlug(slugB)!, [slugB]);
   const lockedSlugs = useMemo(() => [toolA.slug, toolB.slug], [toolA.slug, toolB.slug]);
@@ -143,21 +149,22 @@ export default function CompareClient({ pairSlug, slugA, slugB }: CompareClientP
             </div>
           </div>
         </div>
-        <a
-          href={getTrackedGoPath(winner.tool.slug, `compare_${pairSlug}_verdict`)}
-          target="_blank"
-          rel="nofollow sponsored noopener noreferrer"
+        <AffiliateLink
+          slug={winner.tool.slug}
+          source={`compare_${pairSlug}_verdict`}
+          directHref={directAffiliateUrls?.[winner.tool.slug]}
           className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition shrink-0"
         >
           Try {winner.tool.name}
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           <span className="sr-only"> (opens in new tab)</span>
-        </a>
+        </AffiliateLink>
       </div>
 
       {/* Synced Interactive Comparison Calculator */}
       <CostCalculator
         lockedSlugs={lockedSlugs}
+        directAffiliateUrls={directAffiliateUrls}
         initialMinutes={60}
         sourceTag={`compare_${pairSlug}`}
         hide4KFilter={hide4K}
@@ -252,15 +259,15 @@ export default function CompareClient({ pairSlug, slugA, slugB }: CompareClientP
               </ul>
             </div>
             <div className="mt-6 flex items-center gap-3">
-              <a
-                href={getTrackedGoPath(tool.slug, `compare_${pairSlug}_choose${idx === 0 ? "A" : "B"}`)}
-                target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
+              <AffiliateLink
+                slug={tool.slug}
+                source={`compare_${pairSlug}_choose${idx === 0 ? "A" : "B"}`}
+                directHref={directAffiliateUrls?.[tool.slug]}
                 className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-500 hover:text-slate-950 transition"
               >
                 Visit {tool.name} <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only"> (opens in new tab)</span>
-              </a>
+              </AffiliateLink>
               <Link href={`/tools/${tool.slug}`} className="text-xs text-slate-300 hover:text-white">
                 Full Pricing →
               </Link>

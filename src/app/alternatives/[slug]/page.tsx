@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import AlternativesClient from "@/components/AlternativesClient";
+import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
+import { getClientDirectAffiliateMap } from "@/lib/affiliates";
 import {
   calculateToolCost,
   formatUSD,
@@ -43,6 +45,7 @@ export default async function AlternativesPage({ params }: PageProps) {
   if (!tool) notFound();
 
   const siteUrl = getSiteUrl();
+  const directAffiliateUrls = getClientDirectAffiliateMap(getAllTools());
   const { sameCategory, otherCategories } = getAlternativesForTool(slug);
   const rankedAll = [...sameCategory, ...otherCategories]
     .map((alt) => ({
@@ -120,7 +123,9 @@ export default async function AlternativesPage({ params }: PageProps) {
         </p>
       </div>
 
-      <AlternativesClient targetSlug={tool.slug} />
+      <AffiliateDisclosureBanner compact />
+
+      <AlternativesClient targetSlug={tool.slug} directAffiliateUrls={directAffiliateUrls} />
     </div>
   );
 }

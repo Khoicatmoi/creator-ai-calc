@@ -10,6 +10,8 @@ import {
 import CostCalculator from "@/components/CostCalculator";
 import CustomStackBuilder from "@/components/CustomStackBuilder";
 import HomepageStackCalculator from "@/components/HomepageStackCalculator";
+import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
+import { getClientDirectAffiliateMap } from "@/lib/affiliates";
 import {
   formatUSD,
   getAllComparisonPairs,
@@ -57,6 +59,7 @@ export default function HomePage() {
     allPairs.find((p) => p.slug === slug)
   ).filter((p): p is NonNullable<typeof p> => Boolean(p));
   const siteUrl = getSiteUrl();
+  const directAffiliateUrls = getClientDirectAffiliateMap(tools);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -158,10 +161,11 @@ export default function HomePage() {
       </section>
 
       {/* Main Calculator + Custom Stack Builder */}
-      <section id="calculator" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-14">
-        <CostCalculator sourceTag="home_calc" syncUrl />
-        <HomepageStackCalculator />
-        <CustomStackBuilder />
+      <section id="calculator" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-14 space-y-10">
+        <AffiliateDisclosureBanner compact />
+        <CostCalculator sourceTag="home_calc" syncUrl directAffiliateUrls={directAffiliateUrls} />
+        <HomepageStackCalculator directAffiliateUrls={directAffiliateUrls} />
+        <CustomStackBuilder directAffiliateUrls={directAffiliateUrls} />
       </section>
 
       {/* Popular Comparisons */}

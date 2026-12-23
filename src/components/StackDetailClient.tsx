@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, AlertTriangle } from "lucide-react";
 import { formatUSD } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
 import { calculateStackPricing, type UseCaseStack } from "@/lib/stacks";
 import {
   buildStackShareUrl,
@@ -14,13 +13,18 @@ import {
   type StackQuoteData,
 } from "@/lib/export-utils";
 import QuoteExportActions from "@/components/QuoteExportActions";
+import AffiliateLink from "@/components/AffiliateLink";
 import type { BillingCycle } from "@/lib/types";
 
 interface StackDetailClientProps {
   stack: UseCaseStack;
+  directAffiliateUrls?: Record<string, string>;
 }
 
-export default function StackDetailClient({ stack }: StackDetailClientProps) {
+export default function StackDetailClient({
+  stack,
+  directAffiliateUrls,
+}: StackDetailClientProps) {
   const [minutes, setMinutes] = useState<number>(stack.defaultMinutes);
   const [billing, setBilling] = useState<BillingCycle>(stack.defaultBilling);
 
@@ -257,16 +261,16 @@ export default function StackDetailClient({ stack }: StackDetailClientProps) {
             </div>
 
             <div className="flex flex-col gap-2 pt-3 border-t border-slate-800/80">
-              <a
-                href={getTrackedGoPath(tool.slug, `stack_${stack.slug}`)}
-                target="_blank"
-                rel="nofollow sponsored noopener noreferrer"
+              <AffiliateLink
+                slug={tool.slug}
+                source={`stack_${stack.slug}`}
+                directHref={directAffiliateUrls?.[tool.slug]}
                 className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-950 transition"
               >
                 Try {tool.name}
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 <span className="sr-only"> (opens in new tab)</span>
-              </a>
+              </AffiliateLink>
               <Link
                 href={`/tools/${tool.slug}`}
                 className="inline-flex items-center justify-center rounded-lg border border-slate-700 hover:border-slate-500 px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white transition"

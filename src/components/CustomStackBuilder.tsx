@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Layers, Sparkles } from "lucide-react";
 import { calculateToolCost, formatUSD, getAllTools } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
+import AffiliateLink from "@/components/AffiliateLink";
 import type { BillingCycle } from "@/lib/types";
 
 const PRESET_STACKS = [
@@ -41,7 +41,11 @@ const PRESET_STACKS = [
   },
 ];
 
-export default function CustomStackBuilder() {
+interface CustomStackBuilderProps {
+  directAffiliateUrls?: Record<string, string>;
+}
+
+export default function CustomStackBuilder({ directAffiliateUrls }: CustomStackBuilderProps) {
   const tools = useMemo(() => getAllTools(), []);
   const voiceTools = useMemo(() => tools.filter((t) => t.category === "voice"), [tools]);
   const videoTools = useMemo(() => tools.filter((t) => t.category === "avatar"), [tools]);
@@ -252,15 +256,15 @@ export default function CustomStackBuilder() {
                   selectedItems.map((item) => (
                     <div key={item.tool.slug} className="flex items-center justify-between gap-2">
                       <div className="min-w-0">
-                        <a
-                          href={getTrackedGoPath(item.tool.slug, "custom_stack")}
-                          target="_blank"
-                          rel="nofollow sponsored noopener noreferrer"
+                        <AffiliateLink
+                          slug={item.tool.slug}
+                          source="custom_stack"
+                          directHref={directAffiliateUrls?.[item.tool.slug]}
                           className="font-semibold text-white hover:text-emerald-400 inline-flex items-center gap-1"
                         >
                           {item.tool.name}
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                        </a>
+                        </AffiliateLink>
                         <span className="block text-[11px] text-slate-400 truncate">
                           {item.recommendedTier.name}
                           {item.packsNeeded > 1 ? ` ×${item.packsNeeded}` : ""}
@@ -308,15 +312,15 @@ export default function CustomStackBuilder() {
                         {item.packsNeeded > 1 ? ` ×${item.packsNeeded}` : ""})
                       </span>
                     </div>
-                    <a
-                      href={getTrackedGoPath(item.tool.slug, `preset_${stack.id}`)}
-                      target="_blank"
-                      rel="nofollow sponsored noopener noreferrer"
+                    <AffiliateLink
+                      slug={item.tool.slug}
+                      source={`preset_${stack.id}`}
+                      directHref={directAffiliateUrls?.[item.tool.slug]}
                       className="font-semibold text-white hover:text-emerald-400 inline-flex items-center gap-0.5 tabular-nums"
                     >
                       {formatUSD(item.monthlyCost)}
                       <ArrowUpRight className="h-3 w-3 text-slate-400" aria-hidden="true" />
-                    </a>
+                    </AffiliateLink>
                   </div>
                 ))}
               </div>

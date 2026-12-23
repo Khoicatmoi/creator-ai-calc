@@ -3,7 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import StackDetailClient from "@/components/StackDetailClient";
-import { formatUSD } from "@/lib/calculator";
+import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
+import { formatUSD, getAllTools } from "@/lib/calculator";
+import { getClientDirectAffiliateMap } from "@/lib/affiliates";
 import { calculateStackPricing, getAllStacks, getStackBySlug } from "@/lib/stacks";
 import { getSiteUrl } from "@/lib/site";
 
@@ -41,6 +43,7 @@ export default async function StackDetailPage({ params }: PageProps) {
   const calc = calculateStackPricing(stack);
   const otherStacks = getAllStacks().filter((s) => s.slug !== stack.slug).slice(0, 3);
   const siteUrl = getSiteUrl();
+  const directAffiliateUrls = getClientDirectAffiliateMap(getAllTools());
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -119,7 +122,9 @@ export default async function StackDetailPage({ params }: PageProps) {
         </div>
       </div>
 
-      <StackDetailClient stack={stack} />
+      <AffiliateDisclosureBanner compact />
+
+      <StackDetailClient stack={stack} directAffiliateUrls={directAffiliateUrls} />
 
       {/* Workflow Blueprint */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6 space-y-4">

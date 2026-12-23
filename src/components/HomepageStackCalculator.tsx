@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, Layers3 } from "lucide-react";
 import { calculateToolCost, formatUSD, getAllTools } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
 import {
   buildStackShareUrl,
   formatStackCsv,
@@ -12,11 +11,18 @@ import {
   type StackQuoteData,
 } from "@/lib/export-utils";
 import QuoteExportActions from "@/components/QuoteExportActions";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const MAX_TOOLS = 4;
 const MIN_TOOLS = 2;
 
-export default function HomepageStackCalculator() {
+interface HomepageStackCalculatorProps {
+  directAffiliateUrls?: Record<string, string>;
+}
+
+export default function HomepageStackCalculator({
+  directAffiliateUrls,
+}: HomepageStackCalculatorProps) {
   const allTools = useMemo(() => getAllTools(), []);
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(["elevenlabs", "descript"]);
   const [minutes, setMinutes] = useState<number>(60);
@@ -269,15 +275,15 @@ export default function HomepageStackCalculator() {
                     {tierName} • {formatUSD(annualMonthly)}/mo
                   </div>
                 </div>
-                <a
-                  href={getTrackedGoPath(tool.slug, "homepage_stack")}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
+                <AffiliateLink
+                  slug={tool.slug}
+                  source="homepage_stack"
+                  directHref={directAffiliateUrls?.[tool.slug]}
                   className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3 py-1.5 text-xs font-semibold text-slate-950 transition"
                 >
                   Open
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                </AffiliateLink>
               </div>
             ))}
           </div>
@@ -306,15 +312,15 @@ export default function HomepageStackCalculator() {
                 Save {formatUSD(totals.savings)}/yr on annual billing
               </div>
             </div>
-            <a
-              href={getTrackedGoPath(selectedSlugs[0], "homepage_stack")}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
+            <AffiliateLink
+              slug={selectedSlugs[0]}
+              source="homepage_stack"
+              directHref={directAffiliateUrls?.[selectedSlugs[0]]}
               className="shrink-0 inline-flex items-center gap-1 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950"
             >
               Start
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </a>
+            </AffiliateLink>
           </div>
         </div>
       )}

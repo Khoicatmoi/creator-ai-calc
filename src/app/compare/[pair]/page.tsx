@@ -4,10 +4,13 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import CompareClient from "@/components/CompareClient";
 import StickyCompareCTA from "@/components/StickyCompareCTA";
+import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
+import { getClientDirectAffiliateMap } from "@/lib/affiliates";
 import {
   calculateToolCost,
   formatUSD,
   getAllComparisonPairs,
+  getAllTools,
   getComparisonByPair,
 } from "@/lib/calculator";
 import { getSiteUrl } from "@/lib/site";
@@ -49,6 +52,7 @@ export default async function ComparePage({ params }: PageProps) {
 
   const { toolA, toolB, slug } = resolved.pair;
   const siteUrl = getSiteUrl();
+  const directAffiliateUrls = getClientDirectAffiliateMap(getAllTools());
 
   const benchmarkMinutes = 60;
   const resA = calculateToolCost(toolA, {
@@ -195,7 +199,14 @@ export default async function ComparePage({ params }: PageProps) {
         </p>
       </div>
 
-      <CompareClient pairSlug={slug} slugA={toolA.slug} slugB={toolB.slug} />
+      <AffiliateDisclosureBanner compact />
+
+      <CompareClient
+        pairSlug={slug}
+        slugA={toolA.slug}
+        slugB={toolB.slug}
+        directAffiliateUrls={directAffiliateUrls}
+      />
 
       {/* Related Comparisons */}
       <section className="pt-4">
@@ -244,6 +255,8 @@ export default async function ComparePage({ params }: PageProps) {
         cheaperName={cheaper.tool.name}
         monthlyDiffLabel={formatUSD(monthlyDiff)}
         hasSavings={monthlyDiff > 0}
+        directHrefA={directAffiliateUrls[toolA.slug]}
+        directHrefB={directAffiliateUrls[toolB.slug]}
       />
     </div>
   );

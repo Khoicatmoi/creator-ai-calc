@@ -25,6 +25,7 @@ export interface Tool {
   affiliateEnvKey: string;
   affiliateCommissionSummary: string;
   affiliateSignupUrl: string;
+  noCloak?: boolean;
   unitLabel: string;
   normalizationNote: string;
   bestFor: string;

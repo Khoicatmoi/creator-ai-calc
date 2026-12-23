@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { calculateToolCost, formatUSD } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
 import {
   buildToolPlanShareUrl,
   formatToolPlanCsv,
@@ -12,10 +11,12 @@ import {
   type ToolPlanQuoteData,
 } from "@/lib/export-utils";
 import QuoteExportActions from "@/components/QuoteExportActions";
+import AffiliateLink from "@/components/AffiliateLink";
 import type { Tool } from "@/lib/types";
 
 interface ToolPlanCalculatorProps {
   tool: Tool;
+  directHref?: string;
 }
 
 function toTierSlug(name: string): string {
@@ -25,7 +26,7 @@ function toTierSlug(name: string): string {
     .replace(/^_+|_+$/g, "") || "plan";
 }
 
-export default function ToolPlanCalculator({ tool }: ToolPlanCalculatorProps) {
+export default function ToolPlanCalculator({ tool, directHref }: ToolPlanCalculatorProps) {
   const [minutes, setMinutes] = useState<number>(60);
 
   // Restore saved minutes only after mount to prevent hydration mismatches
@@ -167,16 +168,16 @@ export default function ToolPlanCalculator({ tool }: ToolPlanCalculatorProps) {
             </span>
           </div>
 
-          <a
-            href={getTrackedGoPath(tool.slug, `tool_plan_${tierSlug}`)}
-            target="_blank"
-            rel="nofollow sponsored noopener noreferrer"
+          <AffiliateLink
+            slug={tool.slug}
+            source={`tool_plan_${tierSlug}`}
+            directHref={directHref}
             className="w-full inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-4 py-2.5 text-sm font-semibold text-slate-950 transition"
           >
             Start {tool.name} {annualResult.recommendedTier.name}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only"> (opens in new tab)</span>
-          </a>
+          </AffiliateLink>
 
           <div className="pt-2 border-t border-slate-800/80">
             <QuoteExportActions

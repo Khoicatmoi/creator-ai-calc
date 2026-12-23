@@ -234,6 +234,7 @@
       "affiliateEnvKey": "AFF_URL_SYNTHESIA",
       "affiliateCommissionSummary": "25% recurring (12 mo), 60-day cookie",
       "affiliateSignupUrl": "https://www.synthesia.io/affiliates",
+      "noCloak": true,
       "unitLabel": "avatar video mins/mo",
       "normalizationNote": "Estimated from unified Studio credit allocations (~80–100 credits per minute of finished avatar video). Dubbing and interactive video consume additional credits.",
       "bestFor": "SaaS tutorials, HR onboarding, and repeatable spokesperson videos",

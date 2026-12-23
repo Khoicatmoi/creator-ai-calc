@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Search, TrendingDown } from "lucide-react";
 import { calculateToolCost, formatUSD, getAllComparisonPairs } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
+import AffiliateLink from "@/components/AffiliateLink";
 
 const CATEGORY_TABS = [
   { id: "all", label: "All (36)" },
@@ -14,7 +14,11 @@ const CATEGORY_TABS = [
   { id: "editing", label: "Editing" },
 ];
 
-export default function CompareDirectory() {
+interface CompareDirectoryProps {
+  directAffiliateUrls?: Record<string, string>;
+}
+
+export default function CompareDirectory({ directAffiliateUrls }: CompareDirectoryProps) {
   const allPairs = useMemo(() => getAllComparisonPairs(), []);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("all");
@@ -181,15 +185,15 @@ export default function CompareDirectory() {
               </div>
 
               <div className="flex flex-col sm:flex-row gap-2 pt-3 border-t border-slate-800/80">
-                <a
-                  href={getTrackedGoPath(cheaper.tool.slug, `compare_hub_${pair.slug}`)}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
+                <AffiliateLink
+                  slug={cheaper.tool.slug}
+                  source={`compare_hub_${pair.slug}`}
+                  directHref={directAffiliateUrls?.[cheaper.tool.slug]}
                   className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 px-3 py-2 text-xs font-semibold text-slate-950 transition whitespace-nowrap"
                 >
                   Try {cheaper.tool.name}
                   <ArrowUpRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                </AffiliateLink>
                 <Link
                   href={`/compare/${pair.slug}`}
                   className="flex-1 inline-flex items-center justify-center gap-1 rounded-lg border border-slate-700 hover:border-slate-500 px-3 py-2 text-xs font-medium text-slate-200 hover:text-white transition whitespace-nowrap"

@@ -19,7 +19,7 @@ import {
   rankToolsForWorkload,
   WORKLOAD_PRESETS,
 } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
+import AffiliateLink from "@/components/AffiliateLink";
 import type { BillingCycle, CalculatedResult, ToolCategory } from "@/lib/types";
 
 export interface CalculatorState {
@@ -40,6 +40,7 @@ interface CostCalculatorProps {
   compact?: boolean;
   hide4KFilter?: boolean;
   syncUrl?: boolean;
+  directAffiliateUrls?: Record<string, string>;
   onStateChange?: (state: CalculatorState, results: CalculatedResult[]) => void;
 }
 
@@ -59,6 +60,7 @@ export default function CostCalculator({
   compact = false,
   hide4KFilter = false,
   syncUrl = false,
+  directAffiliateUrls,
   onStateChange,
 }: CostCalculatorProps) {
   const [monthlyMinutes, setMonthlyMinutes] = useState<number>(initialMinutes);
@@ -739,10 +741,10 @@ export default function CostCalculator({
 
               {/* Actions */}
               <div className="mt-5 flex items-center gap-2.5">
-                <a
-                  href={getTrackedGoPath(item.tool.slug, sourceTag)}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
+                <AffiliateLink
+                  slug={item.tool.slug}
+                  source={sourceTag}
+                  directHref={directAffiliateUrls?.[item.tool.slug]}
                   className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-semibold transition ${
                     isPrimaryCta
                       ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
@@ -752,7 +754,7 @@ export default function CostCalculator({
                   Check {item.tool.name} Pricing
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   <span className="sr-only"> (opens in new tab)</span>
-                </a>
+                </AffiliateLink>
                 {!isLocked && (
                   <Link
                     href={`/tools/${item.tool.slug}`}
@@ -835,15 +837,15 @@ export default function CostCalculator({
                       {item.annualSavings > 0 ? `${formatUSD(item.annualSavings)}/yr` : "—"}
                     </td>
                     <td className="px-5 py-3 text-right whitespace-nowrap">
-                      <a
-                        href={getTrackedGoPath(item.tool.slug, `${sourceTag}_table`)}
-                        target="_blank"
-                        rel="nofollow sponsored noopener noreferrer"
+                      <AffiliateLink
+                        slug={item.tool.slug}
+                        source={`${sourceTag}_table`}
+                        directHref={directAffiliateUrls?.[item.tool.slug]}
                         className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-medium"
                       >
                         Visit <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                         <span className="sr-only"> {item.tool.name} (opens in new tab)</span>
-                      </a>
+                      </AffiliateLink>
                     </td>
                   </tr>
                 ))}

@@ -30,3 +30,37 @@ export function resolveAffiliateUrl(tool: Tool): string {
 export function getTrackedGoPath(slug: string, source = "site"): string {
   return `/api/go/${encodeURIComponent(slug)}?src=${encodeURIComponent(source)}`;
 }
+
+export interface ToolLinkConfig {
+  mode: "direct-nocloak" | "redirect";
+  href: string;
+  rel: string;
+}
+
+export function getToolLinkConfig(tool: Tool, source = "site"): ToolLinkConfig {
+  const envUrl = process.env[tool.affiliateEnvKey];
+  if (tool.noCloak && isSafeHttpsUrl(envUrl)) {
+    return {
+      mode: "direct-nocloak",
+      href: envUrl.trim(),
+      rel: "sponsored noopener noreferrer",
+    };
+  }
+  return {
+    mode: "redirect",
+    href: getTrackedGoPath(tool.slug, source),
+    rel: "nofollow sponsored noopener noreferrer",
+  };
+}
+
+export function getClientDirectAffiliateMap(tools: Tool[]): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const tool of tools) {
+    if (!tool.noCloak) continue;
+    const envUrl = process.env[tool.affiliateEnvKey];
+    if (isSafeHttpsUrl(envUrl)) {
+      map[tool.slug] = envUrl.trim();
+    }
+  }
+  return map;
+}

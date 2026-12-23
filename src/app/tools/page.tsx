@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { formatUSD, getAllTools, getDatasetMeta } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
+import { getToolLinkConfig } from "@/lib/affiliates";
+import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
 import { getSiteUrl } from "@/lib/site";
 import type { ToolCategory } from "@/lib/types";
 
@@ -64,6 +65,8 @@ export default function ToolsIndexPage() {
         </p>
       </div>
 
+      <AffiliateDisclosureBanner compact />
+
       {GROUPS.map((group) => {
         const list = tools.filter((t) => t.category === group.id);
         return (
@@ -116,9 +119,11 @@ export default function ToolsIndexPage() {
                         Alternatives
                       </Link>
                       <a
-                        href={getTrackedGoPath(tool.slug, "tools_directory")}
+                        {...(() => {
+                          const cfg = getToolLinkConfig(tool, "tools_directory");
+                          return { href: cfg.href, rel: cfg.rel, "data-affiliate-mode": cfg.mode };
+                        })()}
                         target="_blank"
-                        rel="nofollow sponsored noopener noreferrer"
                         className="ml-auto inline-flex items-center gap-1 text-slate-200 hover:text-emerald-400"
                       >
                         Visit <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

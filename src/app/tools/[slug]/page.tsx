@@ -12,13 +12,15 @@ import {
 } from "lucide-react";
 import CostCalculator from "@/components/CostCalculator";
 import ToolPlanCalculator from "@/components/ToolPlanCalculator";
+import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
+import AffiliateLink from "@/components/AffiliateLink";
+import { getClientDirectAffiliateMap } from "@/lib/affiliates";
 import {
   formatUSD,
   getAllComparisonPairs,
   getAllTools,
   getToolBySlug,
 } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
 import { getSiteUrl } from "@/lib/site";
 
 interface PageProps {
@@ -53,6 +55,7 @@ export default async function ToolDetailPage({ params }: PageProps) {
   if (!tool) notFound();
 
   const siteUrl = getSiteUrl();
+  const directAffiliateUrls = getClientDirectAffiliateMap(getAllTools());
   const relatedComparisons = getAllComparisonPairs().filter(
     (p) => p.toolA.slug === tool.slug || p.toolB.slug === tool.slug
   );
@@ -154,16 +157,16 @@ export default async function ToolDetailPage({ params }: PageProps) {
           </div>
 
           <div className="flex flex-wrap gap-3 shrink-0">
-            <a
-              href={getTrackedGoPath(tool.slug, `tool_${tool.slug}_hero`)}
-              target="_blank"
-              rel="nofollow sponsored noopener noreferrer"
+            <AffiliateLink
+              slug={tool.slug}
+              source={`tool_${tool.slug}_hero`}
+              directHref={directAffiliateUrls[tool.slug]}
               className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition"
             >
               Visit {tool.name}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               <span className="sr-only"> (opens in new tab)</span>
-            </a>
+            </AffiliateLink>
             <Link
               href={`/alternatives/${tool.slug}`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-slate-500 transition"
@@ -174,8 +177,10 @@ export default async function ToolDetailPage({ params }: PageProps) {
         </div>
       </div>
 
+      <AffiliateDisclosureBanner compact />
+
       {/* Quick interactive plan tier finder with tier-specific affiliate CTA */}
-      <ToolPlanCalculator tool={tool} />
+      <ToolPlanCalculator tool={tool} directHref={directAffiliateUrls[tool.slug]} />
 
       {/* Single-tool interactive calculator (hides 4K toggle for audio-only tools) */}
       <CostCalculator
@@ -185,6 +190,7 @@ export default async function ToolDetailPage({ params }: PageProps) {
         hide4KFilter={isAudioOnly}
         compact
         syncUrl
+        directAffiliateUrls={directAffiliateUrls}
       />
 
       {/* Responsive Plan Matrix: cards on mobile, full table on md+ */}

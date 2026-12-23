@@ -138,6 +138,11 @@ export default function RootLayout({
                     </Link>
                   </li>
                   <li>
+                    <Link href="/roi-calculator" className="hover:text-emerald-400 transition">
+                      Creator ROI &amp; Break-Even Calculator
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/tools" className="hover:text-emerald-400 transition">
                       All 9 AI Creator Tools
                     </Link>
@@ -153,8 +158,8 @@ export default function RootLayout({
                     </Link>
                   </li>
                   <li>
-                    <Link href="/alternatives/elevenlabs" className="hover:text-emerald-400 transition">
-                      Cheaper ElevenLabs Alternatives
+                    <Link href="/about" className="hover:text-emerald-400 transition">
+                      About CreatorCostAI
                     </Link>
                   </li>
                   <li>
@@ -174,14 +179,30 @@ export default function RootLayout({
                   Some links on CreatorCostAI are affiliate links. If you subscribe through our
                   links, we may earn a commission at no extra cost to you. Rankings are sorted
                   strictly by calculated price for your selected workload—never by payout rate.
-                  Pricing data last verified on <span className="text-slate-200">{meta.lastUpdated}</span>.
+                  Pricing data last verified on <span className="text-slate-200">{meta.lastUpdated}</span>.{" "}
+                  <Link href="/affiliate-disclosure" className="text-sky-400 hover:text-sky-300 underline">
+                    Full disclosure
+                  </Link>
                 </p>
               </div>
             </div>
 
             <div className="mt-10 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
               <span>© {new Date().getFullYear()} CreatorCostAI. Verify final checkout pricing on each vendor&apos;s official site.</span>
-              <span>Built for creators, agencies &amp; lean media teams.</span>
+              <div className="flex flex-wrap items-center gap-4">
+                <Link href="/about" className="hover:text-emerald-400 transition">
+                  About
+                </Link>
+                <Link href="/privacy" className="hover:text-emerald-400 transition">
+                  Privacy
+                </Link>
+                <Link href="/terms" className="hover:text-emerald-400 transition">
+                  Terms
+                </Link>
+                <Link href="/affiliate-disclosure" className="hover:text-emerald-400 transition">
+                  Affiliate Disclosure
+                </Link>
+              </div>
             </div>
           </div>
         </footer>

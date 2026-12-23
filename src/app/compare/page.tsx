@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import CompareDirectory from "@/components/CompareDirectory";
-import { getAllComparisonPairs, getDatasetMeta } from "@/lib/calculator";
+import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
+import { getAllComparisonPairs, getAllTools, getDatasetMeta } from "@/lib/calculator";
+import { getClientDirectAffiliateMap } from "@/lib/affiliates";
 import { getSiteUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -20,6 +22,7 @@ export default function CompareIndexPage() {
   const totalPairs = allPairs.length;
   const meta = getDatasetMeta();
   const siteUrl = getSiteUrl();
+  const directAffiliateUrls = getClientDirectAffiliateMap(getAllTools());
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -63,7 +66,8 @@ export default function CompareIndexPage() {
         </p>
       </div>
 
-      <CompareDirectory />
+      <AffiliateDisclosureBanner compact />
+      <CompareDirectory directAffiliateUrls={directAffiliateUrls} />
     </div>
   );
 }

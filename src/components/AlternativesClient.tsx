@@ -10,14 +10,18 @@ import {
   getCanonicalPairSlug,
   getToolBySlug,
 } from "@/lib/calculator";
-import { getTrackedGoPath } from "@/lib/affiliates";
+import AffiliateLink from "@/components/AffiliateLink";
 import type { BillingCycle, Tool } from "@/lib/types";
 
 interface AlternativesClientProps {
   targetSlug: string;
+  directAffiliateUrls?: Record<string, string>;
 }
 
-export default function AlternativesClient({ targetSlug }: AlternativesClientProps) {
+export default function AlternativesClient({
+  targetSlug,
+  directAffiliateUrls,
+}: AlternativesClientProps) {
   const target = useMemo(() => getToolBySlug(targetSlug)!, [targetSlug]);
   const [minutes, setMinutes] = useState<number>(60);
   const [billing, setBilling] = useState<BillingCycle>("annual");
@@ -130,10 +134,10 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
               </div>
 
               <div className="mt-5 pt-4 border-t border-slate-800 flex flex-wrap items-center gap-2.5">
-                <a
-                  href={getTrackedGoPath(alt.slug, `alt_${target.slug}`)}
-                  target="_blank"
-                  rel="nofollow sponsored noopener noreferrer"
+                <AffiliateLink
+                  slug={alt.slug}
+                  source={`alt_${target.slug}`}
+                  directHref={directAffiliateUrls?.[alt.slug]}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs sm:text-sm font-semibold transition ${
                     diff > 0
                       ? "bg-emerald-500 text-slate-950 hover:bg-emerald-400"
@@ -142,7 +146,7 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
                 >
                   Try {alt.name} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                   <span className="sr-only"> (opens in new tab)</span>
-                </a>
+                </AffiliateLink>
                 {pairSlug && (
                   <Link
                     href={`/compare/${pairSlug}`}
@@ -256,16 +260,16 @@ export default function AlternativesClient({ targetSlug }: AlternativesClientPro
               on {billing} billing.
             </p>
           </div>
-          <a
-            href={getTrackedGoPath(bestAlt.alt.slug, `alt_best_${target.slug}`)}
-            target="_blank"
-            rel="nofollow sponsored noopener noreferrer"
+          <AffiliateLink
+            slug={bestAlt.alt.slug}
+            source={`alt_best_${target.slug}`}
+            directHref={directAffiliateUrls?.[bestAlt.alt.slug]}
             className="shrink-0 inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-slate-950 transition"
           >
             Try {bestAlt.alt.name}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only"> (opens in new tab)</span>
-          </a>
+          </AffiliateLink>
         </div>
       )}
 
