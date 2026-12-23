@@ -278,11 +278,11 @@ test("marketing/LAUNCH_ASSETS.md contains 6 posts, 5 scripts, and live URLs", ()
   const assetsPath = path.join(ROOT, "marketing", "LAUNCH_ASSETS.md");
   assert.equal(existsSync(assetsPath), true, "marketing/LAUNCH_ASSETS.md is missing");
   const content = readFileSync(assetsPath, "utf8");
-  const postMatches = content.match(/^### Post [1-6] /gm) || [];
-  const scriptMatches = content.match(/^### Script [1-5] /gm) || [];
+  const postMatches = content.match(/^### Post \d+ /gm) || [];
+  const scriptMatches = content.match(/^### Script \d+ /gm) || [];
   const urlMatches = content.match(/https:\/\/creator-ai-calc-lv1o\.vercel\.app\S*/g) || [];
-  assert.equal(postMatches.length, 6, `expected 6 Reddit/X posts, got ${postMatches.length}`);
-  assert.equal(scriptMatches.length, 5, `expected 5 short-form scripts, got ${scriptMatches.length}`);
+  assert.ok(postMatches.length >= 6, `expected >=6 Reddit/X posts, got ${postMatches.length}`);
+  assert.ok(scriptMatches.length >= 5, `expected >=5 short-form scripts, got ${scriptMatches.length}`);
   assert.ok(urlMatches.length >= 10, `expected >=10 shareable URLs, got ${urlMatches.length}`);
 });
 

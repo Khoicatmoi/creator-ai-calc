@@ -249,5 +249,33 @@ async function runRoiAndStackTests() {
 
 await runRoiAndStackTests();
 
+console.log("\n[Release v3 Unit Tests] Milestone 4 — Launch Assets & Final Checklist");
+
+test("marketing/LAUNCH_ASSETS.md has 10 posts, 10 scripts, FTC disclosures, and >=20 live URLs", () => {
+  const assetsPath = path.join(ROOT, "marketing", "LAUNCH_ASSETS.md");
+  assert.equal(existsSync(assetsPath), true, "LAUNCH_ASSETS.md missing");
+  const content = readFileSync(assetsPath, "utf8");
+  const posts = content.match(/^### Post (10|[1-9]) /gm) || [];
+  const scripts = content.match(/^### Script (10|[1-9]) /gm) || [];
+  const ftcOnScreen = content.match(/\*\*FTC On-Screen Text:\*\*/g) || [];
+  const ftcSpoken = content.match(/\*\*FTC Spoken Line:\*\*/g) || [];
+  const urls = content.match(/https:\/\/creator-ai-calc-lv1o\.vercel\.app\S*/g) || [];
+  assert.equal(posts.length, 10, `expected 10 posts, got ${posts.length}`);
+  assert.equal(scripts.length, 10, `expected 10 scripts, got ${scripts.length}`);
+  assert.ok(ftcOnScreen.length >= 10, `expected >=10 FTC On-Screen disclosures, got ${ftcOnScreen.length}`);
+  assert.ok(ftcSpoken.length >= 10, `expected >=10 FTC Spoken disclosures, got ${ftcSpoken.length}`);
+  assert.ok(urls.length >= 20, `expected >=20 live URLs, got ${urls.length}`);
+});
+
+test("marketing/LAUNCH_CHECKLIST_FINAL.md exists with core sections", () => {
+  const checklistPath = path.join(ROOT, "marketing", "LAUNCH_CHECKLIST_FINAL.md");
+  assert.equal(existsSync(checklistPath), true, "LAUNCH_CHECKLIST_FINAL.md missing");
+  const content = readFileSync(checklistPath, "utf8");
+  assert.ok(content.includes("Search Console"), "missing Search Console section");
+  assert.ok(content.includes("domain"), "missing domain section");
+  assert.ok(content.includes("Affiliate"), "missing Affiliate section");
+  assert.ok(content.includes("7 ngày"), "missing 7-day launch plan");
+});
+
 console.log(`\nRelease v3 Unit Summary: ${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
