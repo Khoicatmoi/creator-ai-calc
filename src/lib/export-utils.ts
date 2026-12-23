@@ -36,8 +36,8 @@ function money(val: number): string {
 
 export function escapeCsvCell(raw: string | number | boolean): string {
   let str = String(raw);
-  // Neutralize spreadsheet formula injection (=, +, -, @, tab, CR)
-  if (/^[=+\-@\t\r]/.test(str)) {
+  // Neutralize spreadsheet formula injection on strings (=, +, -, @, tab, CR, incl. leading whitespace)
+  if (typeof raw !== "number" && /^\s*[=+\-@\t\r]/.test(str)) {
     str = `'${str}`;
   }
   if (/[",\r\n]/.test(str)) {
@@ -218,5 +218,5 @@ export function triggerCsvDownload(filename: string, csvContent: string): void {
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
-  URL.revokeObjectURL(url);
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

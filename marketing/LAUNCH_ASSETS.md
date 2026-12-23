@@ -83,9 +83,9 @@ Meanwhile, if an agency needs HeyGen + ElevenLabs voice cloning + Descript at th
 Most AI creator pricing pages hide the real $/minute behind credits and characters. I normalized 9 tools into actual minutes with commercial rights required. Here's what 3 real stacks actually cost/mo (annual billing):
 
 **Tweet 2/3:**
-• Starter (30m/mo): $27.50/mo (elevenlabs + invideo-ai + opusclip)
-• Faceless YT (60m/mo): $36.50/mo (elevenlabs + invideo-ai + opusclip)
-• Podcast (240m/mo): $54.50/mo (riverside + descript + opusclip)
+• Starter (30m/mo): $27.50/mo (ElevenLabs + InVideo AI + OpusClip)
+• Faceless YT (60m/mo): $36.50/mo (ElevenLabs + InVideo AI + OpusClip)
+• Podcast (240m/mo): $54.50/mo (Riverside + Descript + OpusClip)
 
 **Tweet 3/3:**
 Paying month-to-month instead of annual adds $138.00–$402.00/yr in pure overhead on those exact stacks. Try your own combo + export a CSV quote (free, no signup): https://creator-ai-calc-lv1o.vercel.app/?stack=elevenlabs%2Cinvideo-ai%2Copusclip&m=60&b=annual#homepage-stack
@@ -104,7 +104,7 @@ Paying month-to-month instead of annual adds $138.00–$402.00/yr in pure overhe
 ---
 
 ### Script 2 — "The cheapest commercial-ready stack under $30/mo"
-- **0–3s (Hook):** "Stop paying for 3 free tiers that ban monetization. Here's the leanest paid stack under $30."
+- **0–3s (Hook):** "Stop relying on 3 free tiers that ban monetization. Here's the leanest paid stack under $30."
 - **3–14s (Screen Action):** Open Zero-to-Launch stack, leave slider at **30 mins/mo**, highlight the green **Under $30/mo cap** badge and click **Copy Markdown** to show instant quote export.
 - **14–18s (Reveal):** Show **$27.50/mo** total vs **$39.00/mo** month-to-month.
 - **18–20s (CTA):** "Grab the preset link below before you subscribe."
@@ -122,9 +122,9 @@ Paying month-to-month instead of annual adds $138.00–$402.00/yr in pure overhe
 ---
 
 ### Script 4 — "HeyGen vs Synthesia pricing reality check"
-- **0–3s (Hook):** "HeyGen looks cheaper on the pricing page — until you hit 60 minutes a month."
-- **3–14s (Screen Action):** Open the HeyGen vs Synthesia comparison page, drag the workload slider from **15m → 60m**, pause as the verdict bar and sticky bottom CTA update in real time.
-- **14–18s (Reveal):** Scroll slightly to trigger the sticky comparison bar showing the exact dollar gap per month.
+- **0–3s (Hook):** "HeyGen starts $10.00/month higher than Synthesia at 15 minutes — and at 60 minutes the gap widens to $40.00/month."
+- **3–14s (Screen Action):** Open the HeyGen vs Synthesia comparison page, drag the workload slider from **15m → 60m**, pause as the verdict bar updates ($24.00 vs $14.00 at 15m; $96.00 vs $56.00 at 60m annual).
+- **14–18s (Reveal):** Scroll slightly to trigger the sticky comparison bar showing the exact **$40.00/mo** ($480.00/yr) difference at 60m.
 - **18–20s (CTA):** "Compare all 36 AI tool pairs via the link below."
 - **Shareable URL:** https://creator-ai-calc-lv1o.vercel.app/compare/heygen-vs-synthesia
 
@@ -133,6 +133,6 @@ Paying month-to-month instead of annual adds $138.00–$402.00/yr in pure overhe
 ### Script 5 — "Agency pricing trap: avatar + voice cloning math"
 - **0–3s (Hook):** "Quoting a client retainer for AI avatar ads without checking credit math? Watch this."
 - **3–14s (Screen Action):** Open the Agency Avatar & Voice stack (**60 mins/mo**, voice cloning enabled). Show the per-tool breakdown (HeyGen Creator ×4 ($96.00/mo) + ElevenLabs Starter ×2 ($10.00/mo) + Descript Hobbyist ($16.00/mo)) and click **Export CSV**.
-- **14–18s (Reveal):** Zoom on **$122.00/mo** ($1464.00/yr) overhead before margin.
+- **14–18s (Reveal):** Zoom on **$122.00/mo** ($1,464.00/yr) overhead before margin.
 - **18–20s (CTA):** "Download the exact CSV quote from the link in bio."
 - **Shareable URL:** https://creator-ai-calc-lv1o.vercel.app/stacks/agency-avatar-voice-stack?m=60&b=annual#stack-calculator

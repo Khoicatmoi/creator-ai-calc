@@ -226,16 +226,25 @@ export default function StackDetailClient({ stack }: StackDetailClientProps) {
                     {formatUSD(result.monthlyCost)}
                     <span className="text-[11px] font-normal text-slate-400">/mo</span>
                   </div>
-                  <div className="text-[11px] text-slate-400 tabular-nums">
-                    Monthly: {formatUSD(monthlyBillingCost)}
-                  </div>
+                  {billing === "annual" && (
+                    <div className="text-[11px] text-slate-400 tabular-nums">
+                      Monthly: {formatUSD(monthlyBillingCost)}
+                    </div>
+                  )}
                 </div>
               </div>
 
               <div className="rounded-lg bg-slate-950/75 border border-slate-800 px-3 py-2 text-xs text-slate-300 space-y-1">
-                <div>
-                  <strong className="text-white">Plan:</strong> {result.recommendedTier.name}
-                  {result.packsNeeded > 1 ? ` ×${result.packsNeeded}` : ""}
+                <div className="flex items-center justify-between gap-2">
+                  <span>
+                    <strong className="text-white">Plan:</strong> {result.recommendedTier.name}
+                    {result.packsNeeded > 1 ? ` ×${result.packsNeeded}` : ""}
+                  </span>
+                  {result.enterpriseRecommended && (
+                    <span className="rounded bg-amber-500/15 border border-amber-500/40 px-1.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                      Enterprise
+                    </span>
+                  )}
                 </div>
                 <div className="tabular-nums">
                   <strong className="text-white">Allowance:</strong>{" "}

@@ -77,7 +77,7 @@ export default async function StackDetailPage({ params }: PageProps) {
               price: result.monthlyCost.toFixed(2),
               priceCurrency: "USD",
               url: tool.pricingUrl,
-              description: `${result.recommendedTier.name} (${calc.minutes} mins/mo annual billing)`,
+              description: `${result.recommendedTier.name}${result.packsNeeded > 1 ? ` ×${result.packsNeeded}` : ""} (${calc.minutes} mins/mo annual billing)`,
             },
           },
         })),

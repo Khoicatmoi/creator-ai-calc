@@ -11,7 +11,7 @@ const stacksData = JSON.parse(readFileSync(path.join(ROOT, "src", "data", "stack
 const toolMap = new Map(toolsData.tools.map((t) => [t.slug, t]));
 
 function money(val) {
-  return `$${Number(val).toFixed(2)}`;
+  return `$${Number(val).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
 function calcOptimal(tool, minutes, billing, requireCommercial, requireVoiceCloning) {
@@ -104,8 +104,17 @@ const course = evaluateStack("solo-course-creator-stack");
 const agency = evaluateStack("agency-avatar-voice-stack");
 const starter = evaluateStack("zero-to-launch-under-30");
 
+const heygen15 = calcOptimal(toolMap.get("heygen"), 15, "annual", true, false);
+const synth15 = calcOptimal(toolMap.get("synthesia"), 15, "annual", true, false);
+const heygen60 = calcOptimal(toolMap.get("heygen"), 60, "annual", true, false);
+const synth60 = calcOptimal(toolMap.get("synthesia"), 60, "annual", true, false);
+const gap15 = Number((heygen15.monthlyCost - synth15.monthlyCost).toFixed(2));
+const gap60 = Number((heygen60.monthlyCost - synth60.monthlyCost).toFixed(2));
+
 const fmtItems = (items) =>
   items.map((i) => `${i.tool.name} ${i.tierName} (${money(i.monthlyCost)}/mo)`).join(" + ");
+
+const fmtNames = (items) => items.map((i) => i.tool.name).join(" + ");
 
 const md = `# CreatorCostAI — Zero-Cost Launch Assets
 
@@ -186,9 +195,9 @@ Meanwhile, if an agency needs HeyGen + ElevenLabs voice cloning + Descript at th
 Most AI creator pricing pages hide the real $/minute behind credits and characters. I normalized 9 tools into actual minutes with commercial rights required. Here's what 3 real stacks actually cost/mo (annual billing):
 
 **Tweet 2/3:**
-• Starter (30m/mo): ${money(starter.annualMonthlyTotal)}/mo (${starter.stack.toolSlugs.join(" + ")})
-• Faceless YT (60m/mo): ${money(yt.annualMonthlyTotal)}/mo (${yt.stack.toolSlugs.join(" + ")})
-• Podcast (240m/mo): ${money(pod.annualMonthlyTotal)}/mo (${pod.stack.toolSlugs.join(" + ")})
+• Starter (30m/mo): ${money(starter.annualMonthlyTotal)}/mo (${fmtNames(starter.annualItems)})
+• Faceless YT (60m/mo): ${money(yt.annualMonthlyTotal)}/mo (${fmtNames(yt.annualItems)})
+• Podcast (240m/mo): ${money(pod.annualMonthlyTotal)}/mo (${fmtNames(pod.annualItems)})
 
 **Tweet 3/3:**
 Paying month-to-month instead of annual adds ${money(starter.annualSavings)}–${money(pod.annualSavings)}/yr in pure overhead on those exact stacks. Try your own combo + export a CSV quote (free, no signup): ${SITE_URL}/?stack=elevenlabs%2Cinvideo-ai%2Copusclip&m=60&b=annual#homepage-stack
@@ -207,7 +216,7 @@ Paying month-to-month instead of annual adds ${money(starter.annualSavings)}–$
 ---
 
 ### Script 2 — "The cheapest commercial-ready stack under $30/mo"
-- **0–3s (Hook):** "Stop paying for 3 free tiers that ban monetization. Here's the leanest paid stack under $30."
+- **0–3s (Hook):** "Stop relying on 3 free tiers that ban monetization. Here's the leanest paid stack under $30."
 - **3–14s (Screen Action):** Open Zero-to-Launch stack, leave slider at **30 mins/mo**, highlight the green **Under $30/mo cap** badge and click **Copy Markdown** to show instant quote export.
 - **14–18s (Reveal):** Show **${money(starter.annualMonthlyTotal)}/mo** total vs **${money(starter.monthlyTotal)}/mo** month-to-month.
 - **18–20s (CTA):** "Grab the preset link below before you subscribe."
@@ -225,9 +234,9 @@ Paying month-to-month instead of annual adds ${money(starter.annualSavings)}–$
 ---
 
 ### Script 4 — "HeyGen vs Synthesia pricing reality check"
-- **0–3s (Hook):** "HeyGen looks cheaper on the pricing page — until you hit 60 minutes a month."
-- **3–14s (Screen Action):** Open the HeyGen vs Synthesia comparison page, drag the workload slider from **15m → 60m**, pause as the verdict bar and sticky bottom CTA update in real time.
-- **14–18s (Reveal):** Scroll slightly to trigger the sticky comparison bar showing the exact dollar gap per month.
+- **0–3s (Hook):** "HeyGen starts ${money(gap15)}/month higher than Synthesia at 15 minutes — and at 60 minutes the gap widens to ${money(gap60)}/month."
+- **3–14s (Screen Action):** Open the HeyGen vs Synthesia comparison page, drag the workload slider from **15m → 60m**, pause as the verdict bar updates (${money(heygen15.monthlyCost)} vs ${money(synth15.monthlyCost)} at 15m; ${money(heygen60.monthlyCost)} vs ${money(synth60.monthlyCost)} at 60m annual).
+- **14–18s (Reveal):** Scroll slightly to trigger the sticky comparison bar showing the exact **${money(gap60)}/mo** (${money(gap60 * 12)}/yr) difference at 60m.
 - **18–20s (CTA):** "Compare all 36 AI tool pairs via the link below."
 - **Shareable URL:** ${SITE_URL}/compare/heygen-vs-synthesia
 

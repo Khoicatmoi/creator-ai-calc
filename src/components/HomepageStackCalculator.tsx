@@ -77,7 +77,7 @@ export default function HomepageStackCalculator() {
           standaloneMonthly: monthly.monthlyCost,
           annualTotal: Number((annual.monthlyCost * 12).toFixed(2)),
           standaloneAnnualTotal: Number((monthly.monthlyCost * 12).toFixed(2)),
-          tierName: annual.recommendedTier.name,
+          tierName: `${annual.recommendedTier.name}${annual.packsNeeded > 1 ? ` ×${annual.packsNeeded}` : ""}`,
         };
       });
   }, [allTools, selectedSlugs, minutes]);

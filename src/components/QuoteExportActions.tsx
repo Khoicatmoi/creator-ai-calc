@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Check, Copy, Download, FileText } from "lucide-react";
 import { triggerCsvDownload } from "@/lib/export-utils";
 
@@ -22,15 +22,33 @@ export default function QuoteExportActions({
   csvFilename,
 }: QuoteExportActionsProps) {
   const [copied, setCopied] = useState<CopiedKind>(null);
+  const timerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  const markCopied = (kind: "md" | "text") => {
+    setCopied(kind);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setCopied((prev) => (prev === kind ? null : prev));
+      timerRef.current = null;
+    }, 2000);
+  };
 
   const copyContent = async (kind: "md" | "text") => {
     const content = kind === "md" ? getMarkdown() : getText();
     try {
       await navigator.clipboard.writeText(content);
-      setCopied(kind);
-      window.setTimeout(() => setCopied((prev) => (prev === kind ? null : prev)), 2000);
+      markCopied(kind);
     } catch {
-      // Fallback for browsers without clipboard permission
       const ta = document.createElement("textarea");
       ta.value = content;
       ta.style.position = "fixed";
@@ -39,9 +57,9 @@ export default function QuoteExportActions({
       ta.focus();
       ta.select();
       try {
-        document.execCommand("copy");
-        setCopied(kind);
-        window.setTimeout(() => setCopied((prev) => (prev === kind ? null : prev)), 2000);
+        if (document.execCommand("copy")) {
+          markCopied(kind);
+        }
       } finally {
         document.body.removeChild(ta);
       }
@@ -59,6 +77,14 @@ export default function QuoteExportActions({
       role="group"
       aria-label="Share or export pricing quote"
     >
+      <span aria-live="polite" className="sr-only">
+        {copied === "md"
+          ? "Quote copied as Markdown"
+          : copied === "text"
+            ? "Quote copied as plain text"
+            : ""}
+      </span>
+
       <button
         type="button"
         data-copy-quote-md={contextId}
