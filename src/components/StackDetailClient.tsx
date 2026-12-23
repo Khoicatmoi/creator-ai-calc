@@ -1,11 +1,19 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, AlertTriangle } from "lucide-react";
 import { formatUSD } from "@/lib/calculator";
 import { getTrackedGoPath } from "@/lib/affiliates";
 import { calculateStackPricing, type UseCaseStack } from "@/lib/stacks";
+import {
+  buildStackShareUrl,
+  formatStackCsv,
+  formatStackQuoteMarkdown,
+  formatStackQuoteText,
+  type StackQuoteData,
+} from "@/lib/export-utils";
+import QuoteExportActions from "@/components/QuoteExportActions";
 import type { BillingCycle } from "@/lib/types";
 
 interface StackDetailClientProps {
@@ -16,10 +24,56 @@ export default function StackDetailClient({ stack }: StackDetailClientProps) {
   const [minutes, setMinutes] = useState<number>(stack.defaultMinutes);
   const [billing, setBilling] = useState<BillingCycle>(stack.defaultBilling);
 
+  // Restore saved stack parameters only after mount to avoid hydration mismatches
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rawM = Number(params.get("m"));
+    if (Number.isFinite(rawM) && rawM >= 10 && rawM <= 360) {
+      setMinutes(Math.round(rawM / 10) * 10);
+    }
+    const rawB = params.get("b");
+    if (rawB === "annual" || rawB === "monthly") {
+      setBilling(rawB);
+    }
+  }, []);
+
   const calc = useMemo(
     () => calculateStackPricing(stack, { minutes, billing }),
     [stack, minutes, billing]
   );
+
+  const buildQuoteData = (): StackQuoteData => {
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://creator-ai-calc-lv1o.vercel.app";
+    return {
+      title: stack.title,
+      minutes,
+      billing,
+      shareUrl: buildStackShareUrl(origin, {
+        minutes,
+        billing,
+        path: `/stacks/${stack.slug}`,
+        hash: "stack-calculator",
+      }),
+      totalMonthly: calc.totalMonthly,
+      totalAnnual: calc.totalAnnual,
+      annualSavings: calc.annualSavingsVsMonthly,
+      rows: calc.items.map(({ tool, result, monthlyBillingCost }) => ({
+        toolName: tool.name,
+        planName: `${result.recommendedTier.name}${result.packsNeeded > 1 ? ` ×${result.packsNeeded}` : ""}`,
+        minutes,
+        billing,
+        monthlyCost: result.monthlyCost,
+        annualCost: Number((result.monthlyCost * 12).toFixed(2)),
+        monthlyBillingCost,
+        annualSavings: Number(
+          Math.max(0, (monthlyBillingCost - result.monthlyCost) * 12).toFixed(2)
+        ),
+      })),
+    };
+  };
 
   return (
     <section
@@ -141,6 +195,16 @@ export default function StackDetailClient({ stack }: StackDetailClientProps) {
               {formatUSD(calc.standaloneAnnualBillingTotal)}/yr).
             </p>
           )}
+        </div>
+
+        <div className="shrink-0">
+          <QuoteExportActions
+            contextId={`stack-${stack.slug}`}
+            csvFilename={`creatorcostai-${stack.slug}-${minutes}m.csv`}
+            getMarkdown={() => formatStackQuoteMarkdown(buildQuoteData())}
+            getText={() => formatStackQuoteText(buildQuoteData())}
+            getCsv={() => formatStackCsv(buildQuoteData())}
+          />
         </div>
       </div>
 

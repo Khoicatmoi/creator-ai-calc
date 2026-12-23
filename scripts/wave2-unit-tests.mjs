@@ -132,3 +132,148 @@ test("Budget-capped stacks strictly stay under their stated monthly cap (annual 
 
 console.log(`\nWave 2 Unit Summary: ${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
+
+console.log("\n[Wave 2 Unit Tests] Quote, Share URL & CSV Export Utils");
+
+async function runExportTests() {
+  const exportPath = path.join(ROOT, "src", "lib", "export-utils.ts");
+  let mod;
+  try {
+    mod = await import("../src/lib/export-utils.ts");
+  } catch (err) {
+    failed += 1;
+    console.error(`  FAIL  src/lib/export-utils.ts importable — ${err instanceof Error ? err.message : String(err)}`);
+    return;
+  }
+
+  test("src/lib/export-utils.ts exists", () => {
+    assert.equal(existsSync(exportPath), true);
+  });
+
+  test("buildStackShareUrl encodes slugs, minutes, billing, and hash", () => {
+    const url = mod.buildStackShareUrl("https://creator-ai-calc-lv1o.vercel.app", {
+      slugs: ["elevenlabs", "invideo-ai"],
+      minutes: 120,
+      billing: "monthly",
+      path: "/",
+      hash: "homepage-stack",
+    });
+    assert.equal(
+      url,
+      "https://creator-ai-calc-lv1o.vercel.app/?stack=elevenlabs%2Cinvideo-ai&m=120&b=monthly#homepage-stack"
+    );
+  });
+
+  test("buildToolPlanShareUrl encodes planMinutes and hash", () => {
+    const url = mod.buildToolPlanShareUrl("https://creator-ai-calc-lv1o.vercel.app", {
+      slug: "elevenlabs",
+      minutes: 180,
+    });
+    assert.equal(
+      url,
+      "https://creator-ai-calc-lv1o.vercel.app/tools/elevenlabs?planMinutes=180#plan-finder"
+    );
+  });
+
+  test("formatStackQuoteMarkdown & Text include tool names, totals, savings, and shareUrl", () => {
+    const sample = {
+      title: "Faceless YouTube Stack",
+      minutes: 60,
+      billing: "annual",
+      shareUrl: "https://creator-ai-calc-lv1o.vercel.app/stacks/faceless-youtube-under-50?m=60",
+      totalMonthly: 44.83,
+      totalAnnual: 537.96,
+      annualSavings: 182.04,
+      rows: [
+        {
+          toolName: "ElevenLabs",
+          planName: "Creator",
+          minutes: 60,
+          billing: "annual",
+          monthlyCost: 18.33,
+          annualCost: 219.96,
+          monthlyBillingCost: 22,
+          annualSavings: 44.04,
+        },
+        {
+          toolName: "InVideo AI",
+          planName: "Pro",
+          minutes: 60,
+          billing: "annual",
+          monthlyCost: 12,
+          annualCost: 144,
+          monthlyBillingCost: 30,
+          annualSavings: 216,
+        },
+      ],
+    };
+    const md = mod.formatStackQuoteMarkdown(sample);
+    assert.ok(md.includes("ElevenLabs") && md.includes("InVideo AI"));
+    assert.ok(md.includes("$44.83") && md.includes("$537.96") && md.includes("$182.04"));
+    assert.ok(md.includes(sample.shareUrl));
+
+    const txt = mod.formatStackQuoteText(sample);
+    assert.ok(txt.includes("ElevenLabs") && txt.includes("$44.83/mo") && txt.includes(sample.shareUrl));
+  });
+
+  test("formatStackCsv quotes commas/quotes and neutralizes formula injection", () => {
+    const csv = mod.formatStackCsv({
+      title: "=HYPERLINK(\"http://evil\")",
+      minutes: 60,
+      billing: "annual",
+      shareUrl: "https://example.com/?a=1,2",
+      totalMonthly: 10,
+      totalAnnual: 120,
+      annualSavings: 24,
+      rows: [
+        {
+          toolName: "+SUM(A1:A2)",
+          planName: "Pro, \"Plus\"",
+          minutes: 60,
+          billing: "annual",
+          monthlyCost: 10,
+          annualCost: 120,
+          monthlyBillingCost: 12,
+          annualSavings: 24,
+        },
+        {
+          toolName: "@cmd|calc",
+          planName: "-negative",
+          minutes: 60,
+          billing: "annual",
+          monthlyCost: 0,
+          annualCost: 0,
+          monthlyBillingCost: 0,
+          annualSavings: 0,
+        },
+      ],
+    });
+    assert.ok(csv.includes("'+SUM(A1:A2)"), "leading + must be neutralized");
+    assert.ok(csv.includes("'@cmd|calc"), "leading @ must be neutralized");
+    assert.ok(csv.includes("'-negative"), "leading - must be neutralized");
+    assert.ok(csv.includes("\"'=HYPERLINK(\\\"http://evil\\\")\"") || csv.includes("'=HYPERLINK"), "leading = must be neutralized");
+    assert.ok(csv.includes("\"Pro, \"\"Plus\"\"\""), "commas and double quotes must be RFC-4180 escaped");
+    assert.ok(csv.includes("\"https://example.com/?a=1,2\""), "URL with comma must be quoted");
+  });
+
+  test("formatToolPlanCsv outputs header, tier row, and neutralized cells", () => {
+    const csv = mod.formatToolPlanCsv({
+      toolName: "ElevenLabs",
+      planName: "=Pro",
+      minutes: 60,
+      monthlyCost: 18.33,
+      monthlyBillingCost: 22,
+      annualSavings: 44.04,
+      shareUrl: "https://creator-ai-calc-lv1o.vercel.app/tools/elevenlabs?planMinutes=60#plan-finder",
+    });
+    const lines = csv.split("\n");
+    assert.equal(lines.length, 2, `expected header + 1 row, got ${lines.length}`);
+    assert.ok(lines[0].includes("Tool,Plan,Monthly Minutes"));
+    assert.ok(lines[1].includes("'=Pro"));
+    assert.ok(lines[1].includes("18.33"));
+  });
+}
+
+await runExportTests();
+console.log(`\nWave 2 Unit Summary (incl. export): ${passed} passed, ${failed} failed`);
+if (failed > 0) process.exit(1);

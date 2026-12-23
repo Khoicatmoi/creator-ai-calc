@@ -1,9 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, Check, Layers3 } from "lucide-react";
 import { calculateToolCost, formatUSD, getAllTools } from "@/lib/calculator";
 import { getTrackedGoPath } from "@/lib/affiliates";
+import {
+  buildStackShareUrl,
+  formatStackCsv,
+  formatStackQuoteMarkdown,
+  formatStackQuoteText,
+  type StackQuoteData,
+} from "@/lib/export-utils";
+import QuoteExportActions from "@/components/QuoteExportActions";
 
 const MAX_TOOLS = 4;
 const MIN_TOOLS = 2;
@@ -12,6 +20,30 @@ export default function HomepageStackCalculator() {
   const allTools = useMemo(() => getAllTools(), []);
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(["elevenlabs", "descript"]);
   const [minutes, setMinutes] = useState<number>(60);
+
+  // Restore saved stack configuration only after mount to avoid hydration mismatches
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rawStack = params.get("stack");
+    if (rawStack) {
+      const validSet = new Set(allTools.map((t) => t.slug));
+      const parsed = Array.from(
+        new Set(
+          rawStack
+            .split(",")
+            .map((s) => s.trim())
+            .filter((s) => validSet.has(s))
+        )
+      ).slice(0, MAX_TOOLS);
+      if (parsed.length >= MIN_TOOLS) {
+        setSelectedSlugs(parsed);
+      }
+    }
+    const rawMinutes = Number(params.get("m"));
+    if (Number.isFinite(rawMinutes) && rawMinutes >= 10 && rawMinutes <= 500) {
+      setMinutes(Math.round(rawMinutes / 10) * 10);
+    }
+  }, [allTools]);
 
   const toggleTool = (slug: string) => {
     setSelectedSlugs((prev) => {
@@ -66,8 +98,41 @@ export default function HomepageStackCalculator() {
     };
   }, [breakdown]);
 
+  const buildQuoteData = (): StackQuoteData => {
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://creator-ai-calc-lv1o.vercel.app";
+    return {
+      title: `Custom ${selectedSlugs.length}-Tool Creator Stack`,
+      minutes,
+      billing: "annual",
+      shareUrl: buildStackShareUrl(origin, {
+        slugs: selectedSlugs,
+        minutes,
+        billing: "annual",
+        path: "/",
+        hash: "homepage-stack",
+      }),
+      totalMonthly: totals.annualMonthly,
+      totalAnnual: totals.annualTotal,
+      annualSavings: totals.savings,
+      rows: breakdown.map((b) => ({
+        toolName: b.tool.name,
+        planName: b.tierName,
+        minutes,
+        billing: "annual",
+        monthlyCost: b.annualMonthly,
+        annualCost: b.annualTotal,
+        monthlyBillingCost: b.standaloneMonthly,
+        annualSavings: Number(Math.max(0, b.standaloneAnnualTotal - b.annualTotal).toFixed(2)),
+      })),
+    };
+  };
+
   return (
     <section
+      id="homepage-stack"
       data-homepage-stack-calc="true"
       aria-label="Interactive Custom Creator Stack ROI Calculator"
       className="space-y-5"
@@ -215,6 +280,16 @@ export default function HomepageStackCalculator() {
                 </a>
               </div>
             ))}
+          </div>
+
+          <div className="pt-3 border-t border-slate-800/80">
+            <QuoteExportActions
+              contextId="homepage-stack"
+              csvFilename={`creatorcostai-stack-${minutes}m.csv`}
+              getMarkdown={() => formatStackQuoteMarkdown(buildQuoteData())}
+              getText={() => formatStackQuoteText(buildQuoteData())}
+              getCsv={() => formatStackCsv(buildQuoteData())}
+            />
           </div>
         </div>
       </div>

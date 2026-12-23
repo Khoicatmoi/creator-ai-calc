@@ -1,9 +1,17 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
 import { calculateToolCost, formatUSD } from "@/lib/calculator";
 import { getTrackedGoPath } from "@/lib/affiliates";
+import {
+  buildToolPlanShareUrl,
+  formatToolPlanCsv,
+  formatToolPlanQuoteMarkdown,
+  formatToolPlanQuoteText,
+  type ToolPlanQuoteData,
+} from "@/lib/export-utils";
+import QuoteExportActions from "@/components/QuoteExportActions";
 import type { Tool } from "@/lib/types";
 
 interface ToolPlanCalculatorProps {
@@ -19,6 +27,15 @@ function toTierSlug(name: string): string {
 
 export default function ToolPlanCalculator({ tool }: ToolPlanCalculatorProps) {
   const [minutes, setMinutes] = useState<number>(60);
+
+  // Restore saved minutes only after mount to prevent hydration mismatches
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const raw = Number(params.get("planMinutes"));
+    if (Number.isFinite(raw) && raw >= 5 && raw <= 600) {
+      setMinutes(Math.round(raw / 5) * 5);
+    }
+  }, []);
 
   const annualResult = useMemo(
     () =>
@@ -48,8 +65,25 @@ export default function ToolPlanCalculator({ tool }: ToolPlanCalculatorProps) {
     Math.max(0, monthlyResult.monthlyCost - annualResult.monthlyCost).toFixed(2)
   );
 
+  const buildQuoteData = (): ToolPlanQuoteData => {
+    const origin =
+      typeof window !== "undefined"
+        ? window.location.origin
+        : "https://creator-ai-calc-lv1o.vercel.app";
+    return {
+      toolName: tool.name,
+      planName: `${annualResult.recommendedTier.name}${annualResult.packsNeeded > 1 ? ` ×${annualResult.packsNeeded}` : ""}`,
+      minutes,
+      monthlyCost: annualResult.monthlyCost,
+      monthlyBillingCost: monthlyResult.monthlyCost,
+      annualSavings,
+      shareUrl: buildToolPlanShareUrl(origin, { slug: tool.slug, minutes }),
+    };
+  };
+
   return (
     <section
+      id="plan-finder"
       data-tool-plan-calculator={tool.slug}
       aria-label={`${tool.name} plan tier estimator`}
       className="rounded-2xl border border-emerald-500/35 bg-gradient-to-br from-slate-900/95 via-slate-900/90 to-emerald-950/25 p-5 sm:p-6"
@@ -143,6 +177,16 @@ export default function ToolPlanCalculator({ tool }: ToolPlanCalculatorProps) {
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             <span className="sr-only"> (opens in new tab)</span>
           </a>
+
+          <div className="pt-2 border-t border-slate-800/80">
+            <QuoteExportActions
+              contextId="tool-plan"
+              csvFilename={`creatorcostai-${tool.slug}-${minutes}m.csv`}
+              getMarkdown={() => formatToolPlanQuoteMarkdown(buildQuoteData())}
+              getText={() => formatToolPlanQuoteText(buildQuoteData())}
+              getCsv={() => formatToolPlanCsv(buildQuoteData())}
+            />
+          </div>
         </div>
       </div>
     </section>
