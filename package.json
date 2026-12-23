@@ -10,6 +10,7 @@
     "update-pricing": "node scripts/auto-update-pricing.mjs",
     "test-telegram": "node scripts/test-telegram.mjs",
     "test:unit": "node --experimental-strip-types scripts/wave2-unit-tests.mjs",
+    "generate-launch-assets": "node scripts/generate-launch-assets.mjs",
     "qa": "node scripts/qa-suite.mjs"
   },
   "dependencies": {

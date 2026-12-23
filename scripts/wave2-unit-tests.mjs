@@ -130,9 +130,6 @@ test("Budget-capped stacks strictly stay under their stated monthly cap (annual 
   }
 });
 
-console.log(`\nWave 2 Unit Summary: ${passed} passed, ${failed} failed`);
-if (failed > 0) process.exit(1);
-
 console.log("\n[Wave 2 Unit Tests] Quote, Share URL & CSV Export Utils");
 
 async function runExportTests() {
@@ -275,5 +272,19 @@ async function runExportTests() {
 }
 
 await runExportTests();
-console.log(`\nWave 2 Unit Summary (incl. export): ${passed} passed, ${failed} failed`);
+
+console.log("\n[Wave 2 Unit Tests] Launch Assets Kit");
+test("marketing/LAUNCH_ASSETS.md contains 6 posts, 5 scripts, and live URLs", () => {
+  const assetsPath = path.join(ROOT, "marketing", "LAUNCH_ASSETS.md");
+  assert.equal(existsSync(assetsPath), true, "marketing/LAUNCH_ASSETS.md is missing");
+  const content = readFileSync(assetsPath, "utf8");
+  const postMatches = content.match(/^### Post [1-6] /gm) || [];
+  const scriptMatches = content.match(/^### Script [1-5] /gm) || [];
+  const urlMatches = content.match(/https:\/\/creator-ai-calc-lv1o\.vercel\.app\S*/g) || [];
+  assert.equal(postMatches.length, 6, `expected 6 Reddit/X posts, got ${postMatches.length}`);
+  assert.equal(scriptMatches.length, 5, `expected 5 short-form scripts, got ${scriptMatches.length}`);
+  assert.ok(urlMatches.length >= 10, `expected >=10 shareable URLs, got ${urlMatches.length}`);
+});
+
+console.log(`\nWave 2 Unit Summary: ${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
