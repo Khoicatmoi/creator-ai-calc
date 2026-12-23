@@ -78,7 +78,7 @@ test("src/data/stacks.json exists and contains all 6 required slugs", () => {
   assert.equal(existsSync(STACKS_PATH), true, "src/data/stacks.json is missing");
   const data = JSON.parse(readFileSync(STACKS_PATH, "utf8"));
   assert.equal(Array.isArray(data.stacks), true, "stacks must be an array");
-  assert.equal(data.stacks.length, 6, `expected 6 stacks, got ${data.stacks.length}`);
+  assert.ok(data.stacks.length >= 6, `expected >=6 stacks, got ${data.stacks.length}`);
   const slugs = data.stacks.map((s) => s.slug);
   for (const required of REQUIRED_SLUGS) {
     assert.ok(slugs.includes(required), `missing required stack slug: ${required}`);

@@ -8,7 +8,7 @@ import { getSiteUrl } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Best AI Creator Stacks by Budget & Use Case (2026)",
   description:
-    "Explore 6 real-world AI creator stacks under $30/mo and $50/mo for faceless YouTube, podcasts, TikTok clipping, online courses, and agencies — computed from live tool pricing.",
+    "Explore 10 real-world AI creator and B2B stacks for faceless YouTube, podcasts, TikTok clipping, SaaS demos, corporate training, dubbing, and agencies — computed from live tool pricing.",
   alternates: { canonical: "/stacks" },
   openGraph: {
     title: "Use-Case & Budget AI Creator Stacks | CreatorCostAI",
@@ -62,7 +62,7 @@ export default function StacksIndexPage() {
       <div className="max-w-3xl space-y-3">
         <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300">
           <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-          6 Curated Workflow Stacks • Verified {meta.lastUpdated}
+          {stacks.length} Curated Workflow Stacks • Verified {meta.lastUpdated}
         </div>
         <h1 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
           AI Creator Stacks by Budget &amp; Workflow

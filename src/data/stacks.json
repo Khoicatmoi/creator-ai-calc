@@ -177,6 +177,122 @@
           "a": "Yes for testing workflows, but free tiers strip commercial licensing or add watermarks. Switch to this paid stack as soon as you publish monetized content."
         }
       ]
+    },
+    {
+      "slug": "b2b-saas-demo-stack",
+      "title": "B2B SaaS Product Demo & Onboarding AI Stack",
+      "shortTitle": "B2B SaaS Demos",
+      "tagline": "Ship updated feature walkthroughs, release-note videos, and customer onboarding guides in hours instead of booking studio reshoots.",
+      "audience": "SaaS product marketers, founders, and developer relations teams shipping weekly release videos.",
+      "defaultMinutes": 60,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": false,
+      "budgetCapMonthly": null,
+      "toolSlugs": ["synthesia", "descript", "elevenlabs"],
+      "workflowSteps": [
+        "Build crisp UI walkthroughs and release explainers in Synthesia so text edits replace video reshoots.",
+        "Record live screen captures and polish pacing or filler words directly in Descript.",
+        "Generate consistent voiceover tracks for short changelog clips and help-center embeds in ElevenLabs.",
+        "Export the stack CSV to justify software spend against traditional studio production budgets."
+      ],
+      "faqs": [
+        {
+          "q": "Why combine Synthesia with Descript for SaaS demos?",
+          "a": "Synthesia handles presenter-led intros and repeatable product lessons cleanly, while Descript excels at editing real screen recordings and customer calls by editing text."
+        },
+        {
+          "q": "Does this stack stay compliant with commercial B2B publishing?",
+          "a": "Yes — every tool in this blueprint is locked to commercial-licensed paid tiers with zero watermarked free-tier fallbacks."
+        }
+      ]
+    },
+    {
+      "slug": "corporate-training-elearning-stack",
+      "title": "Corporate Training & eLearning AI Video Stack",
+      "shortTitle": "Corporate eLearning",
+      "tagline": "Produce structured compliance courses, SOP libraries, and studio slide narration at scale for internal teams and L&D departments.",
+      "audience": "L&D managers, instructional designers, and HR teams producing 2+ hours of training video monthly.",
+      "defaultMinutes": 120,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": false,
+      "budgetCapMonthly": null,
+      "toolSlugs": ["synthesia", "murf-ai", "descript"],
+      "workflowSteps": [
+        "Create presenter-led training modules and policy briefings in Synthesia.",
+        "Narrate companion slide decks and audio-only quizzes with Murf AI studio voices.",
+        "Combine recorded SME interviews, transcripts, and searchable captions in Descript.",
+        "Update compliance lines by editing scripts rather than scheduling talent reshoots."
+      ],
+      "faqs": [
+        {
+          "q": "How does pricing scale at 120 minutes/month of training video?",
+          "a": "The calculator resolves the lowest-cost commercial tier mix (including multi-seat packs where cheaper than enterprise upgrades) using verified annual pricing."
+        },
+        {
+          "q": "Why Murf AI instead of ElevenLabs for corporate slide decks?",
+          "a": "Murf AI Creator bundles generous studio voiceover allowances with built-in slide timing controls that instructional designers appreciate for long course modules."
+        }
+      ]
+    },
+    {
+      "slug": "multilingual-dubbing-stack",
+      "title": "Multilingual AI Dubbing & Localization Stack",
+      "shortTitle": "Multilingual Dubbing",
+      "tagline": "Clone speaker voices, localize high-performing videos across global markets, and keep captions clean across every language.",
+      "audience": "Global media brands, creators expanding past English RPM limits, and localization teams.",
+      "defaultMinutes": 120,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": true,
+      "budgetCapMonthly": null,
+      "toolSlugs": ["elevenlabs", "heygen", "descript"],
+      "workflowSteps": [
+        "Clone authorized host voices with commercial rights inside ElevenLabs for localized audio tracks.",
+        "Render lip-synced talking-head translations for top-performing ad or explainer videos in HeyGen.",
+        "Verify transcripts, timing, and localized subtitles cleanly in Descript before distribution.",
+        "Plug target regional RPM into our ROI Calculator to verify payback before scaling volume."
+      ],
+      "faqs": [
+        {
+          "q": "Is voice cloning automatically required on voice tools in this stack?",
+          "a": "Yes. Voice cloning is enforced on voice-category tools while keeping video/editing tools free of false fallback warnings."
+        },
+        {
+          "q": "Why does HeyGen account for the largest share at 120 mins/month?",
+          "a": "Avatar and lip-sync rendering costs much more per finished minute than voice synthesis. Localize only your proven top-20% videos first to maximize ROI."
+        }
+      ]
+    },
+    {
+      "slug": "agency-client-video-stack",
+      "title": "Full-Service Agency Client Video Production Stack",
+      "shortTitle": "Agency Client Video",
+      "tagline": "Handle client interviews, spokesperson ads, voice cloning, and daily social clip packages inside one predictable monthly software budget.",
+      "audience": "Video marketing agencies, podcast agencies, and retainer freelancers serving multiple B2B clients.",
+      "defaultMinutes": 240,
+      "defaultBilling": "annual",
+      "requireCommercial": true,
+      "requireVoiceCloning": true,
+      "budgetCapMonthly": null,
+      "toolSlugs": ["heygen", "riverside", "opusclip", "elevenlabs"],
+      "workflowSteps": [
+        "Record remote 4K founder interviews and client podcasts reliably in Riverside.",
+        "Batch-generate vertical short clips for client social calendars with OpusClip.",
+        "Deliver cloned-voice narration and spokesperson ad variations using ElevenLabs and HeyGen.",
+        "Use the ROI Calculator in Freelancer / Agency mode to confirm retainer break-even before pricing proposals."
+      ],
+      "faqs": [
+        {
+          "q": "How many client retainers does it take to break even on this stack?",
+          "a": "Even at higher 240 mins/month volume, 1–2 mid-tier agency retainers cover the entire monthly AI software stack. Check exact numbers in the ROI Calculator."
+        },
+        {
+          "q": "Are multi-pack seat prices flagged when volume exceeds single tiers?",
+          "a": "Yes — the calculator appends the exact ×N multiplier and flags Enterprise tiers whenever more than 3 seats are needed."
+        }
+      ]
     }
   ]
 }

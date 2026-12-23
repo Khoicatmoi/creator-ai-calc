@@ -86,17 +86,65 @@ export default function CompareClient({
   const runnerUp = winner.tool.slug === resA.tool.slug ? resB : resA;
   const monthlyDiff = Number(Math.abs(runnerUp.monthlyCost - winner.monthlyCost).toFixed(2));
 
+  const lowestPaidOf = (t: typeof toolA) => t.tiers.find((tier) => tier.monthlyPrice > 0) ?? t.tiers[0];
+  const freeTierOf = (t: typeof toolA) => t.tiers.find((tier) => tier.monthlyPrice === 0);
+  const maxMinsOf = (t: typeof toolA) => Math.max(...t.tiers.map((tier) => tier.includedMinutes));
+  const firstTierWith = (t: typeof toolA, pred: (tier: (typeof toolA.tiers)[number]) => boolean) => {
+    const found = t.tiers.find(pred);
+    return found ? `Yes (${found.name})` : "No";
+  };
+
+  const paidA = lowestPaidOf(toolA);
+  const paidB = lowestPaidOf(toolB);
+  const freeA = freeTierOf(toolA);
+  const freeB = freeTierOf(toolB);
+
   const featureRows: Array<{ label: string; a: string | boolean; b: string | boolean }> = [
     { label: "Category", a: toolA.categoryLabel, b: toolB.categoryLabel },
+    {
+      label: "Starting Paid Plan (Annual / Monthly)",
+      a: `${paidA.name}: ${formatUSD(paidA.annualMonthlyPrice)}/mo (${formatUSD(paidA.monthlyPrice)} monthly)`,
+      b: `${paidB.name}: ${formatUSD(paidB.annualMonthlyPrice)}/mo (${formatUSD(paidB.monthlyPrice)} monthly)`,
+    },
+    {
+      label: "Free Tier & Included Allowance",
+      a: freeA ? `Yes (${freeA.includedMinutes.toLocaleString()} mins)` : "None",
+      b: freeB ? `Yes (${freeB.includedMinutes.toLocaleString()} mins)` : "None",
+    },
     {
       label: `Price at ${state.monthlyMinutes} mins/mo (${state.billing})`,
       a: `${resA.monthlyCost === 0 ? "Free" : `${formatUSD(resA.monthlyCost)}/mo`} (${resA.recommendedTier.name}${resA.packsNeeded > 1 ? ` ×${resA.packsNeeded}` : ""})${resA.meetsAllRequirements ? "" : " *"}`,
       b: `${resB.monthlyCost === 0 ? "Free" : `${formatUSD(resB.monthlyCost)}/mo`} (${resB.recommendedTier.name}${resB.packsNeeded > 1 ? ` ×${resB.packsNeeded}` : ""})${resB.meetsAllRequirements ? "" : " *"}`,
     },
     {
+      label: `Included Allowance at ${state.monthlyMinutes} mins/mo`,
+      a: `${resA.totalIncludedMinutes.toLocaleString()} mins/mo`,
+      b: `${resB.totalIncludedMinutes.toLocaleString()} mins/mo`,
+    },
+    {
       label: `Effective $/min (${state.billing})`,
       a: resA.monthlyCost === 0 ? "Free" : formatUSD(resA.effectiveCostPerMinute, 3),
       b: resB.monthlyCost === 0 ? "Free" : formatUSD(resB.effectiveCostPerMinute, 3),
+    },
+    {
+      label: "Max Single-Tier Allowance",
+      a: `${maxMinsOf(toolA).toLocaleString()} mins/mo`,
+      b: `${maxMinsOf(toolB).toLocaleString()} mins/mo`,
+    },
+    {
+      label: "Commercial License",
+      a: firstTierWith(toolA, (t) => t.commercial),
+      b: firstTierWith(toolB, (t) => t.commercial),
+    },
+    {
+      label: "Voice Cloning",
+      a: firstTierWith(toolA, (t) => t.voiceCloning),
+      b: firstTierWith(toolB, (t) => t.voiceCloning),
+    },
+    {
+      label: "4K Video Export",
+      a: firstTierWith(toolA, (t) => t.supports4K),
+      b: firstTierWith(toolB, (t) => t.supports4K),
     },
     {
       label: "Meets Selected Filters",
@@ -107,16 +155,6 @@ export default function CompareClient({
       label: "AI Avatars",
       a: toolA.tiers.some((t) => t.avatars),
       b: toolB.tiers.some((t) => t.avatars),
-    },
-    {
-      label: "Voice Cloning",
-      a: toolA.tiers.some((t) => t.voiceCloning),
-      b: toolB.tiers.some((t) => t.voiceCloning),
-    },
-    {
-      label: "4K Video Export",
-      a: toolA.tiers.some((t) => t.supports4K),
-      b: toolB.tiers.some((t) => t.supports4K),
     },
     {
       label: "Auto Shorts Clipping",

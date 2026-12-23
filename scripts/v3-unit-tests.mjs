@@ -88,5 +88,166 @@ test("getToolLinkConfig returns /api/go/ redirect for standard tools even with l
   }
 });
 
+console.log("\n[Release v3 Unit Tests] Milestone 2 — ROI Calculator & 10 Stacks");
+
+async function runRoiAndStackTests() {
+  const STACKS_PATH = path.join(ROOT, "src", "data", "stacks.json");
+  const V3_STACK_SLUGS = [
+    "b2b-saas-demo-stack",
+    "corporate-training-elearning-stack",
+    "multilingual-dubbing-stack",
+    "agency-client-video-stack",
+  ];
+
+  test("stacks.json has 10 stacks including all 4 B2B/Agency stacks", () => {
+    const data = JSON.parse(readFileSync(STACKS_PATH, "utf8"));
+    assert.equal(data.stacks.length, 10, `expected 10 stacks, got ${data.stacks.length}`);
+    const slugs = data.stacks.map((s) => s.slug);
+    for (const s of V3_STACK_SLUGS) {
+      assert.ok(slugs.includes(s), `missing v3 stack slug: ${s}`);
+    }
+  });
+
+  let roiMod;
+  try {
+    roiMod = await import("../src/lib/roi.ts");
+  } catch (err) {
+    failed += 1;
+    console.error(`  FAIL  src/lib/roi.ts importable — ${err instanceof Error ? err.message : String(err)}`);
+    return;
+  }
+
+  test("RPM mode break-even math (normal, rpm=0, cost=0)", () => {
+    const normal = roiMod.calculateCreatorRoi({
+      mode: "rpm",
+      monthlyCost: 50,
+      monthlyBillingCost: 70,
+      rpmUsd: 5,
+      monthlyViews: 50000,
+      pricePerClientUsd: 0,
+      monthlyClients: 0,
+    });
+    assert.equal(normal.breakEvenViews, 10000);
+    assert.equal(normal.estimatedMonthlyRevenue, 250);
+    assert.equal(normal.netMonthlyProfit, 200);
+    assert.equal(normal.profitMarginPercent, 80);
+    assert.equal(normal.annualBillingSavings, 240);
+
+    const zeroRpm = roiMod.calculateCreatorRoi({
+      mode: "rpm",
+      monthlyCost: 50,
+      monthlyBillingCost: 50,
+      rpmUsd: 0,
+      monthlyViews: 50000,
+      pricePerClientUsd: 0,
+      monthlyClients: 0,
+    });
+    assert.equal(zeroRpm.breakEvenViews, null);
+    assert.equal(Number.isFinite(zeroRpm.estimatedMonthlyRevenue), true);
+    assert.equal(Number.isFinite(zeroRpm.profitMarginPercent), true);
+
+    const zeroCost = roiMod.calculateCreatorRoi({
+      mode: "rpm",
+      monthlyCost: 0,
+      monthlyBillingCost: 0,
+      rpmUsd: 5,
+      monthlyViews: 10000,
+      pricePerClientUsd: 0,
+      monthlyClients: 0,
+    });
+    assert.equal(zeroCost.breakEvenViews, 0);
+    assert.equal(zeroCost.netMonthlyProfit, 50);
+    assert.equal(zeroCost.profitMarginPercent, 100);
+  });
+
+  test("Agency/Freelancer mode break-even math (normal, price=0, cost=0)", () => {
+    const normal = roiMod.calculateCreatorRoi({
+      mode: "agency",
+      monthlyCost: 122,
+      monthlyBillingCost: 152,
+      rpmUsd: 0,
+      monthlyViews: 0,
+      pricePerClientUsd: 500,
+      monthlyClients: 3,
+    });
+    assert.equal(normal.breakEvenClients, 1);
+    assert.equal(normal.estimatedMonthlyRevenue, 1500);
+    assert.equal(normal.netMonthlyProfit, 1378);
+    assert.equal(normal.annualBillingSavings, 360);
+
+    const zeroPrice = roiMod.calculateCreatorRoi({
+      mode: "agency",
+      monthlyCost: 122,
+      monthlyBillingCost: 122,
+      rpmUsd: 0,
+      monthlyViews: 0,
+      pricePerClientUsd: 0,
+      monthlyClients: 3,
+    });
+    assert.equal(zeroPrice.breakEvenClients, null);
+
+    const zeroCost = roiMod.calculateCreatorRoi({
+      mode: "agency",
+      monthlyCost: 0,
+      monthlyBillingCost: 0,
+      rpmUsd: 0,
+      monthlyViews: 0,
+      pricePerClientUsd: 500,
+      monthlyClients: 1,
+    });
+    assert.equal(zeroCost.breakEvenClients, 0);
+  });
+
+  test("ROI share URL, markdown, text, and CSV formatters handle quoting and formula injection", () => {
+    const shareUrl = roiMod.buildRoiShareUrl("https://creator-ai-calc-lv1o.vercel.app", {
+      mode: "rpm",
+      stackSlug: "faceless-youtube-under-50",
+      slugs: ["elevenlabs", "invideo-ai"],
+      minutes: 60,
+      billing: "annual",
+      rpmUsd: 6,
+      monthlyViews: 40000,
+      pricePerClientUsd: 500,
+      monthlyClients: 2,
+    });
+    assert.ok(shareUrl.includes("/roi-calculator?"));
+    assert.ok(shareUrl.includes("mode=rpm"));
+    assert.ok(shareUrl.includes("rpm=6"));
+
+    const md = roiMod.formatRoiQuoteMarkdown({
+      label: "=SUM(1,2) Stack",
+      mode: "rpm",
+      minutes: 60,
+      billing: "annual",
+      monthlyCost: 36.5,
+      annualCost: 438,
+      annualBillingSavings: 246,
+      estimatedMonthlyRevenue: 240,
+      netMonthlyProfit: 203.5,
+      breakEvenLabel: "6,084 views/mo",
+      shareUrl,
+    });
+    assert.ok(md.includes("$36.50") && md.includes("$203.50") && md.includes(shareUrl));
+
+    const csv = roiMod.formatRoiCsv({
+      label: "=SUM(1,2) Stack",
+      mode: "rpm",
+      minutes: 60,
+      billing: "annual",
+      monthlyCost: 36.5,
+      annualCost: 438,
+      annualBillingSavings: 246,
+      estimatedMonthlyRevenue: 240,
+      netMonthlyProfit: 203.5,
+      breakEvenLabel: "+6,084 views/mo",
+      shareUrl,
+    });
+    assert.ok(csv.includes("'=SUM(1,2) Stack"));
+    assert.ok(csv.includes("'+6,084 views/mo"));
+  });
+}
+
+await runRoiAndStackTests();
+
 console.log(`\nRelease v3 Unit Summary: ${passed} passed, ${failed} failed`);
 if (failed > 0) process.exit(1);
