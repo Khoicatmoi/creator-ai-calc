@@ -130,7 +130,7 @@ export default function AffiliateDisclosurePage() {
                   <tr key={tool.slug}>
                     <td className="px-6 py-2.5 font-medium text-white">{tool.name}</td>
                     <td className="px-4 py-2.5 text-slate-300">
-                      {tool.noCloak ? "Direct link (no-cloak)" : "Tracked redirect"}
+                      {tool.noCloak ? "Direct link (no-cloak once live)" : "Tracked redirect"}
                     </td>
                     <td className="px-6 py-2.5">
                       <a

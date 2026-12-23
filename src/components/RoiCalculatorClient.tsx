@@ -180,10 +180,10 @@ export default function RoiCalculatorClient({
     mode === "rpm"
       ? roi.breakEvenViews === null
         ? "Enter RPM > $0"
-        : `${roi.breakEvenViews.toLocaleString()} views/mo`
+        : `${roi.breakEvenViews.toLocaleString("en-US")} views/mo`
       : roi.breakEvenClients === null
         ? "Enter retainer > $0"
-        : `${roi.breakEvenClients.toLocaleString()} client${roi.breakEvenClients === 1 ? "" : "s"}/mo`;
+        : `${roi.breakEvenClients.toLocaleString("en-US")} client${roi.breakEvenClients === 1 ? "" : "s"}/mo`;
 
   const stackLabel = activeStack
     ? activeStack.shortTitle
@@ -253,7 +253,7 @@ export default function RoiCalculatorClient({
             id="roi-stack-select"
             value={selectedStackSlug}
             onChange={(e) => handleSelectStack(e.target.value)}
-            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"
+            className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             {stacks.map((s) => (
               <option key={s.slug} value={s.slug}>
@@ -392,8 +392,8 @@ export default function RoiCalculatorClient({
                   max={500}
                   step={0.5}
                   value={rpmUsd}
-                  onChange={(e) => setRpmUsd(Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none"
+                  onChange={(e) => setRpmUsd(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 />
               </div>
               <div className="space-y-1.5">
@@ -407,8 +407,8 @@ export default function RoiCalculatorClient({
                   max={50000000}
                   step={1000}
                   value={monthlyViews}
-                  onChange={(e) => setMonthlyViews(Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none"
+                  onChange={(e) => setMonthlyViews(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 />
               </div>
             </div>
@@ -425,8 +425,8 @@ export default function RoiCalculatorClient({
                   max={100000}
                   step={50}
                   value={pricePerClientUsd}
-                  onChange={(e) => setPricePerClientUsd(Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none"
+                  onChange={(e) => setPricePerClientUsd(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 />
               </div>
               <div className="space-y-1.5">
@@ -440,8 +440,8 @@ export default function RoiCalculatorClient({
                   max={500}
                   step={1}
                   value={monthlyClients}
-                  onChange={(e) => setMonthlyClients(Number(e.target.value))}
-                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none"
+                  onChange={(e) => setMonthlyClients(Math.max(0, Number(e.target.value) || 0))}
+                  className="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2 text-sm text-white tabular-nums focus:border-emerald-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                 />
               </div>
             </div>

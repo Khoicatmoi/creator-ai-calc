@@ -122,10 +122,15 @@ export default function MethodologyPage() {
       <section className="rounded-2xl border border-slate-800 bg-slate-900/65 p-6 space-y-2">
         <h2 className="text-lg font-bold text-white">FTC Affiliate Disclosure</h2>
         <p className="text-sm text-slate-300 leading-relaxed">
-          CreatorCostAI is reader-supported. Some outbound links use tracked affiliate redirects
-          (`/api/go/[tool]`), which may earn us a commission if you purchase a paid plan—at zero
-          additional cost to you. Always verify taxes, seat terms, and current promotions on the
-          vendor&apos;s official checkout page before subscribing.
+          CreatorCostAI is reader-supported. Some outbound links use tracked affiliate redirects (
+          <code className="text-slate-200">/api/go/[tool]</code>) or direct no-cloak partner URLs
+          (for programs whose terms disallow redirects), which may earn us a commission if you
+          purchase a paid plan—at zero additional cost to you. Read our full{" "}
+          <a href="/affiliate-disclosure" className="text-sky-400 hover:text-sky-300 underline">
+            Affiliate Disclosure
+          </a>
+          . Always verify taxes, seat terms, and current promotions on the vendor&apos;s official
+          checkout page before subscribing.
         </p>
       </section>
     </div>

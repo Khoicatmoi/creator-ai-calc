@@ -75,32 +75,32 @@ export default function RootLayout({
             >
               <Link
                 href="/#calculator"
-                className="inline-flex items-center min-h-[36px] px-1.5 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="inline-flex items-center min-h-[38px] px-1 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 Calc
                 <span className="hidden sm:inline">ulator</span>
               </Link>
               <Link
                 href="/stacks"
-                className="inline-flex items-center min-h-[36px] px-1.5 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="inline-flex items-center min-h-[38px] px-1 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 Stacks
               </Link>
               <Link
                 href="/roi-calculator"
-                className="inline-flex items-center min-h-[36px] px-1.5 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="inline-flex items-center min-h-[38px] px-1 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 ROI
               </Link>
               <Link
                 href="/tools"
-                className="inline-flex items-center min-h-[36px] px-1.5 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="inline-flex items-center min-h-[38px] px-1 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 Tools
               </Link>
               <Link
                 href="/compare"
-                className="inline-flex items-center min-h-[36px] px-1.5 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
+                className="inline-flex items-center min-h-[38px] px-1 sm:px-3 py-2 rounded-md text-slate-200 hover:text-white hover:bg-slate-800/70 transition whitespace-nowrap"
               >
                 Compare
               </Link>
@@ -166,11 +166,6 @@ export default function RootLayout({
                   <li>
                     <Link href="/about" className="hover:text-emerald-400 transition">
                       About CreatorCostAI
-                    </Link>
-                  </li>
-                  <li>
-                    <Link href="/admin/status" className="hover:text-emerald-400 transition">
-                      System Ops Status
                     </Link>
                   </li>
                 </ul>

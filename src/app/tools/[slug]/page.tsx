@@ -125,6 +125,8 @@ export default async function ToolDetailPage({ params }: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
+      <AffiliateDisclosureBanner compact />
+
       <div>
         <Link
           href="/tools"
@@ -176,8 +178,6 @@ export default async function ToolDetailPage({ params }: PageProps) {
           </div>
         </div>
       </div>
-
-      <AffiliateDisclosureBanner compact />
 
       {/* Quick interactive plan tier finder with tier-specific affiliate CTA */}
       <ToolPlanCalculator tool={tool} directHref={directAffiliateUrls[tool.slug]} />

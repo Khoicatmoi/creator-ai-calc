@@ -159,7 +159,7 @@ Weekly 60-minute episodes put you right at 240 mins/mo. Based on published vendo
 
 **Total:** **${money(pod.annualMonthlyTotal)}/mo** annual (saves **${money(pod.annualSavings)}/yr** vs **${money(pod.monthlyTotal)}/mo** month-to-month).
 
-Honest tip: if you only pull 3–5 clips per episode, you can rely on Riverside or Descript's built-in clipping and skip OpusClip. Interactive breakdown: ${SITE_URL}/stacks/${pod.stack.slug}
+Honest tip: if you only pull 3–5 clips per episode, you can rely on Riverside or Descript's built-in clipping and skip OpusClip. Interactive breakdown (site contains affiliate links at no extra cost to you): ${SITE_URL}/stacks/${pod.stack.slug}
 
 ---
 
@@ -172,7 +172,7 @@ Free tiers are great for testing, but most revoke commercial rights or add water
 
 **Total:** **${money(starter.annualMonthlyTotal)}/mo** annual (vs **${money(starter.monthlyTotal)}/mo** monthly — **${money(starter.annualSavings)}/yr** saved). Break-even at $5 RPM is ~**${starterBreakEven5.toLocaleString()} views/mo**.
 
-Full preset + CSV export: ${SITE_URL}/stacks/${starter.stack.slug}
+Full preset + CSV export (site contains affiliate links at no extra cost to you): ${SITE_URL}/stacks/${starter.stack.slug}
 
 ---
 
@@ -185,7 +185,7 @@ At **120 mins/month** with commercial rights:
 
 **Total:** **${money(clip.annualMonthlyTotal)}/mo** annual (saves **${money(clip.annualSavings)}/yr** vs **${money(clip.monthlyTotal)}/mo** monthly).
 
-Interactive stack calculator: ${SITE_URL}/stacks/${clip.stack.slug}
+Interactive stack calculator (site contains affiliate links at no extra cost to you): ${SITE_URL}/stacks/${clip.stack.slug}
 
 ---
 
@@ -196,7 +196,7 @@ Using official published plans (annual billing, commercial rights):
 
 - ${fmtItems(course.annualItems)} = **${money(course.annualMonthlyTotal)}/mo** (saves **${money(course.annualSavings)}/yr** vs **${money(course.monthlyTotal)}/mo** monthly).
 
-Synthesia fits slide-based modules cleanly, while Descript handles screen recordings and Murf AI handles voice-only slide decks. Preset link: ${SITE_URL}/stacks/${course.stack.slug}
+Synthesia fits slide-based modules cleanly, while Descript handles screen recordings and Murf AI handles voice-only slide decks. Note: stacks requiring >3 seats may qualify for custom Enterprise pricing. Preset link (site contains affiliate links at no extra cost to you): ${SITE_URL}/stacks/${course.stack.slug}
 
 ---
 
@@ -209,7 +209,7 @@ For teams shipping **60 mins/month** of product walkthroughs and release explain
 
 **Total:** **${money(saas.annualMonthlyTotal)}/mo** annual (**${money(saas.annualMonthlyTotal * 12)}/yr**), saving **${money(saas.annualSavings)}/yr** vs **${money(saas.monthlyTotal)}/mo** month-to-month.
 
-No affiliate bias — math is pulled straight from published pricing pages. Breakdown + CSV export for budget approval: ${SITE_URL}/stacks/${saas.stack.slug}
+Rankings are strictly math-based from published pricing pages (note: the linked calculator site contains affiliate links at no extra cost to you). Multi-seat stacks (>3 seats) may map to custom Enterprise plans. Breakdown + CSV export for budget approval: ${SITE_URL}/stacks/${saas.stack.slug}
 
 ---
 
@@ -222,7 +222,7 @@ When L&D volume hits **2 hours/month**, tier cliffs matter:
 
 **Total:** **${money(elearn.annualMonthlyTotal)}/mo** annual (vs **${money(elearn.monthlyTotal)}/mo** monthly — **${money(elearn.annualSavings)}/yr** saved).
 
-Adjust your exact training minutes and export a Markdown quote: ${SITE_URL}/stacks/${elearn.stack.slug}
+Adjust your exact training minutes and export a Markdown quote (multi-seat stacks >3 seats may use custom Enterprise billing; site contains affiliate links at no extra cost to you): ${SITE_URL}/stacks/${elearn.stack.slug}
 
 ---
 
@@ -233,7 +233,7 @@ Localization can unlock higher aggregate reach, but avatar lip-sync compute domi
 
 - ${dub.annualItems.map((i) => `**${i.tool.name} (${i.tierName}):** ${money(i.monthlyCost)}/mo`).join("\n- ")}
 
-**Total:** **${money(dub.annualMonthlyTotal)}/mo** annual (vs **${money(dub.monthlyTotal)}/mo** monthly — **${money(dub.annualSavings)}/yr** saved). Practical tip: localize only your top-20% proven videos first. Link: ${SITE_URL}/stacks/${dub.stack.slug}
+**Total:** **${money(dub.annualMonthlyTotal)}/mo** annual (vs **${money(dub.monthlyTotal)}/mo** monthly — **${money(dub.annualSavings)}/yr** saved). Practical tip: localize only your top-20% proven videos first, and check Enterprise plans when needing >3 seats. Link (site contains affiliate links at no extra cost to you): ${SITE_URL}/stacks/${dub.stack.slug}
 
 ---
 
@@ -244,7 +244,7 @@ At **240 mins/month** across client podcasts, social clips, voice cloning, and a
 
 - ${fullAgency.annualItems.map((i) => `**${i.tool.name} (${i.tierName}):** ${money(i.monthlyCost)}/mo`).join("\n- ")}
 
-**Total:** **${money(fullAgency.annualMonthlyTotal)}/mo** annual (**${money(fullAgency.monthlyTotal)}/mo** monthly, saving **${money(fullAgency.annualSavings)}/yr**). At a $750/mo client retainer, just **${fullAgencyBreakEven750} client${fullAgencyBreakEven750 === 1 ? "" : "s"}** covers the entire stack. Check your own retainer margin in the ROI calculator: ${SITE_URL}/roi-calculator?mode=agency&stack=${fullAgency.stack.slug}&m=240&b=annual&price=750&clients=2#roi-calculator
+**Total:** **${money(fullAgency.annualMonthlyTotal)}/mo** annual (**${money(fullAgency.monthlyTotal)}/mo** monthly, saving **${money(fullAgency.annualSavings)}/yr**). At a $750/mo client retainer, just **${fullAgencyBreakEven750} client${fullAgencyBreakEven750 === 1 ? "" : "s"}** covers the entire stack (check vendor Enterprise rates for >3 seats). Check your own retainer margin in the ROI calculator (site contains affiliate links at no extra cost to you): ${SITE_URL}/roi-calculator?mode=agency&stack=${fullAgency.stack.slug}&m=240&b=annual&price=750&clients=2#roi-calculator
 
 ---
 

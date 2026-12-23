@@ -244,6 +244,21 @@ async function runRoiAndStackTests() {
     });
     assert.ok(csv.includes("'=SUM(1,2) Stack"));
     assert.ok(csv.includes("'+6,084 views/mo"));
+
+    const negCsv = roiMod.formatRoiCsv({
+      label: "Loss Test",
+      mode: "rpm",
+      minutes: 60,
+      billing: "annual",
+      monthlyCost: 50,
+      annualCost: 600,
+      annualBillingSavings: 0,
+      estimatedMonthlyRevenue: 0,
+      netMonthlyProfit: -50,
+      breakEvenLabel: "10,000 views/mo",
+      shareUrl,
+    });
+    assert.ok(negCsv.includes(",-50.00,"), "negative numeric CSV cell must stay numeric (not '-50.00)");
   });
 }
 

@@ -1,6 +1,7 @@
 function escapeCsvCell(raw: string | number | boolean): string {
   let str = String(raw);
-  if (typeof raw !== "number" && /^\s*[=+\-@\t\r]/.test(str)) {
+  const isPureNumericString = /^-?\d+(?:\.\d+)?$/.test(str.trim());
+  if (typeof raw !== "number" && !isPureNumericString && /^\s*[=+\-@\t\r]/.test(str)) {
     str = `'${str}`;
   }
   if (/[",\r\n]/.test(str)) {

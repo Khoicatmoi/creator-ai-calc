@@ -15,6 +15,11 @@ export const metadata: Metadata = {
     description:
       "Pre-built multi-tool AI workflows ranked by exact monthly and annual cost with commercial licensing included.",
   },
+  twitter: {
+    title: "Use-Case & Budget AI Creator Stacks | CreatorCostAI",
+    description:
+      "10 curated AI creator and B2B stacks ranked by exact monthly cost with commercial licensing.",
+  },
 };
 
 export default function StacksIndexPage() {

@@ -33,7 +33,7 @@ Weekly 60-minute episodes put you right at 240 mins/mo. Based on published vendo
 
 **Total:** **$54.50/mo** annual (saves **$402.00/yr** vs **$88.00/mo** month-to-month).
 
-Honest tip: if you only pull 3–5 clips per episode, you can rely on Riverside or Descript's built-in clipping and skip OpusClip. Interactive breakdown: https://creator-ai-calc-lv1o.vercel.app/stacks/cheapest-ai-podcast-stack
+Honest tip: if you only pull 3–5 clips per episode, you can rely on Riverside or Descript's built-in clipping and skip OpusClip. Interactive breakdown (site contains affiliate links at no extra cost to you): https://creator-ai-calc-lv1o.vercel.app/stacks/cheapest-ai-podcast-stack
 
 ---
 
@@ -46,7 +46,7 @@ Free tiers are great for testing, but most revoke commercial rights or add water
 
 **Total:** **$27.50/mo** annual (vs **$39.00/mo** monthly — **$138.00/yr** saved). Break-even at $5 RPM is ~**5,500 views/mo**.
 
-Full preset + CSV export: https://creator-ai-calc-lv1o.vercel.app/stacks/zero-to-launch-under-30
+Full preset + CSV export (site contains affiliate links at no extra cost to you): https://creator-ai-calc-lv1o.vercel.app/stacks/zero-to-launch-under-30
 
 ---
 
@@ -61,7 +61,7 @@ At **120 mins/month** with commercial rights:
 
 **Total:** **$48.83/mo** annual (saves **$146.04/yr** vs **$61.00/mo** monthly).
 
-Interactive stack calculator: https://creator-ai-calc-lv1o.vercel.app/stacks/short-form-clipping-stack
+Interactive stack calculator (site contains affiliate links at no extra cost to you): https://creator-ai-calc-lv1o.vercel.app/stacks/short-form-clipping-stack
 
 ---
 
@@ -72,7 +72,7 @@ Using official published plans (annual billing, commercial rights):
 
 - Synthesia Starter ×4 ($56.00/mo) + Descript Hobbyist ($16.00/mo) + Murf AI Creator ($19.00/mo) = **$91.00/mo** (saves **$456.00/yr** vs **$129.00/mo** monthly).
 
-Synthesia fits slide-based modules cleanly, while Descript handles screen recordings and Murf AI handles voice-only slide decks. Preset link: https://creator-ai-calc-lv1o.vercel.app/stacks/solo-course-creator-stack
+Synthesia fits slide-based modules cleanly, while Descript handles screen recordings and Murf AI handles voice-only slide decks. Note: stacks requiring >3 seats may qualify for custom Enterprise pricing. Preset link (site contains affiliate links at no extra cost to you): https://creator-ai-calc-lv1o.vercel.app/stacks/solo-course-creator-stack
 
 ---
 
@@ -85,7 +85,7 @@ For teams shipping **60 mins/month** of product walkthroughs and release explain
 
 **Total:** **$82.00/mo** annual (**$984.00/yr**), saving **$360.00/yr** vs **$112.00/mo** month-to-month.
 
-No affiliate bias — math is pulled straight from published pricing pages. Breakdown + CSV export for budget approval: https://creator-ai-calc-lv1o.vercel.app/stacks/b2b-saas-demo-stack
+Rankings are strictly math-based from published pricing pages (note: the linked calculator site contains affiliate links at no extra cost to you). Multi-seat stacks (>3 seats) may map to custom Enterprise plans. Breakdown + CSV export for budget approval: https://creator-ai-calc-lv1o.vercel.app/stacks/b2b-saas-demo-stack
 
 ---
 
@@ -100,7 +100,7 @@ When L&D volume hits **2 hours/month**, tier cliffs matter:
 
 **Total:** **$147.00/mo** annual (vs **$205.00/mo** monthly — **$696.00/yr** saved).
 
-Adjust your exact training minutes and export a Markdown quote: https://creator-ai-calc-lv1o.vercel.app/stacks/corporate-training-elearning-stack
+Adjust your exact training minutes and export a Markdown quote (multi-seat stacks >3 seats may use custom Enterprise billing; site contains affiliate links at no extra cost to you): https://creator-ai-calc-lv1o.vercel.app/stacks/corporate-training-elearning-stack
 
 ---
 
@@ -113,7 +113,7 @@ Localization can unlock higher aggregate reach, but avatar lip-sync compute domi
 - **HeyGen (Creator ×8):** $192.00/mo
 - **Descript (Hobbyist):** $16.00/mo
 
-**Total:** **$226.33/mo** annual (vs **$278.00/mo** monthly — **$620.04/yr** saved). Practical tip: localize only your top-20% proven videos first. Link: https://creator-ai-calc-lv1o.vercel.app/stacks/multilingual-dubbing-stack
+**Total:** **$226.33/mo** annual (vs **$278.00/mo** monthly — **$620.04/yr** saved). Practical tip: localize only your top-20% proven videos first, and check Enterprise plans when needing >3 seats. Link (site contains affiliate links at no extra cost to you): https://creator-ai-calc-lv1o.vercel.app/stacks/multilingual-dubbing-stack
 
 ---
 
@@ -127,7 +127,7 @@ At **240 mins/month** across client podcasts, social clips, voice cloning, and a
 - **OpusClip (Pro):** $14.50/mo
 - **ElevenLabs (Creator ×2):** $36.66/mo
 
-**Total:** **$459.16/mo** annual (**$572.00/mo** monthly, saving **$1,354.08/yr**). At a $750/mo client retainer, just **1 client** covers the entire stack. Check your own retainer margin in the ROI calculator: https://creator-ai-calc-lv1o.vercel.app/roi-calculator?mode=agency&stack=agency-client-video-stack&m=240&b=annual&price=750&clients=2#roi-calculator
+**Total:** **$459.16/mo** annual (**$572.00/mo** monthly, saving **$1,354.08/yr**). At a $750/mo client retainer, just **1 client** covers the entire stack (check vendor Enterprise rates for >3 seats). Check your own retainer margin in the ROI calculator (site contains affiliate links at no extra cost to you): https://creator-ai-calc-lv1o.vercel.app/roi-calculator?mode=agency&stack=agency-client-video-stack&m=240&b=annual&price=750&clients=2#roi-calculator
 
 ---
 

@@ -540,6 +540,17 @@ async function runHttpChecks() {
     `status=${trackBadRes.status}`
   );
 
+  const trackNullRes = await fetch(`${BASE_URL}/api/track`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: "null",
+  });
+  check(
+    "POST /api/track (JSON null payload) -> 400",
+    trackNullRes.status === 400,
+    `status=${trackNullRes.status}`
+  );
+
   // Release v3: /admin/status analytics & noCloak badges
   const adminRes = await fetch(`${BASE_URL}/admin/status`);
   const adminHtml = await adminRes.text();

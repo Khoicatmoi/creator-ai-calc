@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { getTrackedGoPath } from "@/lib/affiliates";
+import { getTrackedGoPath, isValidHttpsHref } from "@/lib/affiliate-links";
 
 interface AffiliateLinkProps {
   slug: string;
@@ -22,8 +22,8 @@ export default function AffiliateLink({
   ariaLabel,
   children,
 }: AffiliateLinkProps) {
-  const isDirectNoCloak = Boolean(directHref && directHref.startsWith("https://"));
-  const href = isDirectNoCloak ? directHref! : getTrackedGoPath(slug, source);
+  const isDirectNoCloak = isValidHttpsHref(directHref);
+  const href = isDirectNoCloak ? directHref.trim() : getTrackedGoPath(slug, source);
   const rel = isDirectNoCloak
     ? "sponsored noopener noreferrer"
     : "nofollow sponsored noopener noreferrer";
