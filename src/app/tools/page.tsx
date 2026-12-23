@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { formatUSD, getAllTools, getDatasetMeta } from "@/lib/calculator";
-import { getToolLinkConfig } from "@/lib/affiliates";
+import { getClientDirectAffiliateMap } from "@/lib/affiliates";
 import AffiliateDisclosureBanner from "@/components/AffiliateDisclosureBanner";
+import AffiliateLink from "@/components/AffiliateLink";
 import { getSiteUrl } from "@/lib/site";
 import type { ToolCategory } from "@/lib/types";
 
@@ -38,6 +39,7 @@ export default function ToolsIndexPage() {
   const tools = getAllTools();
   const meta = getDatasetMeta();
   const siteUrl = getSiteUrl();
+  const directAffiliateUrls = getClientDirectAffiliateMap(tools);
 
   const breadcrumbLd = {
     "@context": "https://schema.org",
@@ -118,16 +120,14 @@ export default function ToolsIndexPage() {
                       >
                         Alternatives
                       </Link>
-                      <a
-                        {...(() => {
-                          const cfg = getToolLinkConfig(tool, "tools_directory");
-                          return { href: cfg.href, rel: cfg.rel, "data-affiliate-mode": cfg.mode };
-                        })()}
-                        target="_blank"
+                      <AffiliateLink
+                        slug={tool.slug}
+                        source="tools_directory"
+                        directHref={directAffiliateUrls[tool.slug]}
                         className="ml-auto inline-flex items-center gap-1 text-slate-200 hover:text-emerald-400"
                       >
                         Visit <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </a>
+                      </AffiliateLink>
                     </div>
                   </div>
                 );

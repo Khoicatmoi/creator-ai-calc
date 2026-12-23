@@ -71,7 +71,7 @@ export default function RootLayout({
 
             <nav
               aria-label="Primary"
-              className="flex items-center gap-0.5 sm:gap-1.5 text-[11px] sm:text-sm font-medium shrink-0"
+              className="flex items-center gap-0.5 sm:gap-1.5 text-[11px] sm:text-sm font-medium min-w-0 overflow-x-auto"
             >
               <Link
                 href="/#calculator"

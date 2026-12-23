@@ -1,5 +1,6 @@
 import { CheckCircle2, Lock, XCircle, Send, Activity } from "lucide-react";
 import { getAllComparisonPairs, getAllTools, getDatasetMeta } from "@/lib/calculator";
+import { getAllStacks } from "@/lib/stacks";
 import { hasLiveAffiliateUrl } from "@/lib/affiliates";
 import { getDailyStats } from "@/lib/stats";
 import { escapeTelegramHtml, sendTelegramMessage } from "@/lib/telegram";
@@ -46,8 +47,13 @@ export default async function AdminStatusPage({ searchParams }: StatusPageProps)
 
   const tools = getAllTools();
   const pairs = getAllComparisonPairs();
+  const stacks = getAllStacks();
   const meta = getDatasetMeta();
   const stats = await getDailyStats();
+  const sitemapCount = 10 + stacks.length + tools.length * 2 + pairs.length;
+  const toolNameMap = new Map(tools.map((t) => [t.slug, t.name]));
+  const topSources = Object.entries(stats.bySource).sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const topTools = Object.entries(stats.byTool).sort((a, b) => b[1] - a[1]).slice(0, 10);
 
   const checks = [
     {
@@ -107,10 +113,10 @@ export default async function AdminStatusPage({ searchParams }: StatusPageProps)
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
           <div className="text-xs text-slate-400">Sitemap Pages</div>
           <div className="text-3xl font-bold text-white tabular-nums mt-1">
-            {4 + tools.length * 2 + pairs.length}
+            {sitemapCount}
           </div>
           <div className="text-[11px] text-slate-400 mt-1">
-            {tools.length} tools • {pairs.length} comparisons
+            {tools.length} tools • {pairs.length} comparisons • {stacks.length} stacks
           </div>
         </div>
         <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
@@ -159,6 +165,79 @@ export default async function AdminStatusPage({ searchParams }: StatusPageProps)
         </div>
       </section>
 
+      {/* Conversion Analytics by Source & Tool */}
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/65 overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-800">
+            <h2 className="text-base font-bold text-white">Top Converting Sources (Today)</h2>
+            <p className="text-xs text-slate-400 mt-0.5">Clicks grouped by sanitized <code>src</code> parameter.</p>
+          </div>
+          {topSources.length === 0 ? (
+            <div className="px-6 py-8 text-xs text-slate-400">
+              No outbound clicks recorded for {stats.date} yet.
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+                  <tr>
+                    <th scope="col" className="px-6 py-2.5 font-medium">Source</th>
+                    <th scope="col" className="px-4 py-2.5 font-medium text-right">Clicks</th>
+                    <th scope="col" className="px-6 py-2.5 font-medium text-right">Share</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {topSources.map(([src, count]) => (
+                    <tr key={src}>
+                      <td className="px-6 py-2.5 font-mono text-xs text-slate-200">{src}</td>
+                      <td className="px-4 py-2.5 text-right font-semibold text-white tabular-nums">{count}</td>
+                      <td className="px-6 py-2.5 text-right text-emerald-400 tabular-nums">
+                        {stats.totalClicks > 0 ? `${Math.round((count / stats.totalClicks) * 100)}%` : "0%"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+
+        <div className="rounded-2xl border border-slate-800 bg-slate-900/65 overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-800">
+            <h2 className="text-base font-bold text-white">Top Clicked Tools (Today)</h2>
+            <p className="text-xs text-slate-400 mt-0.5">Clicks grouped by tool slug across all pages.</p>
+          </div>
+          {topTools.length === 0 ? (
+            <div className="px-6 py-8 text-xs text-slate-400">
+              No outbound clicks recorded for {stats.date} yet.
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs sm:text-sm">
+                <thead className="bg-slate-950/70 text-[11px] uppercase tracking-wider text-slate-400">
+                  <tr>
+                    <th scope="col" className="px-6 py-2.5 font-medium">Tool</th>
+                    <th scope="col" className="px-4 py-2.5 font-medium text-right">Clicks</th>
+                    <th scope="col" className="px-6 py-2.5 font-medium text-right">Share</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-800/80">
+                  {topTools.map(([slug, count]) => (
+                    <tr key={slug}>
+                      <td className="px-6 py-2.5 font-semibold text-white">{toolNameMap.get(slug) ?? slug}</td>
+                      <td className="px-4 py-2.5 text-right font-semibold text-white tabular-nums">{count}</td>
+                      <td className="px-6 py-2.5 text-right text-emerald-400 tabular-nums">
+                        {stats.totalClicks > 0 ? `${Math.round((count / stats.totalClicks) * 100)}%` : "0%"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </div>
+      </section>
+
       {/* Affiliate Link Status Table */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/65 overflow-hidden">
         <div className="px-6 py-4 border-b border-slate-800">
@@ -187,12 +266,20 @@ export default async function AdminStatusPage({ searchParams }: StatusPageProps)
                       {tool.affiliateEnvKey}
                     </td>
                     <td className="px-4 py-3">
-                      {live ? (
-                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300">
+                      {live && tool.noCloak ? (
+                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 whitespace-nowrap">
+                          Live (No-Cloak Direct)
+                        </span>
+                      ) : live ? (
+                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 whitespace-nowrap">
                           Live Affiliate
                         </span>
+                      ) : tool.noCloak ? (
+                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 whitespace-nowrap">
+                          Fallback (No-Cloak Ready)
+                        </span>
                       ) : (
-                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300">
+                        <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 whitespace-nowrap">
                           Fallback URL
                         </span>
                       )}
